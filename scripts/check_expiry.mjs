@@ -1,5 +1,6 @@
-// Checks Firebase Firestore for newly expired CK products and sends
+// Checks Firebase Firestore for currently expired CK products and sends
 // personalized Telegram alerts to multiple subscribers (each by their own name).
+// Every scheduled run sends ALL currently expired items (skips sending if none are expired).
 const PROJECT_ID = 'ck-expiry-tracker';
 const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyDpHOJxVqQLD7l-DQtUwOmwAPiEbcfyQhc';
 const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
@@ -262,20 +263,20 @@ async function syncSubscribersFromTelegram(subDoc) {
   return finalList;
 }
 
-function buildPersonalizedMessages(name, newlyExpired) {
+function buildPersonalizedMessages(name, expiredItems) {
   const cleanName = String(name || '').trim();
   const greeting = cleanName
     ? `عامل اى يا <b>${escapeHtml(cleanName)}</b>، لو موجود فى الفرع متنساش تغير الاكسباير دة الى انتهى 👇`
     : 'عامل اى، لو موجود فى الفرع متنساش تغير الاكسباير دة الى انتهى 👇';
 
-  const header = `${greeting}\n\n📋 <b>عدد المنتجات المنتهية: ${newlyExpired.length}</b>\n\n`;
+  const header = `${greeting}\n\n📋 <b>عدد المنتجات المنتهية: ${expiredItems.length}</b>\n\n`;
   const footer = '\n\n🔗 <a href="https://mahmoudreda2020outlooc-droid.github.io/expiry-tracker/">افتح تطبيق CK</a>';
   const MAX_LEN = 3900;
 
   const chunks = [];
   let current = header;
-  for (let i = 0; i < newlyExpired.length; i++) {
-    const e = newlyExpired[i];
+  for (let i = 0; i < expiredItems.length; i++) {
+    const e = expiredItems[i];
     const block = `${i + 1}. <b>${escapeHtml(e.name)}</b>\n    ⏰ انتهى: ${escapeHtml(formatDateAr(e.exp))}`;
     const sep = current === header ? '' : '\n\n';
     if (current.length + sep.length + block.length + footer.length > MAX_LEN && current !== header) {
@@ -306,12 +307,8 @@ async function main() {
     if (t && t.id) typeMap[t.id] = t;
   }
 
-  const alertDoc = (await fetchDoc('tg_alerts')) || {};
-  const notifiedKeys = new Set(Array.isArray(alertDoc.notified) ? alertDoc.notified : []);
-
   const nowMs = Date.now();
-  const activeExpiredKeys = new Set();
-  const newlyExpired = [];
+  const expiredItems = [];
 
   for (const item of items) {
     if (!item || !item.id || !item.openedAt) continue;
@@ -319,25 +316,22 @@ async function main() {
     const exp = getExpiryDate(item, type);
     if (Number.isNaN(exp.getTime())) continue;
     if (exp.getTime() <= nowMs) {
-      const key = `${item.id}_${exp.getTime()}`;
-      activeExpiredKeys.add(key);
-      if (!notifiedKeys.has(key)) {
-        newlyExpired.push({
-          key,
-          name: item.name || type.name || 'منتج',
-          exp,
-        });
-      }
+      expiredItems.push({
+        key: `${item.id}_${exp.getTime()}`,
+        name: item.name || type.name || 'منتج',
+        exp,
+      });
     }
   }
 
-  console.log(`Checked ${items.length} items. Active expired: ${activeExpiredKeys.size}. Newly expired: ${newlyExpired.length}. Recipients: ${recipients.length}.`);
+  console.log(`Checked ${items.length} items. Currently expired: ${expiredItems.length}. Recipients: ${recipients.length}.`);
 
-  if (newlyExpired.length === 0) {
+  if (expiredItems.length === 0) {
+    console.log('No expired items right now — skipping alert.');
     return;
   }
 
-  newlyExpired.sort((a, b) => a.exp - b.exp);
+  expiredItems.sort((a, b) => a.exp - b.exp);
 
   if (DRY_RUN) {
     const previewRecipients = recipients.length > 0
@@ -348,7 +342,7 @@ async function main() {
           { chatId: 'preview-3', name: 'علي' },
         ];
     for (const r of previewRecipients) {
-      const msgs = buildPersonalizedMessages(r.name, newlyExpired);
+      const msgs = buildPersonalizedMessages(r.name, expiredItems);
       msgs.forEach((m, idx) => {
         console.log(`--- DRY RUN (${r.name || r.chatId}) [${idx + 1}/${msgs.length}] ---\n` + m);
       });
@@ -364,7 +358,7 @@ async function main() {
 
   let sentCount = 0;
   for (const r of recipients) {
-    const msgs = buildPersonalizedMessages(r.name, newlyExpired);
+    const msgs = buildPersonalizedMessages(r.name, expiredItems);
     try {
       for (const msg of msgs) {
         await sendTelegramMessage(r.chatId, msg);
@@ -378,7 +372,7 @@ async function main() {
 
   if (sentCount > 0) {
     await saveDoc('tg_alerts', {
-      notified: Array.from(activeExpiredKeys),
+      expiredCount: expiredItems.length,
       lastSentAt: new Date().toISOString(),
     });
   } else {
