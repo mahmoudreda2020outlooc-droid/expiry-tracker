@@ -2,447 +2,1207 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CK - تتبع الصلاحية</title>
   <meta name="application-name" content="CK" />
   <meta name="apple-mobile-web-app-title" content="CK" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#c0392b" />
+  <meta name="theme-color" content="#0d0809" id="meta-theme-color" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* ========== DARK THEME (default) ========== */
+    /* ========== DESIGN TOKENS: DARK THEME (default) ========== */
     :root {
-      --bg: #0f0505;
-      --card: #1e0a0a;
-      --card2: #2a1010;
-      --accent: #c0392b;
-      --accent2: #e74c3c;
-      --text: #f5e0e0;
-      --text2: #c49090;
-      --green: #4caf82;
-      --yellow: #f0c040;
-      --red: #e05050;
-      --red-bg: #3a1010;
-      --yellow-bg: #3a2e00;
-      --green-bg: #0a2e1a;
-      --border: #4a1a1a;
-      --shadow: 0 4px 20px rgba(0,0,0,0.5);
+      --bg: #0c0708;
+      --bg-glow: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(225, 29, 72, 0.22), transparent 70%);
+      --card: #161012;
+      --card2: #201619;
+      --card-elev: #1d1417;
+      --header-bg: rgba(16, 10, 12, 0.82);
+      --nav-bg: rgba(20, 13, 15, 0.90);
+      --input-bg: #100b0c;
+
+      --accent: #e11d48;
+      --accent2: #fb7185;
+      --accent-dark: #9f1239;
+      --accent-grad: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      --accent-soft: rgba(225, 29, 72, 0.14);
+
+      --text: #f8eff0;
+      --text2: #b99ea2;
+      --text3: #7d6468;
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(52, 211, 153, 0.30);
+
+      --yellow: #fbbf24;
+      --yellow-bg: rgba(245, 158, 11, 0.13);
+      --yellow-border: rgba(251, 191, 36, 0.32);
+
+      --red: #fb7185;
+      --red-bg: rgba(244, 63, 94, 0.14);
+      --red-border: rgba(251, 113, 133, 0.36);
+
+      --wa: #25d366;
+      --wa-bg: rgba(37, 211, 102, 0.12);
+      --wa-border: rgba(37, 211, 102, 0.32);
+
+      --border: rgba(255, 230, 234, 0.08);
+      --border-strong: rgba(255, 230, 234, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --radius: 18px;
+      --radius-sm: 12px;
     }
 
     /* ========== LIGHT THEME ========== */
     html.light {
-      --bg: #faf5f5;
+      --bg: #f6f1f2;
+      --bg-glow: radial-gradient(ellipse 85% 40% at 50% -10%, rgba(225, 29, 72, 0.14), transparent 72%);
       --card: #ffffff;
-      --card2: #f5eaea;
-      --text: #2c0808;
-      --text2: #8a5050;
-      --green: #2e8a5a;
-      --yellow: #b08010;
-      --red: #c0392b;
-      --red-bg: #ffe8e8;
-      --yellow-bg: #fffae0;
-      --green-bg: #e8f8f0;
-      --border: #e0c0c0;
-      --shadow: 0 4px 20px rgba(0,0,0,0.12);
+      --card2: #f4eaec;
+      --card-elev: #ffffff;
+      --header-bg: rgba(190, 18, 60, 0.94);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --input-bg: #f9f5f6;
+
+      --accent: #be123c;
+      --accent2: #e11d48;
+      --accent-dark: #881337;
+      --accent-grad: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+      --accent-soft: rgba(190, 18, 60, 0.10);
+
+      --text: #1f1114;
+      --text2: #6d5257;
+      --text3: #9c8287;
+
+      --green: #059669;
+      --green-bg: rgba(16, 185, 129, 0.10);
+      --green-border: rgba(5, 150, 105, 0.25);
+
+      --yellow: #b45309;
+      --yellow-bg: rgba(245, 158, 11, 0.12);
+      --yellow-border: rgba(217, 119, 6, 0.28);
+
+      --red: #be123c;
+      --red-bg: rgba(225, 29, 72, 0.09);
+      --red-border: rgba(225, 29, 72, 0.28);
+
+      --wa: #128c4b;
+      --wa-bg: rgba(37, 211, 102, 0.11);
+      --wa-border: rgba(18, 140, 75, 0.28);
+
+      --border: rgba(31, 17, 20, 0.08);
+      --border-strong: rgba(31, 17, 20, 0.15);
+      --shadow: 0 10px 28px rgba(80, 20, 35, 0.10);
+      --shadow-sm: 0 3px 12px rgba(80, 20, 35, 0.06);
     }
 
+    /* ========== BASE ========== */
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       height: 100%;
       overflow: hidden;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
       color: var(--text);
-      font-family: 'Segoe UI', 'Cairo', Tahoma, Arial, sans-serif;
-      transition: background 0.3s, color 0.3s;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
+    button, input, select, textarea { font-family: inherit; }
+
     #app {
       display: flex;
       flex-direction: column;
       height: 100dvh;
       overflow: hidden;
+      position: relative;
     }
+
+    /* ========== HEADER ========== */
     header {
-      background: linear-gradient(135deg, #2c0a0a, #0f0505);
-      border-bottom: 2px solid var(--accent);
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
       padding: 10px 14px;
+      padding-top: max(10px, env(safe-area-inset-top));
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       flex-shrink: 0;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       z-index: 100;
     }
-    html.light header { background: linear-gradient(135deg, #c0392b, #922b21); }
-    header h1 { font-size: 1rem; color: #fff; }
-    .header-ck { font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; color: #fff; }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
-    .header-icon-btn {
-      background: rgba(255,255,255,0.15);
-      border: none;
-      border-radius: 8px;
-      color: #fff;
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 5px 8px;
-      transition: background 0.2s;
+    html.light header {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
     }
-    .header-icon-btn:hover { background: rgba(255,255,255,0.3); }
-
-    /* ========== TABS ========== */
-    .tabs {
+    .brand {
       display: flex;
-      border-top: 2px solid var(--border);
-      background: var(--card);
-      flex-shrink: 0;
-      order: 3;
-      z-index: 100;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-    .tab {
-      flex: 1;
-      padding: 9px 4px 7px;
-      cursor: pointer;
-      font-size: 0.62rem;
-      background: none;
-      color: var(--text2);
-      transition: all 0.2s;
-      text-align: center;
-      border: none;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 10px;
+      min-width: 0;
     }
-    .tab .tab-icon { font-size: 1.3rem; display: block; }
-    .tab.active { color: var(--accent2); }
-    .tab.active .tab-icon { transform: scale(1.1); }
-
-    #footer-credit {
-      order: 4;
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent2);
-      padding: 9px 0 10px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      letter-spacing: 0.06em;
+    .header-ck {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.40), inset 0 1px 0 rgba(255,255,255,0.3);
       flex-shrink: 0;
     }
-    html.light #footer-credit { color: var(--accent); }
+    html.light .header-ck {
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .brand-text { min-width: 0; }
+    header h1 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: rgba(255, 240, 242, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 1px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .status-dot.warn { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .status-dot.danger {
+      background: #ff4d6d;
+      box-shadow: 0 0 10px #ff4d6d;
+      animation: pulse 1.6s infinite;
+    }
 
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .header-icon-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.02rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .header-icon-btn:hover { background: rgba(255, 255, 255, 0.20); }
+    .header-icon-btn:active { transform: scale(0.92); }
+    #install-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: transform 0.15s, background 0.2s;
+    }
+    #install-btn:active { transform: scale(0.95); }
+
+    /* ========== CONTENT AREA ========== */
     #content-area {
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       order: 2;
+      scroll-behavior: smooth;
     }
-    .page { display: none; padding: 14px; max-width: 900px; margin: 0 auto; padding-bottom: 20px; }
-    .page.active { display: block; }
+    .page {
+      display: none;
+      padding: 14px 14px 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .page.active {
+      display: block;
+      animation: pageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    /* ========== SEARCH & SORT ========== */
-    #search-bar {
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes checkBounce {
+      0% { transform: scale(0.75); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    /* ========== BOTTOM NAV ========== */
+    .bottom-dock {
+      order: 3;
+      flex-shrink: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.25);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+    html.light .bottom-dock { box-shadow: 0 -6px 24px rgba(80, 20, 35, 0.08); }
+    .tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      align-items: center;
+      max-width: 680px;
+      margin: 0 auto;
+      gap: 2px;
     }
-    #search-input {
+    .tab {
       flex: 1;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-family: inherit;
-      direction: rtl;
-      transition: border-color 0.2s;
-    }
-    #search-input:focus { outline: none; border-color: var(--accent); }
-    #sort-select {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 8px;
-      color: var(--text);
-      font-size: 0.78rem;
-      font-family: inherit;
+      padding: 6px 2px;
       cursor: pointer;
+      font-size: 0.66rem;
+      font-weight: 600;
+      background: none;
+      color: var(--text3);
+      transition: color 0.2s, transform 0.15s;
+      text-align: center;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+      user-select: none;
     }
-    #sort-select:focus { outline: none; }
+    .tab:active { transform: scale(0.93); }
+    .tab-icon-wrap {
+      position: relative;
+      width: 44px;
+      height: 29px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .tab .tab-icon { font-size: 1.2rem; line-height: 1; }
+    .tab.active { color: var(--accent2); font-weight: 800; }
+    html.light .tab.active { color: var(--accent); }
+    .tab.active .tab-icon-wrap {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      left: 2px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.45);
+      border: 1.5px solid var(--card);
+    }
+    .nav-badge.show { display: flex; }
 
-    /* ========== DASHBOARD ========== */
+    #footer-credit {
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text3);
+      padding: 4px 0 0;
+      letter-spacing: 0.04em;
+    }
+    #footer-credit span { color: var(--accent2); }
+    html.light #footer-credit span { color: var(--accent); }
+
+    /* ========== DASHBOARD KPI CARDS ========== */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .stat-card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 14px 8px;
+      border-radius: var(--radius);
+      padding: 13px 10px 12px;
       text-align: center;
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.2s, box-shadow 0.2s;
     }
-    .stat-card .num { font-size: 1.8rem; font-weight: bold; }
-    .stat-card .lbl { font-size: 0.75rem; color: var(--text2); margin-top: 4px; }
-    .stat-card.red { border-color: var(--red); background: var(--red-bg); }
-    .stat-card.yellow { border-color: var(--yellow); background: var(--yellow-bg); }
-    .stat-card.green { border-color: var(--green); background: var(--green-bg); }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: var(--border-strong);
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card:active { transform: scale(0.96); }
+    .stat-card .stat-emoji { font-size: 1rem; opacity: 0.9; display: block; margin-bottom: 2px; }
+    .stat-card .num {
+      font-size: 1.9rem;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card .lbl { font-size: 0.72rem; font-weight: 700; color: var(--text2); margin-top: 2px; }
+
+    .stat-card.red { border-color: var(--red-border); background: linear-gradient(180deg, var(--red-bg), var(--card)); }
+    .stat-card.red::before { background: linear-gradient(90deg, #fb7185, #e11d48); }
     .stat-card.red .num { color: var(--red); }
+
+    .stat-card.yellow { border-color: var(--yellow-border); background: linear-gradient(180deg, var(--yellow-bg), var(--card)); }
+    .stat-card.yellow::before { background: linear-gradient(90deg, #fcd34d, #d97706); }
     .stat-card.yellow .num { color: var(--yellow); }
+
+    .stat-card.green { border-color: var(--green-border); background: linear-gradient(180deg, var(--green-bg), var(--card)); }
+    .stat-card.green::before { background: linear-gradient(90deg, #6ee7b7, #059669); }
     .stat-card.green .num { color: var(--green); }
 
+    /* ========== ALERT BANNER ========== */
+    .alert-banner {
+      background: linear-gradient(135deg, var(--red-bg), rgba(225, 29, 72, 0.06));
+      border: 1px solid var(--red-border);
+      border-right: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 13px;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .alert-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 1.5s infinite;
+      flex-shrink: 0;
+    }
+
+    /* ========== ACTION ROW & WHATSAPP ========== */
+    .action-strip {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-wa {
+      flex: 1;
+      background: var(--wa-bg);
+      color: var(--wa);
+      border: 1px solid var(--wa-border);
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-wa:hover { background: rgba(37, 211, 102, 0.20); }
+    .btn-wa:active { transform: scale(0.97); }
+
+    /* ========== SEARCH & FILTER CHIPS ========== */
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 11px;
+      align-items: center;
+    }
+    .search-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap .s-icon {
+      position: absolute;
+      right: 12px;
+      font-size: 0.92rem;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 36px 10px 32px;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      direction: rtl;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input::placeholder { color: var(--text3); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-clear {
+      position: absolute;
+      left: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card2);
+      color: var(--text2);
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: flex; }
+
+    #sort-select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 10px;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      max-width: 132px;
+    }
+    #sort-select:focus { outline: none; border-color: var(--accent); }
+
+    .chip-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.active {
+      background: var(--accent-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    /* ========== SECTION TITLE ========== */
     .section-title {
-      font-size: 0.95rem;
-      color: var(--accent2);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
       margin-bottom: 10px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title:first-of-type { margin-top: 4px; }
+    .section-title .s-left { display: flex; align-items: center; gap: 7px; }
+    .section-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--card2);
+      color: var(--text2);
+      border: 1px solid var(--border);
+    }
+
+    /* ========== PRODUCT CARDS ========== */
+    .product-list { display: flex; flex-direction: column; gap: 11px; }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px 11px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .product-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 4px;
+      background: var(--green);
+    }
+    .product-card.yellow::after { background: var(--yellow); }
+    .product-card.red::after,
+    .product-card.expired::after { background: var(--accent); }
+    .product-card.expired {
+      background: linear-gradient(135deg, var(--red-bg), var(--card) 65%);
+      border-color: var(--red-border);
+    }
+    .product-card.yellow {
+      background: linear-gradient(135deg, var(--yellow-bg), var(--card) 65%);
+      border-color: var(--yellow-border);
+    }
+    .product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    .pc-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .pc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+    .product-card.green .pc-icon { background: var(--green-bg); border-color: var(--green-border); }
+    .product-card.yellow .pc-icon { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .product-card.expired .pc-icon { background: var(--red-bg); border-color: var(--red-border); }
+
+    .pc-info { flex: 1; min-width: 0; }
+    .pc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .product-card .name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-card .meta {
+      font-size: 0.74rem;
+      color: var(--text2);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+    .note-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text2);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge.yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+    .badge.red, .badge.expired { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+    /* Shelf life progress bar */
+    .life-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card2);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .life-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.5s ease;
+    }
+    .life-fill.yellow { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+    .life-fill.expired { background: linear-gradient(90deg, #e11d48, #fb7185); }
+
+    .pc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .pc-exp-date {
+      font-size: 0.72rem;
+      color: var(--text3);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pc-exp-date strong { color: var(--text2); font-weight: 700; }
+
+    .card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .icon-action {
+      width: 32px;
+      height: 30px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      cursor: pointer;
+      font-size: 0.88rem;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s, background 0.2s, border-color 0.2s;
+    }
+    .icon-action:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .icon-action.danger:hover { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .icon-action:active { transform: scale(0.90); }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      text-align: center;
+      color: var(--text3);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .empty-state .em-icon { font-size: 1.6rem; display: block; margin-bottom: 4px; opacity: 0.8; }
+
+    /* ========== FORMS & CARDS ========== */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+    .form-card h2 {
+      color: var(--text);
+      margin-bottom: 15px;
+      font-size: 1.02rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    html.light .section-title { color: var(--accent); }
-    .product-list { display: flex; flex-direction: column; gap: 10px; }
-    .product-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px 14px;
-      border-right: 4px solid var(--green);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: transform 0.15s;
-    }
-    .product-card:hover { transform: translateX(-2px); }
-    .product-card.yellow { border-color: var(--yellow); }
-    .product-card.red { border-color: var(--red); background: var(--red-bg); }
-    .product-card.expired { border-color: #555; opacity: 0.7; }
-    html.light .product-card.expired { border-color: #bbb; }
-    .product-card .info { flex: 1; min-width: 0; }
-    .product-card .name { font-weight: bold; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .product-card .meta { font-size: 0.75rem; color: var(--text2); margin-top: 3px; }
-    .product-card .badge {
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: bold;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .badge.green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
-    .badge.yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow); }
-    .badge.red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
-    .badge.expired { background: #222; color: #888; border: 1px solid #555; }
-    html.light .badge.expired { background: #eee; color: #999; border-color: #ccc; }
-
-    .card-actions { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
-    .del-btn {
-      background: none;
-      border: none;
+    .form-row { margin-bottom: 13px; }
+    .form-row label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--text2);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 3px 6px;
-      border-radius: 6px;
-      transition: color 0.2s, background 0.2s;
-      line-height: 1;
     }
-    .del-btn:hover { color: var(--accent2); background: var(--red-bg); }
-
-    /* ========== OPEN PRODUCT ========== */
-    .form-card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .form-card h2 { color: var(--accent2); margin-bottom: 18px; font-size: 1.05rem; }
-    html.light .form-card h2 { color: var(--accent); }
-    .form-row { margin-bottom: 14px; }
-    .form-row label { display: block; margin-bottom: 5px; font-size: 0.88rem; color: var(--text2); }
     .form-row input, .form-row select, .form-row textarea {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 11px 13px;
       color: var(--text);
-      font-size: 0.93rem;
-      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
       direction: rtl;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .form-row input::placeholder, .form-row textarea::placeholder { color: var(--text3); }
     .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
       outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    .form-row textarea { resize: vertical; min-height: 55px; }
+    .form-row textarea { resize: vertical; min-height: 62px; }
 
+    .segmented {
+      display: flex;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text2);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .seg-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    }
+
+    .preview-box {
+      margin-bottom: 14px;
+      display: none;
+      padding: 12px 14px;
+      background: var(--green-bg);
+      border-radius: 13px;
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    /* ========== BUTTONS ========== */
     .btn {
-      background: var(--accent);
+      background: var(--accent-grad);
       color: #fff;
       border: none;
-      border-radius: 10px;
-      padding: 11px 24px;
-      font-size: 0.95rem;
-      font-weight: bold;
+      border-radius: 13px;
+      padding: 11px 20px;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      font-family: inherit;
+      transition: transform 0.14s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.30);
     }
-    .btn:hover { background: var(--accent2); transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
+    .btn:hover { opacity: 0.95; }
+    .btn:active { transform: scale(0.97); }
     .btn.secondary {
       background: var(--card2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
     }
-    .btn.secondary:hover { background: var(--border); }
-    .btn.danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
-    .btn.danger:hover { background: var(--red); color: white; }
+    .btn.secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .btn.danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      box-shadow: none;
+    }
+    .btn.danger:hover { background: var(--accent); color: #fff; }
 
     /* ========== TYPES ========== */
     .type-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
     .type-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, border-color 0.2s;
     }
-    .type-card .type-icon { font-size: 1.4rem; }
-    .type-card .type-info { flex: 1; }
-    .type-card .type-name { font-weight: bold; font-size: 0.92rem; }
-    .type-card .type-dur { font-size: 0.78rem; color: var(--text2); margin-top: 2px; }
+    .type-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .type-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .type-info { flex: 1; min-width: 0; }
+    .type-name {
+      font-weight: 800;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .type-dur {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent2);
+      background: var(--accent-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    html.light .type-dur { color: var(--accent); }
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text3);
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .del-btn:hover { color: var(--red); background: var(--red-bg); }
 
     /* ========== ORDER TAB ========== */
     .order-next-day {
-      background: linear-gradient(135deg, var(--accent), #8e1a0e);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, #e11d48 0%, #881337 100%);
+      border-radius: 20px;
+      padding: 18px 18px;
+      margin-bottom: 14px;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(190, 18, 60, 0.35);
     }
-    .order-next-day .day-label { font-size: 0.82rem; opacity: 0.85; }
-    .order-next-day .day-name  { font-size: 1.3rem; font-weight: 900; }
-    .order-next-day .day-count { font-size: 0.85rem; opacity: 0.9; }
+    .order-next-day::before {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+      top: -55px;
+      left: -35px;
+      pointer-events: none;
+    }
+    .order-next-day .day-label { font-size: 0.78rem; font-weight: 600; opacity: 0.88; }
+    .order-next-day .day-name  { font-size: 1.5rem; font-weight: 900; line-height: 1.25; }
+    .order-sel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .order-countdown-box {
+      min-width: 72px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .order-countdown-num { font-size: 1.75rem; font-weight: 900; line-height: 1; }
+    .order-countdown-lbl { font-size: 0.72rem; font-weight: 700; opacity: 0.92; margin-top: 3px; }
+
+    .order-cat-head {
+      margin: 16px 0 8px;
+      padding: 6px 12px;
+      border-radius: 11px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .order-cat-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text2);
+      background: var(--card);
+      padding: 1px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .order-cat-count.has { color: var(--accent2); border-color: var(--red-border); background: var(--red-bg); }
+    html.light .order-cat-count.has { color: var(--accent); }
 
     .order-item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .order-item.needed   { border-color: var(--accent); background: var(--red-bg); }
-    .order-item.auto-needed { border-right: 4px solid var(--yellow); }
-
-    /* custom checkbox */
-    .order-check {
-      width: 24px; height: 24px;
-      border: 2px solid var(--border);
-      border-radius: 6px;
-      flex-shrink: 0;
+      gap: 11px;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-      transition: all 0.2s;
-      background: var(--bg);
+      transition: border-color 0.2s, background 0.2s, transform 0.14s;
+      box-shadow: var(--shadow-sm);
     }
-    .order-check.checked { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .order-item:active { transform: scale(0.99); }
+    .order-item.needed {
+      border-color: var(--red-border);
+      background: linear-gradient(135deg, var(--red-bg), var(--card) 70%);
+    }
+
+    .order-check {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--border-strong);
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 900;
+      transition: all 0.2s;
+      background: var(--input-bg);
+      color: #fff;
+    }
+    .order-check.checked {
+      background: var(--accent-grad);
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.35);
+      animation: checkBounce 0.25s ease;
+    }
 
     .order-item-info { flex: 1; min-width: 0; }
-    .order-item-name { font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
-    .order-item-hint { font-size: 0.75rem; color: var(--yellow); margin-top: 2px; }
-    .order-qty {
-      width: 60px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      color: var(--text);
+    .order-item-name {
+      font-weight: 700;
       font-size: 0.9rem;
-      font-family: inherit;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .order-qty:focus { outline: none; border-color: var(--accent); }
-    .order-summary-bar {
-      position: sticky;
-      bottom: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin: 0 -14px -20px;
+      color: var(--text);
     }
 
-    /* ========== STATS ========== */
-    .history-item {
+    .qty-stepper {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
+      align-items: center;
+      gap: 4px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      flex-shrink: 0;
     }
-    .history-item:last-child { border-bottom: none; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 7px;
+      background: var(--card2);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: var(--accent-soft); color: var(--accent2); }
+    .order-qty {
+      width: 38px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: center;
+      -moz-appearance: textfield;
+    }
+    .order-qty::-webkit-outer-spin-button,
+    .order-qty::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .order-qty:focus { outline: none; }
+
+    /* ========== STATS ========== */
     .big-stat {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+    .big-stat .stat-card { cursor: default; }
+    .breakdown-bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--card2);
+      margin: 10px 0 8px;
+    }
+    .bd-seg { height: 100%; transition: width 0.5s ease; }
+    .bd-green { background: var(--green); }
+    .bd-yellow { background: var(--yellow); }
+    .bd-red { background: var(--accent); }
+    .bd-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text2);
+      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-item-box {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--card2));
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--red-border);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      border-radius: 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      gap: 10px;
+    }
+    .history-item:last-child { margin-bottom: 0; }
+    .history-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--card2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
 
     /* ========== TOAST ========== */
     #toast {
       position: fixed;
-      bottom: 90px;
+      bottom: 92px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--accent);
+      transform: translateX(-50%) translateY(24px) scale(0.92);
+      opacity: 0;
+      background: #1b1113;
       color: #fff;
-      padding: 11px 22px;
-      border-radius: 30px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease;
+      border: 1px solid rgba(251, 113, 133, 0.40);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.50);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 999;
       pointer-events: none;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
 
     /* ========== MODAL ========== */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.7);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 200;
       align-items: center;
       justify-content: center;
@@ -451,31 +1211,34 @@
     .modal-overlay.open { display: flex; }
     .modal {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px;
       max-width: 420px;
       width: 100%;
-      box-shadow: var(--shadow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       max-height: 90vh;
       overflow-y: auto;
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal h3 { color: var(--accent2); margin-bottom: 18px; }
-    html.light .modal h3 { color: var(--accent); }
+    .modal h3 { color: var(--text); margin-bottom: 14px; font-size: 1.05rem; font-weight: 800; }
     .modal-actions { display: flex; gap: 10px; margin-top: 18px; justify-content: center; flex-wrap: wrap; }
-    .modal-actions .btn { flex: 1; min-width: 100px; text-align: center; }
+    .modal-actions .btn { flex: 1; min-width: 110px; text-align: center; }
 
     /* Scrollbar */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
-    @media (max-width: 500px) {
-      .stats-row { gap: 6px; }
-      .stat-card { padding: 10px 6px; }
-      .stat-card .num { font-size: 1.5rem; }
-      .page { padding: 12px; }
-      .type-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 480px) {
+      .stats-row { gap: 7px; }
+      .stat-card { padding: 11px 6px 10px; }
+      .stat-card .num { font-size: 1.6rem; }
+      .page { padding: 12px 12px 22px; }
+      .type-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .type-card { padding: 10px; gap: 8px; }
+      .type-icon { width: 34px; height: 34px; font-size: 1.15rem; }
+      #sort-select { max-width: 112px; font-size: 0.72rem; }
     }
   </style>
 </head>
@@ -483,13 +1246,20 @@
 <div id="app">
 
 <header>
-  <div class="header-ck">CK</div>
-  <h1>تتبع الصلاحية</h1>
+  <div class="brand">
+    <div class="header-ck">CK</div>
+    <div class="brand-text">
+      <h1>تتبع الصلاحية</h1>
+      <div class="brand-sub">
+        <span class="status-dot" id="header-status-dot"></span>
+        <span id="header-subtitle">جاري التحميل...</span>
+      </div>
+    </div>
+  </div>
   <div class="header-actions">
     <button id="notif-btn" class="header-icon-btn" onclick="requestNotifications()" title="تفعيل الإشعارات">🔔</button>
     <button id="theme-btn" class="header-icon-btn" onclick="toggleTheme()" title="تغيير الثيم">☀️</button>
-    <button id="install-btn" onclick="installApp()" style="display:none; background:rgba(255,255,255,0.2); border:none; color:white; padding:6px 12px; border-radius:8px; cursor:pointer; font-size:0.8rem; font-weight:bold;">📲 نزّل</button>
-    <span id="header-icon" style="font-size:1.2rem;">🔴</span>
+    <button id="install-btn" onclick="installApp()" style="display:none;">📲 تثبيت</button>
   </div>
 </header>
 
@@ -500,29 +1270,54 @@
   <div class="stats-row" id="stats-row"></div>
   <div id="alert-section"></div>
 
-  <!-- واتساب -->
-  <div style="display:flex; gap:8px; margin-bottom:14px;">
-    <button class="btn secondary" style="flex:1; font-size:0.85rem; padding:9px 6px;" onclick="exportWhatsApp()">📲 مشاركة عبر واتساب</button>
+  <div class="action-strip">
+    <button class="btn-wa" onclick="exportWhatsApp()">📲 مشاركة تقرير واتساب</button>
+    <button class="btn" style="padding:10px 14px; font-size:0.84rem;" onclick="switchTab('open')">➕ فتح منتج</button>
   </div>
 
-  <!-- بحث وترتيب -->
-  <div id="search-bar">
-    <input id="search-input" type="text" placeholder="🔍 بحث في المنتجات..." oninput="renderDashboard()" />
+  <div class="search-bar">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input id="search-input" class="search-input" type="text" placeholder="ابحث عن منتج مفتوح..." oninput="onSearchInput('search-input', 'search-clear', renderDashboard)" />
+      <button id="search-clear" class="search-clear" onclick="clearSearch('search-input', 'search-clear', renderDashboard)" title="مسح">✕</button>
+    </div>
     <select id="sort-select" onchange="renderDashboard()">
       <option value="expiry">⏱ الأقرب انتهاءً</option>
       <option value="name">🔤 الاسم</option>
-      <option value="opened">📅 تاريخ الفتح</option>
+      <option value="opened">📅 الأحدث فتحاً</option>
     </select>
   </div>
 
-  <div class="section-title">⚠️ تنتهي قريباً (خلال 3 أيام)</div>
-  <div class="product-list" id="list-soon"></div>
+  <div class="chip-row" id="dash-chips">
+    <button class="chip active" data-filter="all" onclick="setDashFilter('all')">الكل</button>
+    <button class="chip" data-filter="expired" onclick="setDashFilter('expired')">❌ منتهية</button>
+    <button class="chip" data-filter="soon" onclick="setDashFilter('soon')">⚠️ قريباً</button>
+    <button class="chip" data-filter="ok" onclick="setDashFilter('ok')">✅ صالحة</button>
+  </div>
 
-  <div class="section-title" style="margin-top:18px">✅ صالحة</div>
-  <div class="product-list" id="list-ok"></div>
+  <div id="sec-expired">
+    <div class="section-title">
+      <span class="s-left">❌ منتهية الصلاحية</span>
+      <span class="section-count" id="cnt-expired">0</span>
+    </div>
+    <div class="product-list" id="list-expired"></div>
+  </div>
 
-  <div class="section-title" style="margin-top:18px">❌ منتهية الصلاحية</div>
-  <div class="product-list" id="list-expired"></div>
+  <div id="sec-soon">
+    <div class="section-title">
+      <span class="s-left">⚠️ تنتهي قريباً (خلال 3 أيام)</span>
+      <span class="section-count" id="cnt-soon">0</span>
+    </div>
+    <div class="product-list" id="list-soon"></div>
+  </div>
+
+  <div id="sec-ok">
+    <div class="section-title">
+      <span class="s-left">✅ صالحة</span>
+      <span class="section-count" id="cnt-ok">0</span>
+    </div>
+    <div class="product-list" id="list-ok"></div>
+  </div>
 </div>
 
 <!-- ===================== OPEN PRODUCT ===================== -->
@@ -530,9 +1325,9 @@
   <div class="form-card">
     <h2>➕ تسجيل فتح منتج جديد</h2>
 
-    <div style="display:flex; gap:8px; margin-bottom:18px;">
-      <button id="mode-btn-existing" class="btn" style="flex:1; padding:9px;" onclick="setMode('existing')">📋 من القائمة</button>
-      <button id="mode-btn-custom" class="btn secondary" style="flex:1; padding:9px;" onclick="setMode('custom')">✏️ منتج مخصص</button>
+    <div class="segmented">
+      <button id="mode-btn-existing" class="seg-btn active" onclick="setMode('existing')">📋 من القائمة</button>
+      <button id="mode-btn-custom" class="seg-btn" onclick="setMode('custom')">✏️ منتج مخصص</button>
     </div>
 
     <div id="mode-existing">
@@ -549,12 +1344,12 @@
         <label>اسم المنتج *</label>
         <input id="custom-name" type="text" placeholder="مثلاً: صوص ياسمين، عجينة لوز..." oninput="onCustomChange()" />
       </div>
-      <div style="display:flex; gap:12px; align-items:flex-end;">
+      <div style="display:flex; gap:10px; align-items:flex-end;">
         <div class="form-row" style="flex:1; margin-bottom:0;">
           <label>مدة الصلاحية بعد الفتح *</label>
           <input id="custom-days" type="number" min="1" max="3650" placeholder="14" oninput="onCustomChange()" />
         </div>
-        <div class="form-row" style="margin-bottom:0;">
+        <div class="form-row" style="width:115px; margin-bottom:0;">
           <label>الوحدة</label>
           <select id="custom-unit" onchange="onCustomChange()">
             <option value="days">يوم</option>
@@ -563,8 +1358,8 @@
         </div>
       </div>
       <div style="margin-top:12px;">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.85rem; color:var(--text2);">
-          <input type="checkbox" id="custom-save" style="width:16px;height:16px;" />
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.84rem; color:var(--text2); font-weight:600;">
+          <input type="checkbox" id="custom-save" style="width:17px;height:17px;accent-color:var(--accent);" />
           حفظ هذا النوع في القائمة للمرة الجاية
         </label>
       </div>
@@ -572,7 +1367,7 @@
 
     <div class="form-row" style="margin-top:14px;">
       <label>اسم إضافي / وصف (اختياري)</label>
-      <input id="open-name" type="text" placeholder="مثلاً: سيروب فانيلا توفاني" />
+      <input id="open-name" type="text" placeholder="مثلاً: زجاجة رقم 2، ثلاجة البار..." />
     </div>
     <div class="form-row">
       <label>تاريخ ووقت الفتح *</label>
@@ -582,59 +1377,64 @@
       <label>ملاحظات (اختياري)</label>
       <textarea id="open-notes" placeholder="أي ملاحظة إضافية..."></textarea>
     </div>
-    <div id="open-preview" style="margin-bottom:14px; display:none; padding:11px; background:var(--green-bg); border-radius:8px; border:1px solid var(--green); color:var(--green); font-size:0.88rem;"></div>
-    <button class="btn" style="width:100%;" onclick="openProduct()">✅ تسجيل الفتح</button>
+    <div id="open-preview" class="preview-box"></div>
+    <button class="btn" style="width:100%; padding:13px;" onclick="openProduct()">✅ تسجيل الفتح</button>
   </div>
-</div>
-
-<!-- ===================== STATS ===================== -->
-<div id="tab-stats" class="page">
-  <div id="stats-content"></div>
 </div>
 
 <!-- ===================== ORDER ===================== -->
 <div id="tab-order" class="page">
-  <!-- Next order day banner -->
   <div class="order-next-day" id="order-next-day-banner"></div>
 
-  <!-- Action buttons -->
-  <div style="display:flex; gap:8px; margin-bottom:14px;">
-    <button class="btn secondary" style="flex:1; font-size:0.82rem; padding:9px 6px;" onclick="shareOrderWhatsApp()">📲 مشاركة الطلبية</button>
-    <button class="btn secondary" style="font-size:0.82rem; padding:9px 10px;" onclick="clearOrder()" title="مسح التحديد">🔄 مسح</button>
+  <div class="action-strip">
+    <button class="btn-wa" onclick="shareOrderWhatsApp()">📲 إرسال الطلبية واتساب</button>
+    <button class="btn secondary" style="font-size:0.82rem; padding:10px 14px;" onclick="clearOrder()" title="مسح التحديد">🔄 مسح</button>
   </div>
 
-  <!-- Filter -->
-  <div style="display:flex; gap:8px; margin-bottom:12px;">
-    <button id="order-filter-all"    class="btn" style="flex:1;padding:7px 4px;font-size:0.82rem;" onclick="setOrderFilter('all')">📋 الكل</button>
-    <button id="order-filter-needed" class="btn secondary" style="flex:1;padding:7px 4px;font-size:0.82rem;" onclick="setOrderFilter('needed')">✅ المحدد فقط</button>
+  <div class="search-bar" style="margin-bottom:10px;">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input id="order-search" class="search-input" type="text" placeholder="ابحث في أصناف الطلبية..." oninput="onSearchInput('order-search', 'order-search-clear', renderOrder)" />
+      <button id="order-search-clear" class="search-clear" onclick="clearSearch('order-search', 'order-search-clear', renderOrder)" title="مسح">✕</button>
+    </div>
   </div>
 
-  <!-- Items list -->
+  <div class="segmented" style="margin-bottom:8px;">
+    <button id="order-filter-all" class="seg-btn active" onclick="setOrderFilter('all')">📋 كل الأصناف</button>
+    <button id="order-filter-needed" class="seg-btn" onclick="setOrderFilter('needed')">✅ المحدد فقط</button>
+  </div>
+
   <div id="order-list"></div>
 </div>
 
-<!-- ===================== PRODUCT TYPES (hidden) ===================== -->
+<!-- ===================== PRODUCT TYPES ===================== -->
 <div id="tab-types" class="page">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-    <div class="section-title" style="margin-bottom:0;">📋 أنواع المنتجات</div>
-    <button class="btn" style="padding:7px 14px; font-size:0.82rem;" onclick="toggleAddTypeForm()">➕ إضافة نوع</button>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;">
+    <div class="section-title" style="margin:0;">
+      <span class="s-left">📋 أنواع المنتجات</span>
+      <span class="section-count" id="cnt-types">0</span>
+    </div>
+    <button class="btn" style="padding:8px 14px; font-size:0.82rem;" onclick="toggleAddTypeForm()">➕ إضافة نوع</button>
   </div>
-  <div id="add-type-form" class="form-card" style="display:none; margin-bottom:18px;">
+
+  <div id="add-type-form" class="form-card" style="display:none; margin-bottom:14px;">
     <h2>➕ إضافة نوع منتج جديد</h2>
-    <div class="form-row">
-      <label>اسم المنتج *</label>
-      <input id="type-name" type="text" placeholder="مثلاً: عسل" />
+    <div style="display:flex; gap:10px;">
+      <div class="form-row" style="flex:1;">
+        <label>اسم المنتج *</label>
+        <input id="type-name" type="text" placeholder="مثلاً: عسل" />
+      </div>
+      <div class="form-row" style="width:76px;">
+        <label>أيقونة</label>
+        <input id="type-icon" type="text" placeholder="🍯" maxlength="5" style="text-align:center;" />
+      </div>
     </div>
-    <div class="form-row">
-      <label>إيموجي / أيقونة</label>
-      <input id="type-icon" type="text" placeholder="🍯" maxlength="5" style="width:80px; text-align:center;" />
-    </div>
-    <div style="display:flex; gap:12px; align-items:flex-end;">
+    <div style="display:flex; gap:10px; align-items:flex-end;">
       <div class="form-row" style="flex:1; margin-bottom:0;">
         <label>مدة الصلاحية بعد الفتح *</label>
         <input id="type-days" type="number" min="1" max="3650" placeholder="30" />
       </div>
-      <div class="form-row" style="margin-bottom:0;">
+      <div class="form-row" style="width:115px; margin-bottom:0;">
         <label>الوحدة</label>
         <select id="type-unit">
           <option value="days">يوم</option>
@@ -642,14 +1442,29 @@
         </select>
       </div>
     </div>
-    <br />
-    <div style="display:flex; gap:10px;">
-      <button class="btn" onclick="addType()">✅ حفظ</button>
+    <div style="display:flex; gap:10px; margin-top:16px;">
+      <button class="btn" style="flex:1;" onclick="addType()">✅ حفظ</button>
       <button class="btn secondary" onclick="toggleAddTypeForm()">إلغاء</button>
     </div>
   </div>
+
+  <div class="search-bar" style="margin-bottom:10px;">
+    <div class="search-wrap">
+      <span class="s-icon">🔍</span>
+      <input id="types-search" class="search-input" type="text" placeholder="ابحث في الأنواع والصلاحيات..." oninput="onSearchInput('types-search', 'types-search-clear', renderTypes)" />
+      <button id="types-search-clear" class="search-clear" onclick="clearSearch('types-search', 'types-search-clear', renderTypes)" title="مسح">✕</button>
+    </div>
+  </div>
+
   <div class="type-grid" id="type-grid"></div>
 </div>
+
+<!-- ===================== STATS ===================== -->
+<div id="tab-stats" class="page">
+  <div id="stats-content"></div>
+</div>
+
+</div><!-- end #content-area -->
 
 <!-- Toast -->
 <div id="toast"></div>
@@ -658,7 +1473,7 @@
 <div class="modal-overlay" id="del-modal">
   <div class="modal">
     <h3>⚠️ تأكيد الحذف</h3>
-    <p id="del-msg" style="color:var(--text2);"></p>
+    <p id="del-msg" style="color:var(--text2); font-size:0.9rem; line-height:1.6;"></p>
     <div class="modal-actions">
       <button class="btn secondary" onclick="closeModal()">إلغاء</button>
       <button class="btn danger" id="del-confirm-btn">🗑️ حذف</button>
@@ -689,28 +1504,38 @@
   </div>
 </div>
 
-</div><!-- end #content-area -->
-
-<!-- Bottom Tab Bar -->
-<div class="tabs">
-  <div class="tab active" id="tab-btn-dashboard" onclick="switchTab('dashboard')">
-    <span class="tab-icon">📊</span>الرئيسية
+<!-- Bottom Dock Navigation -->
+<div class="bottom-dock">
+  <div class="tabs">
+    <div class="tab active" id="tab-btn-dashboard" onclick="switchTab('dashboard')">
+      <span class="tab-icon-wrap">
+        <span class="tab-icon">📊</span>
+        <span class="nav-badge" id="badge-expired"></span>
+      </span>
+      <span>الرئيسية</span>
+    </div>
+    <div class="tab" id="tab-btn-open" onclick="switchTab('open')">
+      <span class="tab-icon-wrap"><span class="tab-icon">➕</span></span>
+      <span>فتح منتج</span>
+    </div>
+    <div class="tab" id="tab-btn-order" onclick="switchTab('order')">
+      <span class="tab-icon-wrap">
+        <span class="tab-icon">📦</span>
+        <span class="nav-badge" id="badge-order"></span>
+      </span>
+      <span>الطلبية</span>
+    </div>
+    <div class="tab" id="tab-btn-types" onclick="switchTab('types')">
+      <span class="tab-icon-wrap"><span class="tab-icon">📋</span></span>
+      <span>الأنواع</span>
+    </div>
+    <div class="tab" id="tab-btn-stats" onclick="switchTab('stats')">
+      <span class="tab-icon-wrap"><span class="tab-icon">📈</span></span>
+      <span>إحصائيات</span>
+    </div>
   </div>
-  <div class="tab" id="tab-btn-open" onclick="switchTab('open')">
-    <span class="tab-icon">➕</span>فتح منتج
-  </div>
-  <div class="tab" id="tab-btn-order" onclick="switchTab('order')">
-    <span class="tab-icon">📦</span>الطلبية
-  </div>
-  <div class="tab" id="tab-btn-types" onclick="switchTab('types')">
-    <span class="tab-icon">📋</span>الأنواع
-  </div>
-  <div class="tab" id="tab-btn-stats" onclick="switchTab('stats')">
-    <span class="tab-icon">📈</span>إحصائيات
-  </div>
+  <div id="footer-credit">Developed by <span>Mahmoud Reda</span></div>
 </div>
-
-<div id="footer-credit">Developed by Mahmoud Reda</div>
 
 </div><!-- end #app -->
 
@@ -718,71 +1543,81 @@
 // ===================== DATA =====================
 const DEFAULT_TYPES = [
   // --- الصوصات والتوابل والزيوت ---
-  { id: 'sauce',          name: 'الصوصات',               icon: '🫙', days: 14,  unit: 'days' },
-  { id: 'salt',           name: 'الملح',                 icon: '🧂', days: 365, unit: 'days' },
-  { id: 'fries_spice',    name: 'بهرات الفرايز',         icon: '🧂', days: 90,  unit: 'days' },
-  { id: 'vinegar',        name: 'الخل',                  icon: '🍶', days: 180, unit: 'days' },
-  { id: 'olive_oil',      name: 'زيت الزيتون',           icon: '🫒', days: 90,  unit: 'days' },
-  { id: 'cooking_oil',    name: 'زيت تشغيل',             icon: '🛢️', days: 30,  unit: 'days' },
-  { id: 'ketchup_mayo',   name: 'كراتين الكاتشب والمايونيز', icon: '📦', days: 60, unit: 'days' },
-  { id: 'cheese_sticker', name: 'استيكر كواترو تشيز',    icon: '🏷️', days: 365, unit: 'days' },
-  { id: 'pastrami_sticker', name: 'استيكر بسطرمة',      icon: '🏷️', days: 365, unit: 'days' },
-  { id: 'ketchup',        name: 'كاتشب',                 icon: '🍅', days: 30,  unit: 'days' },
-  { id: 'mayo',           name: 'مايونيز',               icon: '🫙', days: 14,  unit: 'days' },
+  { id: 'sauce',            name: 'الصوصات',                   icon: '🫙', days: 14,  unit: 'days' },
+  { id: 'salt',             name: 'الملح',                     icon: '🧂', days: 365, unit: 'days' },
+  { id: 'fries_spice',      name: 'بهرات الفرايز',             icon: '🧂', days: 90,  unit: 'days' },
+  { id: 'vinegar',          name: 'الخل',                      icon: '🍶', days: 180, unit: 'days' },
+  { id: 'olive_oil',        name: 'زيت الزيتون',               icon: '🫒', days: 90,  unit: 'days' },
+  { id: 'cooking_oil',      name: 'زيت تشغيل',                 icon: '🛢️', days: 30,  unit: 'days' },
+  { id: 'ketchup_mayo',     name: 'كراتين الكاتشب والمايونيز', icon: '📦', days: 60,  unit: 'days' },
+  { id: 'cheese_sticker',   name: 'استيكر كواترو تشيز',        icon: '🏷️', days: 365, unit: 'days' },
+  { id: 'pastrami_sticker', name: 'استيكر بسطرمة',             icon: '🏷️', days: 365, unit: 'days' },
+  { id: 'ketchup',          name: 'كاتشب',                     icon: '🍅', days: 30,  unit: 'days' },
+  { id: 'mayo',             name: 'مايونيز',                   icon: '🫙', days: 14,  unit: 'days' },
 
   // --- طازج وخضار ---
-  { id: 'olives',         name: 'الزيتون',               icon: '🫒', days: 14,  unit: 'days' },
-  { id: 'jalapeno',       name: 'الهالبينو',             icon: '🌶️', days: 14,  unit: 'days' },
-  { id: 'pickles',        name: 'المخلل المشكل',         icon: '🥒', days: 30,  unit: 'days' },
-  { id: 'lettuce',        name: 'الخس',                  icon: '🥬', days: 3,   unit: 'days' },
-  { id: 'eggs',           name: 'البيض',                 icon: '🥚', days: 21,  unit: 'days' },
+  { id: 'olives',           name: 'الزيتون',                   icon: '🫒', days: 14,  unit: 'days' },
+  { id: 'jalapeno',         name: 'الهالبينو',                 icon: '🌶️', days: 14,  unit: 'days' },
+  { id: 'pickles',          name: 'المخلل المشكل',             icon: '🥒', days: 30,  unit: 'days' },
+  { id: 'lettuce',          name: 'الخس',                      icon: '🥬', days: 3,   unit: 'days' },
+  { id: 'eggs',             name: 'البيض',                     icon: '🥚', days: 21,  unit: 'days' },
 
   // --- خبز وعجائن ---
-  { id: 'burger_bun',     name: 'عيش البرجر',            icon: '🍔', days: 3,   unit: 'days' },
-  { id: 'ciabatta',       name: 'عيش الشباتة',           icon: '🥖', days: 3,   unit: 'days' },
-  { id: 'hotdog_bun',     name: 'عيش هوت دوج',           icon: '🌭', days: 3,   unit: 'days' },
-  { id: 'croissant_p',    name: 'الكرواسون السادة',      icon: '🥐', days: 3,   unit: 'days' },
-  { id: 'croissant_t',    name: 'الكرواسون الرومي',      icon: '🥐', days: 3,   unit: 'days' },
-  { id: 'pizza_dough',    name: 'عجينة بيتزا بمشتملاتها', icon: '🍕', days: 3,   unit: 'days' },
-  { id: 'flour',          name: 'الدقيق',                icon: '🌾', days: 90,  unit: 'days' },
+  { id: 'burger_bun',       name: 'عيش البرجر',                icon: '🍔', days: 3,   unit: 'days' },
+  { id: 'ciabatta',         name: 'عيش الشباتة',               icon: '🥖', days: 3,   unit: 'days' },
+  { id: 'hotdog_bun',       name: 'عيش هوت دوج',               icon: '🌭', days: 3,   unit: 'days' },
+  { id: 'croissant_p',      name: 'الكرواسون السادة',          icon: '🥐', days: 3,   unit: 'days' },
+  { id: 'croissant_t',      name: 'الكرواسون الرومي',          icon: '🥐', days: 3,   unit: 'days' },
+  { id: 'pizza_dough',      name: 'عجينة بيتزا بمشتملاتها',    icon: '🍕', days: 3,   unit: 'days' },
+  { id: 'flour',            name: 'الدقيق',                    icon: '🌾', days: 90,  unit: 'days' },
 
   // --- لحوم وبروتين ---
-  { id: 'patty_cheddar',  name: 'الباتية الشيدر',        icon: '🥐', days: 3,   unit: 'days' },
-  { id: 'patty_white',    name: 'الباتية البيضاء',       icon: '🥐', days: 3,   unit: 'days' },
-  { id: 'fries',          name: 'فرايز',                 icon: '🍟', days: 7,   unit: 'days' },
-  { id: 'strips',         name: 'استربس',                icon: '🍗', days: 7,   unit: 'days' },
-  { id: 'burger',         name: 'برجر',                  icon: '🥩', days: 7,   unit: 'days' },
-  { id: 'hotdog',         name: 'هوت دوج',               icon: '🌭', days: 7,   unit: 'days' },
-  { id: 'pastrami',       name: 'بسطرمة',                icon: '🥓', days: 14,  unit: 'days' },
-  { id: 'pepperoni',      name: 'ببروني',                icon: '🍕', days: 14,  unit: 'days' },
+  { id: 'patty_cheddar',    name: 'الباتية الشيدر',            icon: '🥐', days: 3,   unit: 'days' },
+  { id: 'patty_white',      name: 'الباتية البيضاء',           icon: '🥐', days: 3,   unit: 'days' },
+  { id: 'fries',            name: 'فرايز',                     icon: '🍟', days: 7,   unit: 'days' },
+  { id: 'strips',           name: 'استربس',                    icon: '🍗', days: 7,   unit: 'days' },
+  { id: 'burger',           name: 'برجر',                      icon: '🥩', days: 7,   unit: 'days' },
+  { id: 'hotdog',           name: 'هوت دوج',                   icon: '🌭', days: 7,   unit: 'days' },
+  { id: 'pastrami',         name: 'بسطرمة',                    icon: '🥓', days: 14,  unit: 'days' },
+  { id: 'pepperoni',        name: 'ببروني',                    icon: '🍕', days: 14,  unit: 'days' },
 
   // --- مخبوزات وحلويات ---
-  { id: 'mini_muffin',    name: 'ميني مافن',             icon: '🧁', days: 5,   unit: 'days' },
-  { id: 'brownies',       name: 'براونيز',               icon: '🍫', days: 5,   unit: 'days' },
-  { id: 'cake',           name: 'كيك',                   icon: '🍰', days: 5,   unit: 'days' },
-  { id: 'cookies',        name: 'كوكيز',                 icon: '🍪', days: 7,   unit: 'days' },
+  { id: 'mini_muffin',      name: 'ميني مافن',                 icon: '🧁', days: 5,   unit: 'days' },
+  { id: 'brownies',         name: 'براونيز',                   icon: '🍫', days: 5,   unit: 'days' },
+  { id: 'cake',             name: 'كيك',                       icon: '🍰', days: 5,   unit: 'days' },
+  { id: 'cookies',          name: 'كوكيز',                     icon: '🍪', days: 7,   unit: 'days' },
 
   // --- كافيه ومشروبات ---
-  { id: 'syrup',          name: 'سيروب',                 icon: '🧴', days: 30,  unit: 'days' },
-  { id: 'milk',           name: 'حليب',                  icon: '🥛', days: 3,   unit: 'days' },
-  { id: 'cream',          name: 'كريمة',                 icon: '🍶', days: 3,   unit: 'days' },
-  { id: 'caramel',        name: 'صوص كراميل',            icon: '🍮', days: 30,  unit: 'days' },
-  { id: 'chocolate',      name: 'صوص شوكولاتة',          icon: '🍫', days: 30,  unit: 'days' },
-  { id: 'pistachio',      name: 'معجون فستق',            icon: '🟢', days: 14,  unit: 'days' },
-  { id: 'vanilla',        name: 'خلاصة فانيليا',         icon: '🌿', days: 90,  unit: 'days' },
-  { id: 'matcha',         name: 'ماتشا',                 icon: '🍵', days: 14,  unit: 'days' },
-  { id: 'espresso',       name: 'حبوب قهوة مطحونة',     icon: '☕', days: 14,  unit: 'days' },
-  { id: 'whipping',       name: 'ويبينج كريم',           icon: '🧁', days: 3,   unit: 'days' },
-  { id: 'condensed',      name: 'حليب مكثف',            icon: '🥄', days: 14,  unit: 'days' },
-  { id: 'butter',         name: 'زبدة',                 icon: '🧈', days: 14,  unit: 'days' },
-  { id: 'jam',            name: 'مربى',                 icon: '🍓', days: 30,  unit: 'days' },
-  { id: 'cheese',         name: 'جبن',                  icon: '🧀', days: 7,   unit: 'days' },
-  { id: 'pesto',          name: 'بيستو',                icon: '🌱', days: 7,   unit: 'days' },
-  { id: 'tahini',         name: 'طحينة',                icon: '🌰', days: 30,  unit: 'days' },
-  { id: 'yeast',          name: 'خميرة',                icon: '🧫', days: 14,  unit: 'days' },
-  { id: 'juice',          name: 'عصير طازج',            icon: '🧃', days: 3,   unit: 'days' },
-  { id: 'cold_brew',      name: 'كولد برو',              icon: '🧊', days: 7,   unit: 'days' },
+  { id: 'syrup',            name: 'سيروب',                     icon: '🧴', days: 30,  unit: 'days' },
+  { id: 'milk',             name: 'حليب',                      icon: '🥛', days: 3,   unit: 'days' },
+  { id: 'cream',            name: 'كريمة',                     icon: '🍶', days: 3,   unit: 'days' },
+  { id: 'caramel',          name: 'صوص كراميل',                icon: '🍮', days: 30,  unit: 'days' },
+  { id: 'chocolate',        name: 'صوص شوكولاتة',              icon: '🍫', days: 30,  unit: 'days' },
+  { id: 'pistachio',        name: 'معجون فستق',                icon: '🟢', days: 14,  unit: 'days' },
+  { id: 'vanilla',          name: 'خلاصة فانيليا',             icon: '🌿', days: 90,  unit: 'days' },
+  { id: 'matcha',           name: 'ماتشا',                     icon: '🍵', days: 14,  unit: 'days' },
+  { id: 'espresso',         name: 'حبوب قهوة مطحونة',         icon: '☕', days: 14,  unit: 'days' },
+  { id: 'whipping',         name: 'ويبينج كريم',               icon: '🧁', days: 3,   unit: 'days' },
+  { id: 'condensed',        name: 'حليب مكثف',                icon: '🥄', days: 14,  unit: 'days' },
+  { id: 'butter',           name: 'زبدة',                     icon: '🧈', days: 14,  unit: 'days' },
+  { id: 'jam',              name: 'مربى',                     icon: '🍓', days: 30,  unit: 'days' },
+  { id: 'cheese',           name: 'جبن',                      icon: '🧀', days: 7,   unit: 'days' },
+  { id: 'pesto',            name: 'بيستو',                    icon: '🌱', days: 7,   unit: 'days' },
+  { id: 'tahini',           name: 'طحينة',                    icon: '🌰', days: 30,  unit: 'days' },
+  { id: 'yeast',            name: 'خميرة',                    icon: '🧫', days: 14,  unit: 'days' },
+  { id: 'juice',            name: 'عصير طازج',                icon: '🧃', days: 3,   unit: 'days' },
+  { id: 'cold_brew',        name: 'كولد برو',                  icon: '🧊', days: 7,   unit: 'days' },
 ];
+
+function getHiddenDefaults() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('hidden_default_types') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveHiddenDefaults(arr) {
+  try { localStorage.setItem('hidden_default_types', JSON.stringify(arr)); } catch (e) {}
+}
 
 function loadTypes() {
   let list = [];
@@ -792,27 +1627,26 @@ function loadTypes() {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed)) list = parsed;
     }
-  } catch(e) { list = []; }
+  } catch (e) { list = []; }
 
+  const hidden = new Set(getHiddenDefaults());
   const map = new Map();
-  DEFAULT_TYPES.forEach(t => map.set(t.id, t));
-  if (Array.isArray(list)) {
-    list.forEach(t => {
-      if (t && t.id) {
-        const existing = map.get(t.id) || {};
-        map.set(t.id, { ...existing, ...t });
-      }
-    });
-  }
+  DEFAULT_TYPES.forEach(t => {
+    if (!hidden.has(t.id)) map.set(t.id, t);
+  });
+  list.forEach(t => {
+    if (t && t.id && !hidden.has(t.id)) {
+      const existing = map.get(t.id) || {};
+      map.set(t.id, { ...existing, ...t });
+    }
+  });
 
   const result = Array.from(map.values());
-  try {
-    localStorage.setItem('product_types', JSON.stringify(result));
-  } catch(e) {}
+  try { localStorage.setItem('product_types', JSON.stringify(result)); } catch (e) {}
   return result;
 }
 function saveTypes(types) {
-  try { localStorage.setItem('product_types', JSON.stringify(types)); } catch(e) {}
+  try { localStorage.setItem('product_types', JSON.stringify(types)); } catch (e) {}
 }
 
 function loadItems() {
@@ -822,29 +1656,46 @@ function loadItems() {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed)) return parsed;
     }
-  } catch(e) {}
+  } catch (e) {}
   return [];
 }
 function saveItems(items) {
-  try { localStorage.setItem('opened_items', JSON.stringify(items)); } catch(e) {}
+  try { localStorage.setItem('opened_items', JSON.stringify(items)); } catch (e) {}
 }
 
 function loadHistory() {
   try {
     const h = JSON.parse(localStorage.getItem('deleted_history') || '[]');
     return Array.isArray(h) ? h : [];
-  } catch(e) { return []; }
+  } catch (e) { return []; }
 }
-function saveHistory(item, typeName) {
+function saveToHistory(item, typeName, typeIcon) {
   try {
     const h = loadHistory();
-    h.unshift({ ...item, typeName, deletedAt: new Date().toISOString() });
+    h.unshift({ ...item, typeName, typeIcon, deletedAt: new Date().toISOString() });
     if (h.length > 100) h.splice(100);
     localStorage.setItem('deleted_history', JSON.stringify(h));
-  } catch(e) {}
+  } catch (e) {}
 }
 
 // ===================== HELPERS =====================
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function escAttr(str) {
+  return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+function toLocalInputValue(dateObj) {
+  const d = new Date(dateObj);
+  if (isNaN(d.getTime())) return '';
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
 function now() { return new Date(); }
 function expiryDate(openedAt, type) {
   const d = new Date(openedAt);
@@ -858,46 +1709,85 @@ function formatDate(d) {
   try {
     const dt = new Date(d);
     if (isNaN(dt.getTime())) return 'تاريخ غير صالح';
-    return dt.toLocaleDateString('ar-EG', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-  } catch(e) {
+    return dt.toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
     return 'غير محدد';
+  }
+}
+function formatShortDate(d) {
+  try {
+    const dt = new Date(d);
+    if (isNaN(dt.getTime())) return '—';
+    return dt.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    return '—';
   }
 }
 function formatLeft(ms) {
   if (ms <= 0) return 'منتهية';
   const totalMins = Math.floor(ms / 60000);
-  if (totalMins < 60) return `${totalMins} دقيقة`;
+  if (totalMins < 60) return `${totalMins} د`;
   const totalHours = Math.floor(ms / 3600000);
-  if (totalHours < 24) return `${totalHours} ساعة`;
+  if (totalHours < 24) return `${totalHours} س`;
   const days = Math.floor(totalHours / 24);
   const hours = totalHours % 24;
-  return hours > 0 ? `${days} يوم و${hours} ساعة` : `${days} يوم`;
+  return hours > 0 ? `${days} ي · ${hours} س` : `${days} يوم`;
 }
 function getStatus(ms) {
-  if (ms <= 0) return 'expired';
-  if (ms < 3600000) return 'expired';
+  if (ms <= 0 || ms < 3600000) return 'expired';
   if (ms <= 3 * 24 * 3600000) return 'soon';
   return 'ok';
 }
+function getLifePct(openedAt, exp, ms) {
+  const total = new Date(exp) - new Date(openedAt);
+  if (total <= 0 || ms <= 0) return 0;
+  return Math.max(4, Math.min(100, Math.round((ms / total) * 100)));
+}
 
+let toastTimer = null;
 function toast(msg) {
   const t = document.getElementById('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function onSearchInput(inputId, clearId, cb) {
+  const inp = document.getElementById(inputId);
+  const btn = document.getElementById(clearId);
+  if (btn) btn.classList.toggle('show', !!(inp && inp.value.trim()));
+  cb();
+}
+function clearSearch(inputId, clearId, cb) {
+  const inp = document.getElementById(inputId);
+  const btn = document.getElementById(clearId);
+  if (inp) inp.value = '';
+  if (btn) btn.classList.remove('show');
+  cb();
 }
 
 // ===================== THEME =====================
+function syncThemeColor() {
+  const isLight = document.documentElement.classList.contains('light');
+  const meta = document.getElementById('meta-theme-color');
+  if (meta) meta.setAttribute('content', isLight ? '#be123c' : '#0d0809');
+}
 function toggleTheme() {
   const isLight = document.documentElement.classList.toggle('light');
-  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) {}
   document.getElementById('theme-btn').textContent = isLight ? '🌙' : '☀️';
+  syncThemeColor();
 }
 function loadTheme() {
-  if (localStorage.getItem('theme') === 'light') {
-    document.documentElement.classList.add('light');
-    document.getElementById('theme-btn').textContent = '🌙';
-  }
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.add('light');
+      document.getElementById('theme-btn').textContent = '🌙';
+    }
+  } catch (e) {}
+  syncThemeColor();
 }
 
 // ===================== NOTIFICATIONS =====================
@@ -919,7 +1809,8 @@ function checkAndNotify() {
   const types = loadTypes();
   const typeMap = {};
   types.forEach(t => typeMap[t.id] = t);
-  const notified = JSON.parse(localStorage.getItem('notified_ids') || '[]');
+  let notified = [];
+  try { notified = JSON.parse(localStorage.getItem('notified_ids') || '[]'); } catch (e) {}
   const newNotified = [...notified];
 
   items.forEach(item => {
@@ -936,18 +1827,50 @@ function checkAndNotify() {
       newNotified.push('soon_' + item.id);
     }
   });
-  localStorage.setItem('notified_ids', JSON.stringify(newNotified));
+  try { localStorage.setItem('notified_ids', JSON.stringify(newNotified)); } catch (e) {}
+}
+
+// ===================== BADGES & HEADER STATUS =====================
+function updateBadges(expiredCount, soonCount) {
+  const expBadge = document.getElementById('badge-expired');
+  if (expBadge) {
+    expBadge.textContent = expiredCount > 99 ? '99+' : String(expiredCount);
+    expBadge.classList.toggle('show', expiredCount > 0);
+  }
+
+  const orderData = loadOrderData();
+  const selectedCount = ORDER_CHECKLIST.reduce(
+    (sum, sec) => sum + sec.items.filter(it => orderData[it.id]?.needed).length, 0
+  );
+  const ordBadge = document.getElementById('badge-order');
+  if (ordBadge) {
+    ordBadge.textContent = selectedCount > 99 ? '99+' : String(selectedCount);
+    ordBadge.classList.toggle('show', selectedCount > 0);
+  }
+
+  const dot = document.getElementById('header-status-dot');
+  const sub = document.getElementById('header-subtitle');
+  if (dot && sub) {
+    dot.className = 'status-dot' + (expiredCount > 0 ? ' danger' : soonCount > 0 ? ' warn' : '');
+    const todayStr = new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'short' });
+    if (expiredCount > 0) sub.textContent = `${expiredCount} منتهي · ${todayStr}`;
+    else if (soonCount > 0) sub.textContent = `${soonCount} قريباً · ${todayStr}`;
+    else sub.textContent = `كل شيء سليم · ${todayStr}`;
+  }
 }
 
 // ===================== TABS =====================
 function switchTab(name) {
-  ['dashboard','open','order','stats','types'].forEach(n => {
+  ['dashboard', 'open', 'order', 'stats', 'types'].forEach(n => {
     const btn = document.getElementById('tab-btn-' + n);
     if (btn) btn.classList.toggle('active', n === name);
   });
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  document.getElementById('content-area').scrollTop = 0;
+  const target = document.getElementById('tab-' + name);
+  if (target) target.classList.add('active');
+  const area = document.getElementById('content-area');
+  if (area) area.scrollTop = 0;
+
   if (name === 'dashboard') renderDashboard();
   if (name === 'open') renderOpenForm();
   if (name === 'types') renderTypes();
@@ -956,6 +1879,15 @@ function switchTab(name) {
 }
 
 // ===================== DASHBOARD =====================
+let dashFilter = 'all';
+function setDashFilter(f) {
+  dashFilter = f;
+  document.querySelectorAll('#dash-chips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.filter === f);
+  });
+  renderDashboard();
+}
+
 function buildEntries() {
   const items = loadItems();
   const types = loadTypes();
@@ -978,21 +1910,35 @@ function buildEntries() {
 function renderDashboard() {
   try {
     const { expired, soon, ok } = buildEntries();
+    updateBadges(expired.length, soon.length);
 
     const statsRow = document.getElementById('stats-row');
     if (statsRow) {
       statsRow.innerHTML = `
-        <div class="stat-card red"><div class="num">${expired.length}</div><div class="lbl">❌ منتهية</div></div>
-        <div class="stat-card yellow"><div class="num">${soon.length}</div><div class="lbl">⚠️ قريباً</div></div>
-        <div class="stat-card green"><div class="num">${ok.length}</div><div class="lbl">✅ صالحة</div></div>
+        <div class="stat-card red" onclick="setDashFilter('${dashFilter === 'expired' ? 'all' : 'expired'}')">
+          <span class="stat-emoji">❌</span>
+          <div class="num">${expired.length}</div>
+          <div class="lbl">منتهية</div>
+        </div>
+        <div class="stat-card yellow" onclick="setDashFilter('${dashFilter === 'soon' ? 'all' : 'soon'}')">
+          <span class="stat-emoji">⚠️</span>
+          <div class="num">${soon.length}</div>
+          <div class="lbl">قريباً</div>
+        </div>
+        <div class="stat-card green" onclick="setDashFilter('${dashFilter === 'ok' ? 'all' : 'ok'}')">
+          <span class="stat-emoji">✅</span>
+          <div class="num">${ok.length}</div>
+          <div class="lbl">صالحة</div>
+        </div>
       `;
     }
 
     const alertSec = document.getElementById('alert-section');
     if (alertSec) {
       alertSec.innerHTML = expired.length > 0
-        ? `<div style="background:var(--red-bg);border:1px solid var(--red);border-radius:10px;padding:11px 14px;margin-bottom:14px;color:var(--red);font-weight:bold;">
-            ⚠️ ${expired.length} منتج منتهي الصلاحية يحتاج مراجعة فورية!
+        ? `<div class="alert-banner">
+             <span class="alert-pulse"></span>
+             <span>${expired.length} منتج منتهي الصلاحية يحتاج مراجعة فورية!</span>
            </div>`
         : '';
     }
@@ -1001,20 +1947,39 @@ function renderDashboard() {
     const sortMode = document.getElementById('sort-select')?.value || 'expiry';
 
     function filterAndSort(arr) {
-      let res = arr;
+      let res = [...arr];
       if (query) {
-        res = arr.filter(e => (e.item.name || e.type.name).toLowerCase().includes(query) ||
-          e.type.name.toLowerCase().includes(query));
+        res = res.filter(e =>
+          (e.item.name || e.type.name).toLowerCase().includes(query) ||
+          e.type.name.toLowerCase().includes(query) ||
+          (e.item.notes || '').toLowerCase().includes(query)
+        );
       }
-      if (sortMode === 'name') res.sort((a,b) => (a.item.name||a.type.name).localeCompare(b.item.name||b.type.name, 'ar'));
-      else if (sortMode === 'opened') res.sort((a,b) => new Date(b.item.openedAt) - new Date(a.item.openedAt));
-      else res.sort((a,b) => a.ms - b.ms);
+      if (sortMode === 'name') res.sort((a, b) => (a.item.name || a.type.name).localeCompare(b.item.name || b.type.name, 'ar'));
+      else if (sortMode === 'opened') res.sort((a, b) => new Date(b.item.openedAt) - new Date(a.item.openedAt));
+      else res.sort((a, b) => a.ms - b.ms);
       return res;
     }
 
-    renderList('list-soon',    filterAndSort(soon),    'لا يوجد منتجات تنتهي قريباً ✨');
-    renderList('list-ok',      filterAndSort(ok),      'لا يوجد منتجات صالحة مسجلة');
-    renderList('list-expired', filterAndSort(expired), 'لا يوجد منتجات منتهية ✅');
+    const fExp = filterAndSort(expired);
+    const fSoon = filterAndSort(soon);
+    const fOk = filterAndSort(ok);
+
+    document.getElementById('cnt-expired').textContent = fExp.length;
+    document.getElementById('cnt-soon').textContent = fSoon.length;
+    document.getElementById('cnt-ok').textContent = fOk.length;
+
+    const showExp = dashFilter === 'all' ? fExp.length > 0 : dashFilter === 'expired';
+    const showSoon = dashFilter === 'all' || dashFilter === 'soon';
+    const showOk = dashFilter === 'all' || dashFilter === 'ok';
+
+    document.getElementById('sec-expired').style.display = showExp ? '' : 'none';
+    document.getElementById('sec-soon').style.display = showSoon ? '' : 'none';
+    document.getElementById('sec-ok').style.display = showOk ? '' : 'none';
+
+    renderList('list-expired', fExp, 'لا يوجد منتجات منتهية ✅', '🎉');
+    renderList('list-soon',    fSoon, 'لا يوجد منتجات تنتهي قريباً', '✨');
+    renderList('list-ok',      fOk,   'لا يوجد منتجات صالحة مسجلة حالياً — اضغط فتح منتج للبدء', '📭');
 
     checkAndNotify();
   } catch (err) {
@@ -1022,31 +1987,45 @@ function renderDashboard() {
   }
 }
 
-function renderList(id, entries, emptyMsg) {
+function renderList(id, entries, emptyMsg, emptyIcon = '📦') {
   const el = document.getElementById(id);
+  if (!el) return;
   if (entries.length === 0) {
-    el.innerHTML = `<div style="color:var(--text2);font-size:0.88rem;padding:10px 0;">${emptyMsg}</div>`;
+    el.innerHTML = `<div class="empty-state"><span class="em-icon">${emptyIcon}</span>${emptyMsg}</div>`;
     return;
   }
   el.innerHTML = entries.map(e => {
-    const cls = e.status === 'expired' ? 'expired' : e.status === 'soon' ? 'yellow' : '';
-    const badgeCls = e.status === 'expired' ? 'expired' : e.status === 'soon' ? 'yellow' : 'green';
-    const label2 = e.status === 'expired' ? 'منتهي' : formatLeft(e.ms);
-    const safeName = (e.item.name||e.type.name).replace(/'/g,"\\'");
+    const cls = e.status === 'expired' ? 'expired' : e.status === 'soon' ? 'yellow' : 'green';
+    const badgeText = e.status === 'expired' ? 'منتهي' : formatLeft(e.ms);
+    const pct = e.status === 'expired' ? 100 : getLifePct(e.item.openedAt, e.exp, e.ms);
+    const title = e.item.name || e.type.name;
+    const subType = e.item.name ? ` · ${escHtml(e.type.name)}` : '';
+    const safeName = escAttr(title);
+    const safeId = escAttr(e.item.id);
     return `
       <div class="product-card ${cls}">
-        <span style="font-size:1.4rem;flex-shrink:0;">${e.type.icon}</span>
-        <div class="info">
-          <div class="name">${e.item.name || e.type.name}</div>
-          <div class="meta">فُتح: ${formatDate(e.item.openedAt)} · ينتهي: ${formatDate(e.exp)}</div>
-          ${e.item.notes ? `<div class="meta" style="color:var(--text2);">📝 ${e.item.notes}</div>` : ''}
+        <div class="pc-top">
+          <div class="pc-icon">${escHtml(e.type.icon)}</div>
+          <div class="pc-info">
+            <div class="pc-head">
+              <div class="name">${escHtml(title)}</div>
+              <div class="badge ${cls}">${badgeText}</div>
+            </div>
+            <div class="meta">فُتح: ${formatShortDate(e.item.openedAt)}${subType}</div>
+            ${e.item.notes ? `<div class="note-pill">📝 ${escHtml(e.item.notes)}</div>` : ''}
+          </div>
         </div>
-        <div class="badge ${badgeCls}">${label2}</div>
-        <div class="card-actions">
-          <button class="del-btn" title="تعديل" onclick="editItem('${e.item.id}')">✏️</button>
-          <button class="del-btn" title="إعادة تعيين لليوم" onclick="resetItem('${e.item.id}')">🔄</button>
-          <button class="del-btn" title="فتح مرة تانية" onclick="reopenItem('${e.item.id}')">🔁</button>
-          <button class="del-btn" title="حذف" onclick="confirmDelete('${e.item.id}', '${safeName}')">🗑️</button>
+        <div class="life-bar">
+          <div class="life-fill ${cls}" style="width:${pct}%"></div>
+        </div>
+        <div class="pc-footer">
+          <div class="pc-exp-date">${e.status === 'expired' ? 'انتهى:' : 'ينتهي:'} <strong>${formatShortDate(e.exp)}</strong></div>
+          <div class="card-actions">
+            <button class="icon-action" title="تعديل" onclick="editItem('${safeId}')">✏️</button>
+            <button class="icon-action" title="إعادة تعيين لليوم" onclick="resetItem('${safeId}')">🔄</button>
+            <button class="icon-action" title="فتح نسخة جديدة" onclick="reopenItem('${safeId}')">🔁</button>
+            <button class="icon-action danger" title="حذف" onclick="confirmDelete('${safeId}', '${safeName}')">🗑️</button>
+          </div>
         </div>
       </div>`;
   }).join('');
@@ -1077,11 +2056,9 @@ function reopenItem(id) {
       sel.value = item.typeId;
       onTypeChange();
     }
-    // reset date to now
-    const d = new Date(); d.setSeconds(0,0);
-    document.getElementById('open-datetime').value = d.toISOString().slice(0,16);
+    document.getElementById('open-datetime').value = toLocalInputValue(new Date());
     toast('📋 اضغط تسجيل الفتح لفتح نسخة جديدة');
-  }, 150);
+  }, 120);
 }
 
 // ===================== EDIT ITEM =====================
@@ -1093,8 +2070,7 @@ function editItem(id) {
   editingId = id;
   document.getElementById('edit-name').value = item.name || '';
   document.getElementById('edit-notes').value = item.notes || '';
-  const d = new Date(item.openedAt); d.setSeconds(0,0);
-  document.getElementById('edit-datetime').value = d.toISOString().slice(0,16);
+  document.getElementById('edit-datetime').value = toLocalInputValue(item.openedAt);
   document.getElementById('edit-modal').classList.add('open');
 }
 function saveEdit() {
@@ -1109,7 +2085,7 @@ function saveEdit() {
   saveItems(items);
   closeEditModal();
   renderDashboard();
-  toast('✅ تم التعديل!');
+  toast('✅ تم حفظ التعديل!');
 }
 function closeEditModal() {
   document.getElementById('edit-modal').classList.remove('open');
@@ -1126,9 +2102,11 @@ function setMode(mode) {
   currentMode = mode;
   document.getElementById('mode-existing').style.display = mode === 'existing' ? '' : 'none';
   document.getElementById('mode-custom').style.display   = mode === 'custom'   ? '' : 'none';
-  document.getElementById('mode-btn-existing').className = mode === 'existing' ? 'btn' : 'btn secondary';
-  document.getElementById('mode-btn-custom').className   = mode === 'custom'   ? 'btn' : 'btn secondary';
+  document.getElementById('mode-btn-existing').className = mode === 'existing' ? 'seg-btn active' : 'seg-btn';
+  document.getElementById('mode-btn-custom').className   = mode === 'custom'   ? 'seg-btn active' : 'seg-btn';
   document.getElementById('open-preview').style.display = 'none';
+  if (mode === 'existing') onTypeChange();
+  else onCustomChange();
 }
 
 function renderOpenForm() {
@@ -1136,11 +2114,9 @@ function renderOpenForm() {
   const sel = document.getElementById('open-type');
   const val = sel.value;
   sel.innerHTML = '<option value="">-- اختر النوع --</option>' +
-    types.map(t => `<option value="${t.id}" ${t.id===val?'selected':''}>${t.icon} ${t.name} (${t.days} ${t.unit==='hours'?'ساعة':'يوم'})</option>`).join('');
-  const nowD = new Date(); nowD.setSeconds(0,0);
-  document.getElementById('open-datetime').value = nowD.toISOString().slice(0,16);
+    types.map(t => `<option value="${escHtml(t.id)}" ${t.id === val ? 'selected' : ''}>${escHtml(t.icon)} ${escHtml(t.name)} (${t.days} ${t.unit === 'hours' ? 'ساعة' : 'يوم'})</option>`).join('');
+  document.getElementById('open-datetime').value = toLocalInputValue(new Date());
   setMode(currentMode);
-  onTypeChange();
 }
 
 function onTypeChange() {
@@ -1149,25 +2125,24 @@ function onTypeChange() {
   const typeId = document.getElementById('open-type').value;
   const type = types.find(t => t.id === typeId);
   const preview = document.getElementById('open-preview');
-  if (!type) { preview.style.display = 'none'; return; }
   const dateVal = document.getElementById('open-datetime').value;
-  if (!dateVal) { preview.style.display = 'none'; return; }
+  if (!type || !dateVal) { preview.style.display = 'none'; return; }
   const exp = expiryDate(dateVal, type);
   preview.style.display = 'block';
-  preview.innerHTML = `✅ سينتهي بتاريخ: <strong>${formatDate(exp)}</strong> — صالح لمدة ${type.days} ${type.unit==='hours'?'ساعة':'يوم'}`;
+  preview.innerHTML = `📅 سينتهي بتاريخ: <strong>${formatDate(exp)}</strong><br>⏱ مدة الصلاحية: ${type.days} ${type.unit === 'hours' ? 'ساعة' : 'يوم'}`;
 }
 
 function onCustomChange() {
   if (currentMode !== 'custom') return;
-  const name  = document.getElementById('custom-name').value.trim();
-  const days  = parseInt(document.getElementById('custom-days').value);
-  const unit  = document.getElementById('custom-unit').value;
+  const name = document.getElementById('custom-name').value.trim();
+  const days = parseInt(document.getElementById('custom-days').value, 10);
+  const unit = document.getElementById('custom-unit').value;
   const dateVal = document.getElementById('open-datetime').value;
   const preview = document.getElementById('open-preview');
   if (!name || !days || !dateVal) { preview.style.display = 'none'; return; }
   const exp = expiryDate(dateVal, { days, unit });
   preview.style.display = 'block';
-  preview.innerHTML = `✅ <strong>${name}</strong> سينتهي بتاريخ: <strong>${formatDate(exp)}</strong> — صالح لمدة ${days} ${unit==='hours'?'ساعة':'يوم'}`;
+  preview.innerHTML = `📅 <strong>${escHtml(name)}</strong> سينتهي بتاريخ: <strong>${formatDate(exp)}</strong><br>⏱ مدة الصلاحية: ${days} ${unit === 'hours' ? 'ساعة' : 'يوم'}`;
 }
 
 function openProduct() {
@@ -1184,15 +2159,14 @@ function openProduct() {
     displayName = extraName;
   } else {
     const customName = document.getElementById('custom-name').value.trim();
-    const customDays = parseInt(document.getElementById('custom-days').value);
+    const customDays = parseInt(document.getElementById('custom-days').value, 10);
     const customUnit = document.getElementById('custom-unit').value;
     if (!customName) { toast('⚠️ اكتب اسم المنتج'); return; }
     if (!customDays || customDays < 1) { toast('⚠️ أدخل مدة صلاحية صحيحة'); return; }
     const shouldSave = document.getElementById('custom-save').checked;
     typeId = 'custom_' + Date.now();
     const types = loadTypes();
-    const newType = { id: typeId, name: customName, icon: '📦', days: customDays, unit: customUnit, _temp: !shouldSave };
-    types.push(newType);
+    types.push({ id: typeId, name: customName, icon: '📦', days: customDays, unit: customUnit, _temp: !shouldSave });
     saveTypes(types);
     displayName = extraName || '';
   }
@@ -1218,22 +2192,33 @@ function toggleAddTypeForm() {
   form.style.display = form.style.display === 'none' ? '' : 'none';
 }
 function renderTypes() {
-  const types = loadTypes();
-  document.getElementById('type-grid').innerHTML = types.map(t => `
+  const allTypes = loadTypes();
+  const q = (document.getElementById('types-search')?.value || '').trim().toLowerCase();
+  const types = q ? allTypes.filter(t => t.name.toLowerCase().includes(q)) : allTypes;
+  const cnt = document.getElementById('cnt-types');
+  if (cnt) cnt.textContent = types.length;
+
+  const grid = document.getElementById('type-grid');
+  if (!grid) return;
+  if (types.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span class="em-icon">🔍</span>لا يوجد أنواع مطابقة</div>`;
+    return;
+  }
+  grid.innerHTML = types.map(t => `
     <div class="type-card">
-      <div class="type-icon">${t.icon}</div>
+      <div class="type-icon">${escHtml(t.icon)}</div>
       <div class="type-info">
-        <div class="type-name">${t.name}</div>
-        <div class="type-dur">${t.days} ${t.unit==='hours'?'ساعة':'يوم'}</div>
+        <div class="type-name" title="${escHtml(t.name)}">${escHtml(t.name)}</div>
+        <div class="type-dur">${t.days} ${t.unit === 'hours' ? 'ساعة' : 'يوم'}</div>
       </div>
-      <button class="del-btn" onclick="confirmDeleteType('${t.id}', '${t.name.replace(/'/g,"\\'")}')">🗑️</button>
+      <button class="del-btn" title="حذف النوع" onclick="confirmDeleteType('${escAttr(t.id)}', '${escAttr(t.name)}')">🗑️</button>
     </div>
   `).join('');
 }
 function addType() {
   const name = document.getElementById('type-name').value.trim();
   const icon = document.getElementById('type-icon').value.trim() || '📦';
-  const days = parseInt(document.getElementById('type-days').value);
+  const days = parseInt(document.getElementById('type-days').value, 10);
   const unit = document.getElementById('type-unit').value;
   if (!name) { toast('⚠️ أدخل اسم المنتج'); return; }
   if (!days || days < 1) { toast('⚠️ أدخل مدة صالحة'); return; }
@@ -1252,138 +2237,155 @@ function addType() {
 const ORDER_DAYS = [2, 4, 6]; // الثلاثاء=2، الخميس=4، السبت=6
 const ORDER_DAYS_AR = { 0:'الأحد', 1:'الاثنين', 2:'الثلاثاء', 3:'الأربعاء', 4:'الخميس', 5:'الجمعة', 6:'السبت' };
 
-// قايمة الطلبية الثابتة مقسمة بفئات
 const ORDER_CHECKLIST = [
   { cat: '🫙 صوصات وتوابل', items: [
-    { id: 'sauces',       name: 'الصوصات' },
-    { id: 'salt',         name: 'الملح' },
-    { id: 'fries_spice',  name: 'بهرات الفرايز' },
-    { id: 'vinegar',      name: 'الخل' },
-    { id: 'olive_oil',    name: 'زيت الزيتون' },
-    { id: 'ketchup_mayo', name: 'كراتين الكاتشب والمايونيز' },
-    { id: 'cheese_sticker', name: 'استيكر كواترو تشيز' },
-    { id: 'cooking_oil', name: 'زيت تشغيل' },
+    { id: 'sauces',           name: 'الصوصات' },
+    { id: 'salt',             name: 'الملح' },
+    { id: 'fries_spice',      name: 'بهرات الفرايز' },
+    { id: 'vinegar',          name: 'الخل' },
+    { id: 'olive_oil',        name: 'زيت الزيتون' },
+    { id: 'ketchup_mayo',     name: 'كراتين الكاتشب والمايونيز' },
+    { id: 'cheese_sticker',   name: 'استيكر كواترو تشيز' },
+    { id: 'cooking_oil',      name: 'زيت تشغيل' },
   ]},
   { cat: '🥗 طازج وخضار', items: [
-    { id: 'olives',       name: 'الزيتون' },
-    { id: 'jalapeno',     name: 'الهالبينو' },
-    { id: 'pickles',      name: 'المخلل المشكل' },
-    { id: 'lettuce',      name: 'الخس' },
-    { id: 'eggs',         name: 'البيض' },
+    { id: 'olives',           name: 'الزيتون' },
+    { id: 'jalapeno',         name: 'الهالبينو' },
+    { id: 'pickles',          name: 'المخلل المشكل' },
+    { id: 'lettuce',          name: 'الخس' },
+    { id: 'eggs',             name: 'البيض' },
   ]},
   { cat: '🍞 خبز وعجائن', items: [
-    { id: 'burger_bun',   name: 'عيش البرجر' },
-    { id: 'ciabatta',     name: 'عيش الشباتة' },
-    { id: 'hotdog_bun',   name: 'عيش هوت دوج' },
-    { id: 'croissant_p',  name: 'الكرواسون السادة' },
-    { id: 'croissant_t',  name: 'الكرواسون الرومي' },
-    { id: 'pizza_dough',  name: 'عجينة بيتزا بمشتملاتها' },
-    { id: 'flour',        name: 'الدقيق' },
+    { id: 'burger_bun',       name: 'عيش البرجر' },
+    { id: 'ciabatta',         name: 'عيش الشباتة' },
+    { id: 'hotdog_bun',       name: 'عيش هوت دوج' },
+    { id: 'croissant_p',      name: 'الكرواسون السادة' },
+    { id: 'croissant_t',      name: 'الكرواسون الرومي' },
+    { id: 'pizza_dough',      name: 'عجينة بيتزا بمشتملاتها' },
+    { id: 'flour',            name: 'الدقيق' },
   ]},
   { cat: '🥩 لحوم وبروتين', items: [
-    { id: 'patty_cheddar',name: 'الباتية الشيدر' },
-    { id: 'patty_white',  name: 'الباتية البيضاء' },
-    { id: 'fries',        name: 'فرايز' },
-    { id: 'strips',       name: 'استربس' },
-    { id: 'burger',       name: 'برجر' },
-    { id: 'hotdog',       name: 'هوت دوج' },
-    { id: 'pastrami',     name: 'بسطرمة' },
+    { id: 'patty_cheddar',    name: 'الباتية الشيدر' },
+    { id: 'patty_white',      name: 'الباتية البيضاء' },
+    { id: 'fries',            name: 'فرايز' },
+    { id: 'strips',           name: 'استربس' },
+    { id: 'burger',           name: 'برجر' },
+    { id: 'hotdog',           name: 'هوت دوج' },
+    { id: 'pastrami',         name: 'بسطرمة' },
     { id: 'pastrami_sticker', name: 'استيكر بسطرمة' },
-    { id: 'pepperoni',    name: 'ببروني' },
+    { id: 'pepperoni',        name: 'ببروني' },
   ]},
   { cat: '🍰 مخبوزات وحلويات', items: [
-    { id: 'mini_muffin',  name: 'ميني مافن' },
-    { id: 'brownies',     name: 'براونيز' },
-    { id: 'cake',         name: 'كيك' },
-    { id: 'cookies',      name: 'كوكيز' },
+    { id: 'mini_muffin',      name: 'ميني مافن' },
+    { id: 'brownies',         name: 'براونيز' },
+    { id: 'cake',             name: 'كيك' },
+    { id: 'cookies',          name: 'كوكيز' },
   ]},
 ];
 
 function getNextOrderDay() {
-  const today = new Date();
-  const dow = today.getDay();
+  const dow = new Date().getDay();
   for (let i = 0; i <= 7; i++) {
     const d = (dow + i) % 7;
-    if (ORDER_DAYS.includes(d)) {
-      return { name: ORDER_DAYS_AR[d], daysLeft: i };
-    }
+    if (ORDER_DAYS.includes(d)) return { name: ORDER_DAYS_AR[d], daysLeft: i };
   }
+  return { name: 'الثلاثاء', daysLeft: 1 };
 }
 
 function loadOrderData() {
-  return JSON.parse(localStorage.getItem('order_data') || '{}');
+  try {
+    const parsed = JSON.parse(localStorage.getItem('order_data') || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (e) { return {}; }
 }
 function saveOrderData(data) {
-  localStorage.setItem('order_data', JSON.stringify(data));
+  try { localStorage.setItem('order_data', JSON.stringify(data)); } catch (e) {}
 }
 
 let orderFilter = 'all';
 function setOrderFilter(f) {
   orderFilter = f;
-  ['all','needed'].forEach(x => {
+  ['all', 'needed'].forEach(x => {
     const btn = document.getElementById('order-filter-' + x);
-    if (btn) btn.className = x === f ? 'btn' : 'btn secondary';
+    if (btn) btn.className = x === f ? 'seg-btn active' : 'seg-btn';
   });
   renderOrder();
 }
 
 function renderOrder() {
-  // --- Banner ---
   const next = getNextOrderDay();
+  const orderData = loadOrderData();
+  const totalSelected = ORDER_CHECKLIST.reduce(
+    (sum, sec) => sum + sec.items.filter(it => orderData[it.id]?.needed).length, 0
+  );
+  const { expired, soon } = buildEntries();
+  updateBadges(expired.length, soon.length);
+
   const banner = document.getElementById('order-next-day-banner');
   if (banner) {
     banner.innerHTML = `
       <div>
         <div class="day-label">📦 الطلبية القادمة</div>
-        <div class="day-name">${next.name}</div>
+        <div class="day-name">يوم ${next.name}</div>
+        <div class="order-sel-pill">✅ تم تحديد ${totalSelected} صنف</div>
       </div>
-      <div style="text-align:center;">
-        <div style="font-size:2rem;font-weight:900;">${next.daysLeft === 0 ? '🔴' : next.daysLeft}</div>
-        <div class="day-count">${next.daysLeft === 0 ? 'اليوم!' : next.daysLeft === 1 ? 'غداً' : 'يوم'}</div>
+      <div class="order-countdown-box">
+        <div class="order-countdown-num">${next.daysLeft === 0 ? '🔥' : next.daysLeft}</div>
+        <div class="order-countdown-lbl">${next.daysLeft === 0 ? 'اليوم!' : next.daysLeft === 1 ? 'غداً' : 'أيام'}</div>
       </div>
     `;
   }
 
-  const orderData = loadOrderData();
   const el = document.getElementById('order-list');
   if (!el) return;
 
+  const q = (document.getElementById('order-search')?.value || '').trim().toLowerCase();
   let html = '';
+
   ORDER_CHECKLIST.forEach(section => {
+    const catSelected = section.items.filter(it => orderData[it.id]?.needed).length;
     let sectionItems = section.items;
-    if (orderFilter === 'needed') {
-      sectionItems = sectionItems.filter(it => orderData[it.id]?.needed);
-    }
+    if (orderFilter === 'needed') sectionItems = sectionItems.filter(it => orderData[it.id]?.needed);
+    if (q) sectionItems = sectionItems.filter(it => it.name.toLowerCase().includes(q));
     if (sectionItems.length === 0) return;
 
-    html += `<div style="margin-bottom:4px; margin-top:16px; font-size:0.9rem; font-weight:bold; color:var(--accent2);">${section.cat}</div>`;
+    html += `
+      <div class="order-cat-head">
+        <span>${section.cat}</span>
+        <span class="order-cat-count ${catSelected > 0 ? 'has' : ''}">${catSelected > 0 ? catSelected + ' / ' : ''}${section.items.length}</span>
+      </div>`;
 
     sectionItems.forEach(it => {
       const od = orderData[it.id] || {};
       const isNeeded = !!od.needed;
       const qty = od.qty || '';
-      const cardCls = isNeeded ? 'order-item needed' : 'order-item';
-      const checkCls = isNeeded ? 'order-check checked' : 'order-check';
+      const safeId = escAttr(it.id);
       html += `
-        <div class="${cardCls}" id="order-row-${it.id}">
-          <div class="${checkCls}" id="order-check-${it.id}" onclick="toggleOrderNeeded('${it.id}')">
+        <div class="order-item ${isNeeded ? 'needed' : ''}" id="order-row-${escHtml(it.id)}" onclick="toggleOrderNeeded('${safeId}')">
+          <div class="order-check ${isNeeded ? 'checked' : ''}" id="order-check-${escHtml(it.id)}">
             ${isNeeded ? '✓' : ''}
           </div>
           <div class="order-item-info">
-            <div class="order-item-name">${it.name}</div>
+            <div class="order-item-name">${escHtml(it.name)}</div>
           </div>
-          <input class="order-qty" type="number" min="1" max="999"
-            placeholder="كمية"
-            value="${qty}"
-            onchange="updateOrderQty('${it.id}', this.value)"
-            title="الكمية المطلوبة"
-          />
+          <div class="qty-stepper" onclick="event.stopPropagation()">
+            <button class="qty-btn" type="button" onclick="stepOrderQty('${safeId}', -1)" title="إنقاص">−</button>
+            <input class="order-qty" type="number" min="1" max="999"
+              placeholder="0"
+              value="${qty}"
+              onchange="updateOrderQty('${safeId}', this.value)"
+              title="الكمية المطلوبة"
+            />
+            <button class="qty-btn" type="button" onclick="stepOrderQty('${safeId}', 1)" title="زيادة">+</button>
+          </div>
         </div>`;
     });
   });
 
-  if (html === '' && orderFilter === 'needed') {
-    html = `<div style="color:var(--text2);text-align:center;padding:30px 0;font-size:0.9rem;">لم تحدد أي منتجات للطلب بعد<br>✓ اضغط على المربع جنب أي منتج</div>`;
+  if (html === '') {
+    html = orderFilter === 'needed'
+      ? `<div class="empty-state" style="margin-top:14px;"><span class="em-icon">🛒</span>لم تحدد أي أصناف للطلب بعد<br>اضغط على أي صنف لإضافته للقائمة</div>`
+      : `<div class="empty-state" style="margin-top:14px;"><span class="em-icon">🔍</span>لا يوجد أصناف مطابقة للبحث</div>`;
   }
   el.innerHTML = html;
 }
@@ -1396,11 +2398,25 @@ function toggleOrderNeeded(id) {
   renderOrder();
 }
 
+function stepOrderQty(id, delta) {
+  const data = loadOrderData();
+  if (!data[id]) data[id] = {};
+  const curr = parseInt(data[id].qty, 10) || 0;
+  const next = Math.max(0, Math.min(999, curr + delta));
+  data[id].qty = next > 0 ? next : null;
+  if (next > 0) data[id].needed = true;
+  saveOrderData(data);
+  renderOrder();
+}
+
 function updateOrderQty(id, val) {
   const data = loadOrderData();
   if (!data[id]) data[id] = {};
-  data[id].qty = val ? parseInt(val) : null;
+  const num = parseInt(val, 10);
+  data[id].qty = num > 0 ? Math.min(999, num) : null;
+  if (num > 0) data[id].needed = true;
   saveOrderData(data);
+  renderOrder();
 }
 
 function clearOrder() {
@@ -1435,26 +2451,28 @@ function shareOrderWhatsApp() {
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
 
-
-
-
+// ===================== STATS =====================
 function renderStats() {
+  const { expired, soon, ok } = buildEntries();
   const items = loadItems();
   const types = loadTypes();
   const typeMap = {};
   types.forEach(t => typeMap[t.id] = t);
   const history = loadHistory();
 
-  // Type counts
+  const total = items.length;
+  const pctOk = total ? Math.round((ok.length / total) * 100) : 0;
+  const pctSoon = total ? Math.round((soon.length / total) * 100) : 0;
+  const pctExp = total ? Math.max(0, 100 - pctOk - pctSoon) : 0;
+
   const typeCounts = {};
   items.forEach(item => {
     typeCounts[item.typeId] = (typeCounts[item.typeId] || 0) + 1;
   });
-  const topEntry = Object.entries(typeCounts).sort((a,b) => b[1]-a[1])[0];
-  const topName  = topEntry ? (typeMap[topEntry[0]]?.name || topEntry[0]) : null;
-  const topIcon  = topEntry ? (typeMap[topEntry[0]]?.icon || '📦') : '';
+  const topEntry = Object.entries(typeCounts).sort((a, b) => b[1] - a[1])[0];
+  const topName = topEntry ? (typeMap[topEntry[0]]?.name || topEntry[0]) : null;
+  const topIcon = topEntry ? (typeMap[topEntry[0]]?.icon || '📦') : '';
 
-  // This week
   const weekAgo = Date.now() - 7 * 24 * 3600000;
   const thisWeek = items.filter(i => new Date(i.openedAt).getTime() >= weekAgo).length;
 
@@ -1462,34 +2480,48 @@ function renderStats() {
     <div class="form-card">
       <h2>📊 إحصائيات عامة</h2>
       <div class="big-stat">
-        <div class="stat-card green"><div class="num">${items.length}</div><div class="lbl">منتج مسجل الآن</div></div>
-        <div class="stat-card yellow"><div class="num">${thisWeek}</div><div class="lbl">فُتح هذا الأسبوع</div></div>
-        <div class="stat-card red"><div class="num">${history.length}</div><div class="lbl">محذوف من قبل</div></div>
-        <div class="stat-card"><div class="num">${items.length + history.length}</div><div class="lbl">إجمالي المسجلات</div></div>
+        <div class="stat-card green"><span class="stat-emoji">📦</span><div class="num">${items.length}</div><div class="lbl">منتج مسجل الآن</div></div>
+        <div class="stat-card yellow"><span class="stat-emoji">🗓️</span><div class="num">${thisWeek}</div><div class="lbl">فُتح هذا الأسبوع</div></div>
+        <div class="stat-card red"><span class="stat-emoji">🗑️</span><div class="num">${history.length}</div><div class="lbl">محذوف من قبل</div></div>
+        <div class="stat-card"><span class="stat-emoji">📋</span><div class="num">${types.length}</div><div class="lbl">نوع محفوظ</div></div>
       </div>
+
+      ${total > 0 ? `
+        <div style="margin-top:8px;">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text2);">نسبة سلامة المخزون المفتوح</div>
+          <div class="breakdown-bar">
+            <div class="bd-seg bd-green" style="width:${pctOk}%"></div>
+            <div class="bd-seg bd-yellow" style="width:${pctSoon}%"></div>
+            <div class="bd-seg bd-red" style="width:${pctExp}%"></div>
+          </div>
+          <div class="bd-legend">
+            <span style="color:var(--green);">● صالحة ${pctOk}%</span>
+            <span style="color:var(--yellow);">● قريباً ${pctSoon}%</span>
+            <span style="color:var(--red);">● منتهية ${pctExp}%</span>
+          </div>
+        </div>` : ''}
+
       ${topName ? `
-        <div style="background:var(--card2);padding:12px 14px;border-radius:10px;border:1px solid var(--border);font-size:0.95rem;">
-          🏆 أكثر منتج مفتوح حالياً: <strong>${topIcon} ${topName}</strong>
-          <span style="color:var(--text2);"> (${topEntry[1]} مرة)</span>
+        <div class="top-item-box">
+          <span style="font-size:1.5rem;">🏆</span>
+          <div>
+            <div style="font-size:0.74rem; color:var(--text2); font-weight:600;">أكثر منتج مفتوح حالياً</div>
+            <div style="font-weight:800;">${escHtml(topIcon)} ${escHtml(topName)} <span style="color:var(--text2); font-weight:600;">(${topEntry[1]} مرة)</span></div>
+          </div>
         </div>` : ''}
     </div>
 
     <div class="form-card">
       <h2>🗂️ سجل المحذوفات</h2>
       ${history.length === 0
-        ? '<div style="color:var(--text2);font-size:0.9rem;">لا يوجد سجل بعد — ستظهر هنا المنتجات المحذوفة</div>'
+        ? `<div class="empty-state"><span class="em-icon">🕒</span>لا يوجد سجل بعد — ستظهر هنا المنتجات المحذوفة</div>`
         : history.map(h => `
           <div class="history-item">
-            <div>
-              <div style="font-weight:bold;font-size:0.92rem;">${h.name || h.typeName}</div>
-              <div style="font-size:0.75rem;color:var(--text2);">
-                فُتح: ${formatDate(h.openedAt)}
-              </div>
-              <div style="font-size:0.75rem;color:var(--text2);">
-                حُذف: ${formatDate(h.deletedAt)}
-              </div>
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:800; font-size:0.9rem;">${escHtml(h.name || h.typeName)}</div>
+              <div style="font-size:0.73rem; color:var(--text2); margin-top:2px;">فُتح: ${formatShortDate(h.openedAt)} · حُذف: ${formatShortDate(h.deletedAt)}</div>
             </div>
-            <div style="font-size:1.3rem;">${h.typeIcon || '📦'}</div>
+            <div class="history-icon">${escHtml(h.typeIcon || '📦')}</div>
           </div>`).join('')
       }
     </div>
@@ -1506,7 +2538,7 @@ function confirmDelete(id, name) {
 }
 function confirmDeleteType(id, name) {
   pendingDelete = { type: 'type', id };
-  document.getElementById('del-msg').textContent = `هل تريد حذف نوع "${name}"؟ سيتم حذف كل المنتجات من هذا النوع.`;
+  document.getElementById('del-msg').textContent = `هل تريد حذف نوع "${name}"؟ سيتم حذف كل المنتجات المفتوحة من هذا النوع.`;
   document.getElementById('del-confirm-btn').onclick = doDelete;
   document.getElementById('del-modal').classList.add('open');
 }
@@ -1525,23 +2557,24 @@ function doDelete() {
     renderDashboard();
     toast('🗑️ تم الحذف');
   } else {
-    const types = loadTypes().filter(t => t.id !== pendingDelete.id);
-    saveTypes(types);
+    const delId = pendingDelete.id;
+    if (DEFAULT_TYPES.some(d => d.id === delId)) {
+      const hidden = getHiddenDefaults();
+      if (!hidden.includes(delId)) {
+        hidden.push(delId);
+        saveHiddenDefaults(hidden);
+      }
+    }
+    saveTypes(loadTypes().filter(t => t.id !== delId));
     const items = loadItems();
-    items.filter(i => i.typeId === pendingDelete.id).forEach(item => {
+    items.filter(i => i.typeId === delId).forEach(item => {
       saveToHistory(item, 'نوع محذوف', '📦');
     });
-    saveItems(items.filter(i => i.typeId !== pendingDelete.id));
+    saveItems(items.filter(i => i.typeId !== delId));
     renderTypes();
     toast('🗑️ تم حذف النوع');
   }
   closeModal();
-}
-function saveToHistory(item, typeName, typeIcon) {
-  const h = loadHistory();
-  h.unshift({ ...item, typeName, typeIcon, deletedAt: new Date().toISOString() });
-  if (h.length > 100) h.splice(100);
-  localStorage.setItem('deleted_history', JSON.stringify(h));
 }
 function closeModal() {
   document.getElementById('del-modal').classList.remove('open');
@@ -1562,7 +2595,6 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
   document.getElementById('install-btn').style.display = 'block';
-  document.getElementById('header-icon').style.display = 'none';
 });
 function installApp() {
   if (!deferredPrompt) return;
@@ -1570,15 +2602,13 @@ function installApp() {
   deferredPrompt.userChoice.then(() => {
     deferredPrompt = null;
     document.getElementById('install-btn').style.display = 'none';
-    document.getElementById('header-icon').style.display = 'block';
   });
 }
 window.addEventListener('appinstalled', () => {
   document.getElementById('install-btn').style.display = 'none';
-  document.getElementById('header-icon').style.display = 'block';
 });
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 // ===================== AUTO REFRESH =====================
