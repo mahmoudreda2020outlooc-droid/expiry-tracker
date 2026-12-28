@@ -1333,9 +1333,216 @@
       .type-icon { width: 34px; height: 34px; font-size: 1.15rem; }
       #sort-select { max-width: 112px; font-size: 0.72rem; }
     }
+
+    /* ========== LOGIN GATE ========== */
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #login-overlay.hidden { display: none; }
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .login-logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.42), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .login-card h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      font-size: 0.82rem;
+      color: var(--text2);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .login-card .form-row { text-align: right; }
+    .pw-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .pw-row input { flex: 1; direction: ltr; text-align: left; }
+    .pw-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--card2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .login-err {
+      min-height: 20px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .role-pill.staff {
+      border-color: var(--yellow-border);
+      background: var(--yellow-bg);
+      color: var(--yellow);
+    }
+
+    /* ========== PENDING APPROVALS ========== */
+    #pending-section { margin-bottom: 14px; }
+    .pending-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), var(--card) 70%);
+      border: 1px solid var(--yellow-border);
+      border-right: 4px solid var(--yellow);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pending-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .pending-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+    .pending-card:last-child { margin-bottom: 0; }
+    .pending-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pending-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .pending-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .pending-tag.edit { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+    .pending-tag.delete { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .pending-meta { font-size: 0.72rem; color: var(--text2); margin-bottom: 7px; font-weight: 600; }
+    .pending-diff {
+      font-size: 0.76rem;
+      color: var(--text2);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 9px;
+      line-height: 1.65;
+    }
+    .pending-diff strong { color: var(--text); }
+    .pending-actions { display: flex; gap: 8px; }
+    .pending-actions .btn { flex: 1; padding: 8px 10px; font-size: 0.8rem; border-radius: 11px; }
+    .btn.approve {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+    .pending-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: var(--yellow-bg);
+      border: 1px solid var(--yellow-border);
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .pending-pill.delete {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+    .app-locked #app { display: none; }
   </style>
 </head>
-<body>
+<body class="app-locked">
+
+<!-- ===================== LOGIN GATE ===================== -->
+<div id="login-overlay">
+  <div class="login-card">
+    <div class="login-logo">CK</div>
+    <h2>تتبع الصلاحية</h2>
+    <div class="login-sub">أدخل كلمة المرور للدخول للتطبيق</div>
+
+    <div class="form-row">
+      <label>اسمك (اختياري — للموظفين)</label>
+      <input id="login-name" type="text" placeholder="مثلاً: محمد، علي..." autocomplete="off" />
+    </div>
+    <div class="form-row">
+      <label>كلمة المرور *</label>
+      <div class="pw-row">
+        <input id="login-password" type="password" placeholder="أدخل الباسورد..." autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()" />
+        <button type="button" class="pw-toggle" onclick="togglePwVis('login-password')" title="إظهار / إخفاء">👁️</button>
+      </div>
+    </div>
+    <div id="login-error" class="login-err"></div>
+    <button class="btn" style="width:100%; padding:12px;" onclick="doLogin()">🔓 دخول</button>
+    <div style="font-size:0.72rem; color:var(--text3); margin-top:14px; line-height:1.5;">
+      صلاحيات المدير (الطلبية · الملاحظات · الموافقة على التعديلات والحذف) تتطلب باسورد المدير.
+    </div>
+  </div>
+</div>
+
 <div id="app">
 
 <header>
@@ -1350,6 +1557,7 @@
     </div>
   </div>
   <div class="header-actions">
+    <button id="account-btn" class="header-icon-btn" onclick="openAccountModal()" title="الحساب والصلاحيات">👤</button>
     <button id="notif-btn" class="header-icon-btn" onclick="requestNotifications()" title="تفعيل الإشعارات">🔔</button>
     <button id="theme-btn" class="header-icon-btn" onclick="toggleTheme()" title="تغيير الثيم">☀️</button>
     <button id="install-btn" onclick="installApp()" style="display:none;">📲 تثبيت</button>
@@ -1361,6 +1569,7 @@
 <!-- ===================== DASHBOARD ===================== -->
 <div id="tab-dashboard" class="page active">
   <div class="stats-row" id="stats-row"></div>
+  <div id="pending-section"></div>
   <div id="alert-section"></div>
 
   <div class="action-strip">
@@ -1548,7 +1757,7 @@
     </div>
     <div class="modal-actions">
       <button class="btn secondary" onclick="closeEditModal()">إلغاء</button>
-      <button class="btn" onclick="saveEdit()">💾 حفظ التعديل</button>
+      <button class="btn" id="edit-save-btn" onclick="saveEdit()">💾 حفظ التعديل</button>
     </div>
   </div>
 </div>
@@ -1564,6 +1773,39 @@
     <div class="modal-actions">
       <button class="btn secondary" onclick="closeEditNoteModal()">إلغاء</button>
       <button class="btn" onclick="saveWarehouseNoteEdit()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Account / Passwords Modal -->
+<div class="modal-overlay" id="account-modal">
+  <div class="modal">
+    <h3>👤 الحساب والصلاحيات</h3>
+    <div id="account-role-badge" class="role-pill"></div>
+    <div id="account-desc" style="font-size:0.82rem; color:var(--text2); line-height:1.6; margin-bottom:14px;"></div>
+
+    <div id="admin-pw-section" style="display:none; border-top:1px solid var(--border); padding-top:14px; margin-bottom:14px;">
+      <div style="font-size:0.88rem; font-weight:800; color:var(--text); margin-bottom:10px;">🔑 تغيير كلمات المرور</div>
+      <div class="form-row">
+        <label>باسورد المدير الجديد (محمود) — اتركه فارغاً للإبقاء</label>
+        <div class="pw-row">
+          <input id="new-admin-pw" type="password" placeholder="4 أحرف/أرقام على الأقل" autocomplete="new-password" />
+          <button type="button" class="pw-toggle" onclick="togglePwVis('new-admin-pw')" title="إظهار / إخفاء">👁️</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>باسورد الموظفين الجديد — اتركه فارغاً للإبقاء</label>
+        <div class="pw-row">
+          <input id="new-staff-pw" type="password" placeholder="4 أحرف/أرقام على الأقل" autocomplete="new-password" />
+          <button type="button" class="pw-toggle" onclick="togglePwVis('new-staff-pw')" title="إظهار / إخفاء">👁️</button>
+        </div>
+      </div>
+      <button class="btn" style="width:100%; padding:10px;" onclick="saveNewPasswords()">💾 حفظ كلمات المرور الجديدة</button>
+    </div>
+
+    <div class="modal-actions" style="margin-top:8px;">
+      <button class="btn danger" onclick="doLogout()">🚪 تسجيل خروج</button>
+      <button class="btn secondary" onclick="closeAccountModal()">إغلاق</button>
     </div>
   </div>
 </div>
@@ -1907,37 +2149,373 @@ function checkAndNotify() {
   try { localStorage.setItem('notified_ids', JSON.stringify(newNotified)); } catch (e) {}
 }
 
+// ===================== AUTH & ROLES =====================
+const DEFAULT_ADMIN_HASH = 'f07f9f498438f14777b09c19398300f68ab92ba1060e61252512c66a45753b41';
+const DEFAULT_STAFF_HASH = 'f0314912fdfbb6a404d39868ad6a483c0cbba4f38450c94e0ada9815b33e294e';
+const PW_SALT = 'ck-salt-v1:';
+let currentRole = null; // 'admin' | 'staff' | null
+let currentUserName = '';
+
+async function sha256Hex(str) {
+  const data = new TextEncoder().encode(PW_SALT + str);
+  if (typeof crypto !== 'undefined' && crypto.subtle && crypto.subtle.digest) {
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  // Fallback for non-secure contexts
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < data.length; i++) {
+    h1 = Math.imul(h1 ^ data[i], 2654435761);
+    h2 = Math.imul(h2 ^ data[i], 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+}
+
+function loadAuthConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('ck_auth_cfg') || '{}');
+    return {
+      adminHash: (saved.adminHash && typeof saved.adminHash === 'string') ? saved.adminHash : DEFAULT_ADMIN_HASH,
+      staffHash: (saved.staffHash && typeof saved.staffHash === 'string') ? saved.staffHash : DEFAULT_STAFF_HASH,
+    };
+  } catch (e) {
+    return { adminHash: DEFAULT_ADMIN_HASH, staffHash: DEFAULT_STAFF_HASH };
+  }
+}
+function saveAuthConfig(cfg) {
+  try { localStorage.setItem('ck_auth_cfg', JSON.stringify(cfg)); } catch (e) {}
+  markSyncDirty('auth');
+}
+function loadAuthSession() {
+  try {
+    const s = JSON.parse(localStorage.getItem('ck_auth_session') || 'null');
+    if (s && (s.role === 'admin' || s.role === 'staff')) return s;
+  } catch (e) {}
+  return null;
+}
+function saveAuthSession(session) {
+  try {
+    if (session) localStorage.setItem('ck_auth_session', JSON.stringify(session));
+    else localStorage.removeItem('ck_auth_session');
+  } catch (e) {}
+}
+function isAdmin() { return currentRole === 'admin'; }
+
+function togglePwVis(id) {
+  const inp = document.getElementById(id);
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function applyRoleUI() {
+  const locked = !currentRole;
+  document.body.classList.toggle('app-locked', locked);
+  const overlay = document.getElementById('login-overlay');
+  if (overlay) overlay.classList.toggle('hidden', !locked);
+
+  const admin = isAdmin();
+  const orderBtn = document.getElementById('tab-btn-order');
+  const notesBtn = document.getElementById('tab-btn-notes');
+  if (orderBtn) orderBtn.style.display = admin ? '' : 'none';
+  if (notesBtn) notesBtn.style.display = admin ? '' : 'none';
+
+  if (!admin) {
+    const orderPage = document.getElementById('tab-order');
+    const notesPage = document.getElementById('tab-notes');
+    if (orderPage && orderPage.classList.contains('active')) switchTab('dashboard');
+    if (notesPage && notesPage.classList.contains('active')) switchTab('dashboard');
+  }
+
+  const accBtn = document.getElementById('account-btn');
+  if (accBtn) {
+    accBtn.textContent = admin ? '👑' : '👤';
+    accBtn.title = admin ? 'حساب المدير (محمود)' : `حساب موظف${currentUserName ? ' - ' + currentUserName : ''}`;
+  }
+}
+
+async function doLogin() {
+  const errEl = document.getElementById('login-error');
+  const pwInput = document.getElementById('login-password');
+  const nameInput = document.getElementById('login-name');
+  const pw = (pwInput?.value || '').trim();
+  if (!pw) {
+    if (errEl) errEl.textContent = '⚠️ أدخل كلمة المرور أولاً';
+    return;
+  }
+  const hash = await sha256Hex(pw);
+  const cfg = loadAuthConfig();
+  if (hash === cfg.adminHash) {
+    currentRole = 'admin';
+    currentUserName = 'محمود';
+    saveAuthSession({ role: 'admin', name: 'محمود', hash });
+    if (errEl) errEl.textContent = '';
+    if (pwInput) pwInput.value = '';
+    applyRoleUI();
+    if (fbDb) startRealtimeListeners();
+    renderDashboard();
+    toast('👑 أهلاً يا محمود — تم فتح كل الصلاحيات');
+  } else if (hash === cfg.staffHash) {
+    const staffName = (nameInput?.value || '').trim().slice(0, 30) || 'موظف';
+    currentRole = 'staff';
+    currentUserName = staffName;
+    saveAuthSession({ role: 'staff', name: staffName, hash });
+    if (errEl) errEl.textContent = '';
+    if (pwInput) pwInput.value = '';
+    applyRoleUI();
+    if (fbDb) startRealtimeListeners();
+    switchTab('dashboard');
+    toast(`✅ تم الدخول باسم ${staffName}`);
+  } else {
+    if (errEl) errEl.textContent = '❌ كلمة المرور غير صحيحة';
+  }
+}
+
+function doLogout() {
+  currentRole = null;
+  currentUserName = '';
+  saveAuthSession(null);
+  closeAccountModal();
+  applyRoleUI();
+  if (fbDb) startRealtimeListeners();
+  toast('🔒 تم تسجيل الخروج');
+}
+
+function verifyActiveSessionAgainstAuth() {
+  const s = loadAuthSession();
+  if (!s) return;
+  const cfg = loadAuthConfig();
+  const validHash = s.role === 'admin' ? cfg.adminHash : cfg.staffHash;
+  if (s.hash && s.hash !== validHash) {
+    currentRole = null;
+    currentUserName = '';
+    saveAuthSession(null);
+    applyRoleUI();
+    toast('🔒 تم تحديث كلمة المرور — سجل دخول من جديد');
+  }
+}
+
+function openAccountModal() {
+  const badge = document.getElementById('account-role-badge');
+  const desc = document.getElementById('account-desc');
+  const adminSec = document.getElementById('admin-pw-section');
+  const admin = isAdmin();
+  if (badge) {
+    badge.className = 'role-pill' + (admin ? '' : ' staff');
+    badge.textContent = admin ? '👑 مدير — محمود (صلاحيات كاملة)' : `👤 موظف — ${currentUserName || 'موظف'}`;
+  }
+  if (desc) {
+    desc.textContent = admin
+      ? 'تقدر تشوف الطلبية والملاحظات، تعدّل وتمسح مباشرة، وتوافق أو ترفض طلبات التعديل والحذف من الموظفين.'
+      : 'الطلبية والملاحظات مخفية عنك. أي تعديل أو حذف تعمله هيتعلق لحين موافقة محمود عليه.';
+  }
+  if (adminSec) adminSec.style.display = admin ? '' : 'none';
+  const aPw = document.getElementById('new-admin-pw');
+  const sPw = document.getElementById('new-staff-pw');
+  if (aPw) aPw.value = '';
+  if (sPw) sPw.value = '';
+  document.getElementById('account-modal').classList.add('open');
+}
+function closeAccountModal() {
+  document.getElementById('account-modal').classList.remove('open');
+}
+document.getElementById('account-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('account-modal')) closeAccountModal();
+});
+
+async function saveNewPasswords() {
+  if (!isAdmin()) return;
+  const newAdmin = (document.getElementById('new-admin-pw')?.value || '').trim();
+  const newStaff = (document.getElementById('new-staff-pw')?.value || '').trim();
+  if (!newAdmin && !newStaff) { toast('⚠️ اكتب باسورد جديد واحد على الأقل'); return; }
+  if (newAdmin && newAdmin.length < 4) { toast('⚠️ باسورد المدير لازم 4 حروف/أرقام على الأقل'); return; }
+  if (newStaff && newStaff.length < 4) { toast('⚠️ باسورد الموظفين لازم 4 حروف/أرقام على الأقل'); return; }
+
+  const cfg = loadAuthConfig();
+  if (newAdmin) cfg.adminHash = await sha256Hex(newAdmin);
+  if (newStaff) cfg.staffHash = await sha256Hex(newStaff);
+  saveAuthConfig(cfg);
+  if (newAdmin) saveAuthSession({ role: 'admin', name: 'محمود', hash: cfg.adminHash });
+
+  document.getElementById('new-admin-pw').value = '';
+  document.getElementById('new-staff-pw').value = '';
+  toast('✅ تم تحديث كلمات المرور ومزامنتها');
+}
+
+// ===================== PENDING REQUESTS =====================
+function loadPending() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('pending_requests') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function savePending(list) {
+  try { localStorage.setItem('pending_requests', JSON.stringify(list)); } catch (e) {}
+  markSyncDirty('pending');
+}
+function addPendingRequest(req) {
+  // Replace any existing pending request for the same item so Admin reviews latest intent cleanly
+  const list = loadPending().filter(r => r.itemId !== req.itemId);
+  list.unshift({
+    ...req,
+    id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    requestedBy: currentUserName || 'موظف',
+    createdAt: new Date().toISOString(),
+  });
+  savePending(list);
+}
+function renderPendingSection() {
+  const sec = document.getElementById('pending-section');
+  if (!sec) return;
+  if (!isAdmin()) { sec.innerHTML = ''; return; }
+  const pending = loadPending();
+  if (pending.length === 0) { sec.innerHTML = ''; return; }
+
+  const items = loadItems();
+  const types = loadTypes();
+  const typeMap = {};
+  types.forEach(t => typeMap[t.id] = t);
+
+  const cardsHtml = pending.map(r => {
+    const item = items.find(i => i.id === r.itemId);
+    const type = item ? (typeMap[item.typeId] || { name: item.name || 'منتج', icon: '📦', days: 3, unit: 'days' }) : null;
+    const itemTitle = item ? (item.name || type?.name || r.itemName || 'منتج') : (r.itemName || 'منتج محذوف');
+    const safeReqId = escAttr(r.id);
+
+    let diffHtml = '';
+    if (r.type === 'delete') {
+      diffHtml = `<div class="pending-diff">طلب حذف المنتج <strong>${escHtml(itemTitle)}</strong> نهائياً من القائمة.</div>`;
+    } else if (r.type === 'edit' && r.changes) {
+      const lines = [];
+      const oldName = item ? (item.name || type?.name || '') : (r.oldSnapshot?.name || '');
+      if (r.changes.name && r.changes.name !== oldName) {
+        lines.push(`• الاسم: ${escHtml(oldName || '—')} ← <strong>${escHtml(r.changes.name)}</strong>`);
+      }
+      if (r.changes.openedAt && (!item || r.changes.openedAt !== item.openedAt)) {
+        lines.push(`• تاريخ الفتح: ${item ? formatShortDate(item.openedAt) : '—'} ← <strong>${formatShortDate(r.changes.openedAt)}</strong>`);
+      }
+      const oldExpIso = item ? expiryDate(item.openedAt, type, item).toISOString() : '';
+      if (r.changes.customExpiry && r.changes.customExpiry !== oldExpIso) {
+        lines.push(`• تاريخ الانتهاء: ${oldExpIso ? formatShortDate(oldExpIso) : '—'} ← <strong>${formatShortDate(r.changes.customExpiry)}</strong>`);
+      }
+      const oldNotes = item ? (item.notes || '') : '';
+      if ((r.changes.notes ?? '') !== oldNotes) {
+        lines.push(`• ملاحظات: ${escHtml(oldNotes || 'بدون')} ← <strong>${escHtml(r.changes.notes || 'بدون')}</strong>`);
+      }
+      if (lines.length === 0) lines.push('• تعديل بيانات المنتج');
+      diffHtml = `<div class="pending-diff">${lines.join('<br>')}</div>`;
+    }
+
+    return `
+      <div class="pending-card">
+        <div class="pending-top">
+          <div class="pending-title">${escHtml(itemTitle)}</div>
+          <span class="pending-tag ${r.type === 'delete' ? 'delete' : 'edit'}">${r.type === 'delete' ? '🗑️ طلب حذف' : '✏️ طلب تعديل'}</span>
+        </div>
+        <div class="pending-meta">بواسطة: ${escHtml(r.requestedBy || 'موظف')} · ${formatShortDate(r.createdAt)}</div>
+        ${diffHtml}
+        <div class="pending-actions">
+          <button class="btn approve" onclick="approvePending('${safeReqId}')">✅ موافقة</button>
+          <button class="btn danger" onclick="rejectPending('${safeReqId}')">❌ رفض</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  sec.innerHTML = `
+    <div class="pending-box">
+      <div class="pending-head">
+        <span>⏳ طلبات معلّقة بانتظار موافقتك</span>
+        <span class="section-count" style="color:var(--yellow); border-color:var(--yellow-border); background:var(--yellow-bg);">${pending.length}</span>
+      </div>
+      ${cardsHtml}
+    </div>`;
+}
+
+function approvePending(reqId) {
+  if (!isAdmin()) return;
+  const pending = loadPending();
+  const req = pending.find(r => r.id === reqId);
+  if (!req) return;
+
+  const items = loadItems();
+  const types = loadTypes();
+  const typeMap = {};
+  types.forEach(t => typeMap[t.id] = t);
+  const item = items.find(i => i.id === req.itemId);
+
+  if (req.type === 'delete') {
+    if (item) {
+      const type = typeMap[item.typeId];
+      saveToHistory({ ...item, notes: `${item.notes ? item.notes + ' · ' : ''}طلب حذف: ${req.requestedBy || 'موظف'}` }, type?.name || 'غير معروف', type?.icon || '📦');
+      saveItems(items.filter(i => i.id !== req.itemId));
+    }
+    toast('✅ تمت الموافقة وتم حذف المنتج');
+  } else if (req.type === 'edit' && req.changes) {
+    if (item) {
+      item.name = req.changes.name;
+      item.notes = req.changes.notes;
+      if (req.changes.openedAt) item.openedAt = req.changes.openedAt;
+      if (req.changes.customExpiry) item.customExpiry = req.changes.customExpiry;
+      else delete item.customExpiry;
+      try {
+        const notified = JSON.parse(localStorage.getItem('notified_ids') || '[]')
+          .filter(k => k !== 'exp_' + item.id && k !== 'soon_' + item.id);
+        localStorage.setItem('notified_ids', JSON.stringify(notified));
+      } catch (e) {}
+      saveItems(items);
+    }
+    toast('✅ تمت الموافقة وتم تعديل المنتج');
+  }
+
+  savePending(pending.filter(r => r.id !== reqId));
+  renderDashboard();
+}
+
+function rejectPending(reqId) {
+  if (!isAdmin()) return;
+  savePending(loadPending().filter(r => r.id !== reqId));
+  renderDashboard();
+  toast('❌ تم رفض الطلب');
+}
+
 // ===================== BADGES & HEADER STATUS =====================
 function updateBadges(expiredCount, soonCount) {
+  const admin = isAdmin();
+  const pendingCount = admin ? loadPending().length : 0;
+
   const expBadge = document.getElementById('badge-expired');
   if (expBadge) {
-    expBadge.textContent = expiredCount > 99 ? '99+' : String(expiredCount);
-    expBadge.classList.toggle('show', expiredCount > 0);
+    const total = admin ? (expiredCount + pendingCount) : expiredCount;
+    expBadge.textContent = total > 99 ? '99+' : String(total);
+    expBadge.classList.toggle('show', total > 0);
   }
 
-  const orderData = loadOrderData();
-  const selectedCount = ORDER_CHECKLIST.reduce(
-    (sum, sec) => sum + sec.items.filter(it => orderData[it.id]?.needed).length, 0
-  );
-  const ordBadge = document.getElementById('badge-order');
-  if (ordBadge) {
-    ordBadge.textContent = selectedCount > 99 ? '99+' : String(selectedCount);
-    ordBadge.classList.toggle('show', selectedCount > 0);
-  }
+  if (admin) {
+    const orderData = loadOrderData();
+    const selectedCount = ORDER_CHECKLIST.reduce(
+      (sum, sec) => sum + sec.items.filter(it => orderData[it.id]?.needed).length, 0
+    );
+    const ordBadge = document.getElementById('badge-order');
+    if (ordBadge) {
+      ordBadge.textContent = selectedCount > 99 ? '99+' : String(selectedCount);
+      ordBadge.classList.toggle('show', selectedCount > 0);
+    }
 
-  const notesCount = loadWarehouseNotes().length;
-  const notesBadge = document.getElementById('badge-notes');
-  if (notesBadge) {
-    notesBadge.textContent = notesCount > 99 ? '99+' : String(notesCount);
-    notesBadge.classList.toggle('show', notesCount > 0);
+    const notesCount = loadWarehouseNotes().length;
+    const notesBadge = document.getElementById('badge-notes');
+    if (notesBadge) {
+      notesBadge.textContent = notesCount > 99 ? '99+' : String(notesCount);
+      notesBadge.classList.toggle('show', notesCount > 0);
+    }
   }
 
   const dot = document.getElementById('header-status-dot');
   const sub = document.getElementById('header-subtitle');
   if (dot && sub) {
-    dot.className = 'status-dot' + (expiredCount > 0 ? ' danger' : soonCount > 0 ? ' warn' : '');
+    dot.className = 'status-dot' + (expiredCount > 0 ? ' danger' : (soonCount > 0 || pendingCount > 0) ? ' warn' : '');
     const todayStr = new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'short' });
-    if (expiredCount > 0) sub.textContent = `${expiredCount} منتهي · ${todayStr}`;
+    if (pendingCount > 0) sub.textContent = `${pendingCount} معلّق · ${expiredCount} منتهي · ${todayStr}`;
+    else if (expiredCount > 0) sub.textContent = `${expiredCount} منتهي · ${todayStr}`;
     else if (soonCount > 0) sub.textContent = `${soonCount} قريباً · ${todayStr}`;
     else sub.textContent = `كل شيء سليم · ${todayStr}`;
   }
@@ -1945,6 +2523,10 @@ function updateBadges(expiredCount, soonCount) {
 
 // ===================== TABS =====================
 function switchTab(name) {
+  if (!isAdmin() && (name === 'order' || name === 'notes')) {
+    toast('🔒 هذا القسم للمدير فقط');
+    name = 'dashboard';
+  }
   ['dashboard', 'open', 'order', 'notes', 'stats'].forEach(n => {
     const btn = document.getElementById('tab-btn-' + n);
     if (btn) btn.classList.toggle('active', n === name);
@@ -1957,9 +2539,9 @@ function switchTab(name) {
 
   if (name === 'dashboard') renderDashboard();
   if (name === 'open') renderOpenForm();
-  if (name === 'notes') renderNotes();
+  if (name === 'notes' && isAdmin()) renderNotes();
   if (name === 'stats') renderStats();
-  if (name === 'order') renderOrder();
+  if (name === 'order' && isAdmin()) renderOrder();
 }
 
 // ===================== DASHBOARD =====================
@@ -1995,6 +2577,7 @@ function renderDashboard() {
   try {
     const { expired, soon, ok } = buildEntries();
     updateBadges(expired.length, soon.length);
+    renderPendingSection();
 
     const statsRow = document.getElementById('stats-row');
     if (statsRow) {
@@ -2078,6 +2661,9 @@ function renderList(id, entries, emptyMsg, emptyIcon = '📦') {
     el.innerHTML = `<div class="empty-state"><span class="em-icon">${emptyIcon}</span>${emptyMsg}</div>`;
     return;
   }
+  const pendingMap = {};
+  loadPending().forEach(r => { pendingMap[r.itemId] = r; });
+
   el.innerHTML = entries.map(e => {
     const cls = e.status === 'expired' ? 'expired' : e.status === 'soon' ? 'yellow' : 'green';
     const badgeText = e.status === 'expired' ? 'منتهي' : formatLeft(e.ms);
@@ -2086,6 +2672,10 @@ function renderList(id, entries, emptyMsg, emptyIcon = '📦') {
     const subType = e.item.name ? ` · ${escHtml(e.type.name)}` : '';
     const safeName = escAttr(title);
     const safeId = escAttr(e.item.id);
+    const pReq = pendingMap[e.item.id];
+    const pendingBadge = pReq
+      ? `<div class="pending-pill ${pReq.type === 'delete' ? 'delete' : ''}">⏳ ${pReq.type === 'delete' ? 'حذف معلّق' : 'تعديل معلّق'} بانتظار موافقة محمود</div>`
+      : '';
     return `
       <div class="product-card ${cls}">
         <div class="pc-top">
@@ -2097,6 +2687,7 @@ function renderList(id, entries, emptyMsg, emptyIcon = '📦') {
             </div>
             <div class="meta">فُتح: ${formatShortDate(e.item.openedAt)}${subType}</div>
             ${e.item.notes ? `<div class="note-pill">📝 ${escHtml(e.item.notes)}</div>` : ''}
+            ${pendingBadge}
           </div>
         </div>
         <div class="life-bar">
@@ -2129,6 +2720,8 @@ function editItem(id) {
   document.getElementById('edit-notes').value = item.notes || '';
   document.getElementById('edit-datetime').value = toLocalInputValue(item.openedAt);
   document.getElementById('edit-expiry').value = toLocalInputValue(expiryDate(item.openedAt, editingType, item));
+  const saveBtn = document.getElementById('edit-save-btn');
+  if (saveBtn) saveBtn.textContent = isAdmin() ? '💾 حفظ التعديل' : '⏳ إرسال للموافقة';
   document.getElementById('edit-modal').classList.add('open');
 }
 function onEditOpenedChange() {
@@ -2147,13 +2740,36 @@ function saveEdit() {
   if (!item) return;
   const newName = document.getElementById('edit-name').value.trim();
   if (!newName) { toast('⚠️ أدخل اسم المنتج'); return; }
-  item.name = newName;
-  item.notes = document.getElementById('edit-notes').value.trim();
+  const newNotes = document.getElementById('edit-notes').value.trim();
   const dateVal = document.getElementById('edit-datetime').value;
-  if (dateVal) item.openedAt = new Date(dateVal).toISOString();
+  const newOpenedAt = dateVal ? new Date(dateVal).toISOString() : item.openedAt;
   const expVal = document.getElementById('edit-expiry').value;
-  if (editExpiryManual && expVal) {
-    item.customExpiry = new Date(expVal).toISOString();
+  const newCustomExpiry = (editExpiryManual && expVal) ? new Date(expVal).toISOString() : null;
+
+  if (!isAdmin()) {
+    addPendingRequest({
+      type: 'edit',
+      itemId: item.id,
+      itemName: item.name || editingType?.name || newName,
+      changes: {
+        name: newName,
+        notes: newNotes,
+        openedAt: newOpenedAt,
+        customExpiry: newCustomExpiry,
+      },
+      oldSnapshot: { name: item.name || editingType?.name || '' },
+    });
+    closeEditModal();
+    renderDashboard();
+    toast('⏳ تم إرسال طلب التعديل بانتظار موافقة محمود');
+    return;
+  }
+
+  item.name = newName;
+  item.notes = newNotes;
+  item.openedAt = newOpenedAt;
+  if (newCustomExpiry) {
+    item.customExpiry = newCustomExpiry;
   } else {
     delete item.customExpiry;
   }
@@ -2163,6 +2779,8 @@ function saveEdit() {
     localStorage.setItem('notified_ids', JSON.stringify(notified));
   } catch (e) {}
   saveItems(items);
+  const remPending = loadPending().filter(r => r.itemId !== item.id);
+  if (remPending.length !== loadPending().length) savePending(remPending);
   closeEditModal();
   renderDashboard();
   toast('✅ تم حفظ التعديل!');
@@ -2679,8 +3297,15 @@ function renderStats() {
 let pendingDelete = null;
 function confirmDelete(id, name) {
   pendingDelete = id;
-  document.getElementById('del-msg').textContent = `هل تريد حذف "${name}" من القائمة؟`;
-  document.getElementById('del-confirm-btn').onclick = doDelete;
+  const delBtn = document.getElementById('del-confirm-btn');
+  if (isAdmin()) {
+    document.getElementById('del-msg').textContent = `هل تريد حذف "${name}" من القائمة؟`;
+    if (delBtn) delBtn.textContent = '🗑️ حذف';
+  } else {
+    document.getElementById('del-msg').textContent = `سيتم إرسال طلب حذف "${name}" ويظل معلّقاً حتى يوافق محمود.`;
+    if (delBtn) delBtn.textContent = '⏳ طلب حذف';
+  }
+  delBtn.onclick = doDelete;
   document.getElementById('del-modal').classList.add('open');
 }
 function doDelete() {
@@ -2689,11 +3314,29 @@ function doDelete() {
   const types = loadTypes();
   const typeMap = {}; types.forEach(t => typeMap[t.id] = t);
   const item = items.find(i => i.id === pendingDelete);
+
+  if (!isAdmin()) {
+    if (item) {
+      const type = typeMap[item.typeId];
+      addPendingRequest({
+        type: 'delete',
+        itemId: item.id,
+        itemName: item.name || type?.name || 'منتج',
+      });
+    }
+    renderDashboard();
+    toast('⏳ تم إرسال طلب الحذف بانتظار موافقة محمود');
+    closeModal();
+    return;
+  }
+
   if (item) {
     const type = typeMap[item.typeId];
     saveToHistory(item, type?.name || 'غير معروف', type?.icon || '📦');
   }
   saveItems(items.filter(i => i.id !== pendingDelete));
+  const remPending = loadPending().filter(r => r.itemId !== pendingDelete);
+  if (remPending.length !== loadPending().length) savePending(remPending);
   renderDashboard();
   toast('🗑️ تم الحذف');
   closeModal();
@@ -2717,7 +3360,7 @@ const FIREBASE_CONFIG = {
   measurementId: "G-FYM4L3EH49"
 };
 const SYNC_COLLECTION = 'ck_data';
-const SYNC_SECTIONS = ['items', 'order', 'notes', 'history'];
+const SYNC_SECTIONS = ['items', 'order', 'notes', 'history', 'pending', 'auth'];
 
 let fbDb = null;
 let fbUnsubs = [];
@@ -2734,9 +3377,11 @@ function getSyncTs() {
       order: Number(ts.order) || 0,
       notes: Number(ts.notes) || 0,
       history: Number(ts.history) || 0,
+      pending: Number(ts.pending) || 0,
+      auth: Number(ts.auth) || 0,
     };
   } catch (e) {
-    return { items: 0, order: 0, notes: 0, history: 0 };
+    return { items: 0, order: 0, notes: 0, history: 0, pending: 0, auth: 0 };
   }
 }
 function saveSyncTs(ts) {
@@ -2772,6 +3417,8 @@ function sectionHasLocalData(section) {
   if (section === 'order') return Object.keys(loadOrderData()).length > 0;
   if (section === 'notes') return loadWarehouseNotes().length > 0;
   if (section === 'history') return loadHistory().length > 0;
+  if (section === 'pending') return loadPending().length > 0;
+  if (section === 'auth') return !!localStorage.getItem('ck_auth_cfg');
   return false;
 }
 function buildSectionPayload(section, tsVal) {
@@ -2787,6 +3434,11 @@ function buildSectionPayload(section, tsVal) {
   if (section === 'order') return { order_data: loadOrderData(), updatedAt };
   if (section === 'notes') return { warehouse_notes: loadWarehouseNotes(), updatedAt };
   if (section === 'history') return { deleted_history: loadHistory(), updatedAt };
+  if (section === 'pending') return { pending_requests: loadPending(), updatedAt };
+  if (section === 'auth') {
+    const cfg = loadAuthConfig();
+    return { adminHash: cfg.adminHash, staffHash: cfg.staffHash, updatedAt };
+  }
   return { updatedAt };
 }
 function applyRemoteSection(section, data) {
@@ -2803,13 +3455,20 @@ function applyRemoteSection(section, data) {
       if (Array.isArray(data.warehouse_notes)) localStorage.setItem('warehouse_notes', JSON.stringify(data.warehouse_notes));
     } else if (section === 'history') {
       if (Array.isArray(data.deleted_history)) localStorage.setItem('deleted_history', JSON.stringify(data.deleted_history));
+    } else if (section === 'pending') {
+      if (Array.isArray(data.pending_requests)) localStorage.setItem('pending_requests', JSON.stringify(data.pending_requests));
+    } else if (section === 'auth') {
+      if (data.adminHash && data.staffHash) {
+        localStorage.setItem('ck_auth_cfg', JSON.stringify({ adminHash: data.adminHash, staffHash: data.staffHash }));
+      }
+      verifyActiveSessionAgainstAuth();
     }
     ts[section] = Number(data.updatedAt) || Date.now();
     saveSyncTs(ts);
   } finally {
     isApplyingRemote = false;
   }
-  rerenderActiveTab();
+  if (currentRole) rerenderActiveTab();
 }
 function rerenderActiveTab() {
   if (document.getElementById('tab-dashboard')?.classList.contains('active')) renderDashboard();
@@ -2858,7 +3517,13 @@ function startRealtimeListeners() {
   if (!fbDb) return;
   setSyncUI('busy', '🔄 جاري الاتصال بـ Firebase...');
 
-  SYNC_SECTIONS.forEach(section => {
+  const activeSections = isAdmin()
+    ? SYNC_SECTIONS
+    : currentRole === 'staff'
+      ? ['items', 'history', 'pending', 'auth']
+      : ['auth'];
+
+  activeSections.forEach(section => {
     const unsub = fbDb.collection(SYNC_COLLECTION).doc(section).onSnapshot(doc => {
       if (!doc.exists) {
         if (sectionHasLocalData(section)) {
@@ -2950,7 +3615,13 @@ try {
 } catch (e) {}
 loadTypes();
 loadTheme();
-renderDashboard();
+const _savedSession = loadAuthSession();
+if (_savedSession) {
+  currentRole = _savedSession.role;
+  currentUserName = _savedSession.name || (_savedSession.role === 'admin' ? 'محمود' : 'موظف');
+}
+applyRoleUI();
+if (currentRole) renderDashboard();
 initFirebase();
 
 // ===================== PWA =====================
