@@ -1329,57 +1329,36 @@
   <div class="form-card">
     <h2>➕ تسجيل فتح منتج جديد</h2>
 
-    <div class="segmented">
-      <button id="mode-btn-existing" class="seg-btn active" onclick="setMode('existing')">📋 من القائمة</button>
-      <button id="mode-btn-custom" class="seg-btn" onclick="setMode('custom')">✏️ منتج مخصص</button>
+    <div class="form-row">
+      <label>اسم المنتج *</label>
+      <input id="custom-name" type="text" placeholder="مثلاً: صوص برجر، ويبنج كريم، برطمان زيتون..." oninput="onCustomChange()" />
     </div>
-
-    <div id="mode-existing">
-      <div class="form-row">
-        <label>نوع المنتج *</label>
-        <select id="open-type" onchange="onTypeChange()">
-          <option value="">-- اختر النوع --</option>
+    <div style="display:flex; gap:10px; align-items:flex-end;">
+      <div class="form-row" style="flex:1; margin-bottom:0;">
+        <label>مدة الصلاحية بعد الفتح *</label>
+        <input id="custom-days" type="number" min="1" max="3650" placeholder="14" oninput="onCustomChange()" />
+      </div>
+      <div class="form-row" style="width:115px; margin-bottom:0;">
+        <label>الوحدة</label>
+        <select id="custom-unit" onchange="onCustomChange()">
+          <option value="days">يوم</option>
+          <option value="hours">ساعة</option>
         </select>
       </div>
     </div>
-
-    <div id="mode-custom" style="display:none;">
-      <div class="form-row">
-        <label>اسم المنتج *</label>
-        <input id="custom-name" type="text" placeholder="مثلاً: صوص ياسمين، عجينة لوز..." oninput="onCustomChange()" />
-      </div>
-      <div style="display:flex; gap:10px; align-items:flex-end;">
-        <div class="form-row" style="flex:1; margin-bottom:0;">
-          <label>مدة الصلاحية بعد الفتح *</label>
-          <input id="custom-days" type="number" min="1" max="3650" placeholder="14" oninput="onCustomChange()" />
-        </div>
-        <div class="form-row" style="width:115px; margin-bottom:0;">
-          <label>الوحدة</label>
-          <select id="custom-unit" onchange="onCustomChange()">
-            <option value="days">يوم</option>
-            <option value="hours">ساعة</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:12px;">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.84rem; color:var(--text2); font-weight:600;">
-          <input type="checkbox" id="custom-save" style="width:17px;height:17px;accent-color:var(--accent);" />
-          حفظ هذا النوع في القائمة للمرة الجاية
-        </label>
-      </div>
-    </div>
-
     <div class="form-row" style="margin-top:14px;">
-      <label>اسم إضافي / وصف (اختياري)</label>
-      <input id="open-name" type="text" placeholder="مثلاً: زجاجة رقم 2، ثلاجة البار..." />
-    </div>
-    <div class="form-row">
       <label>تاريخ ووقت الفتح *</label>
-      <input id="open-datetime" type="datetime-local" oninput="onTypeChange(); onCustomChange();" />
+      <input id="open-datetime" type="datetime-local" oninput="onCustomChange()" />
     </div>
     <div class="form-row">
       <label>ملاحظات (اختياري)</label>
       <textarea id="open-notes" placeholder="أي ملاحظة إضافية..."></textarea>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.84rem; color:var(--text2); font-weight:600;">
+        <input type="checkbox" id="custom-save" style="width:17px;height:17px;accent-color:var(--accent);" />
+        حفظ هذا النوع في تبويب الأنواع
+      </label>
     </div>
     <div id="open-preview" class="preview-box"></div>
     <button class="btn" style="width:100%; padding:13px;" onclick="openProduct()">✅ تسجيل الفتح</button>
@@ -2108,44 +2087,12 @@ document.getElementById('edit-modal').addEventListener('click', e => {
 });
 
 // ===================== OPEN PRODUCT =====================
-let currentMode = 'existing';
-
-function setMode(mode) {
-  currentMode = mode;
-  document.getElementById('mode-existing').style.display = mode === 'existing' ? '' : 'none';
-  document.getElementById('mode-custom').style.display   = mode === 'custom'   ? '' : 'none';
-  document.getElementById('mode-btn-existing').className = mode === 'existing' ? 'seg-btn active' : 'seg-btn';
-  document.getElementById('mode-btn-custom').className   = mode === 'custom'   ? 'seg-btn active' : 'seg-btn';
-  document.getElementById('open-preview').style.display = 'none';
-  if (mode === 'existing') onTypeChange();
-  else onCustomChange();
-}
-
 function renderOpenForm() {
-  const types = loadTypes();
-  const sel = document.getElementById('open-type');
-  const val = sel.value;
-  sel.innerHTML = '<option value="">-- اختر النوع --</option>' +
-    types.map(t => `<option value="${escHtml(t.id)}" ${t.id === val ? 'selected' : ''}>${escHtml(t.icon)} ${escHtml(t.name)} (${t.days} ${t.unit === 'hours' ? 'ساعة' : 'يوم'})</option>`).join('');
   document.getElementById('open-datetime').value = toLocalInputValue(new Date());
-  setMode(currentMode);
-}
-
-function onTypeChange() {
-  if (currentMode !== 'existing') return;
-  const types = loadTypes();
-  const typeId = document.getElementById('open-type').value;
-  const type = types.find(t => t.id === typeId);
-  const preview = document.getElementById('open-preview');
-  const dateVal = document.getElementById('open-datetime').value;
-  if (!type || !dateVal) { preview.style.display = 'none'; return; }
-  const exp = expiryDate(dateVal, type);
-  preview.style.display = 'block';
-  preview.innerHTML = `📅 سينتهي بتاريخ: <strong>${formatDate(exp)}</strong><br>⏱ مدة الصلاحية: ${type.days} ${type.unit === 'hours' ? 'ساعة' : 'يوم'}`;
+  onCustomChange();
 }
 
 function onCustomChange() {
-  if (currentMode !== 'custom') return;
   const name = document.getElementById('custom-name').value.trim();
   const days = parseInt(document.getElementById('custom-days').value, 10);
   const unit = document.getElementById('custom-unit').value;
@@ -2159,40 +2106,29 @@ function onCustomChange() {
 
 function openProduct() {
   const dateVal = document.getElementById('open-datetime').value;
-  const extraName = document.getElementById('open-name').value.trim();
   const notes = document.getElementById('open-notes').value.trim();
+  const customName = document.getElementById('custom-name').value.trim();
+  const customDays = parseInt(document.getElementById('custom-days').value, 10);
+  const customUnit = document.getElementById('custom-unit').value;
+
+  if (!customName) { toast('⚠️ اكتب اسم المنتج'); return; }
+  if (!customDays || customDays < 1) { toast('⚠️ أدخل مدة صلاحية صحيحة'); return; }
   if (!dateVal) { toast('⚠️ حدد تاريخ الفتح'); return; }
 
-  let typeId, displayName;
-
-  if (currentMode === 'existing') {
-    typeId = document.getElementById('open-type').value;
-    if (!typeId) { toast('⚠️ اختر نوع المنتج'); return; }
-    displayName = extraName;
-  } else {
-    const customName = document.getElementById('custom-name').value.trim();
-    const customDays = parseInt(document.getElementById('custom-days').value, 10);
-    const customUnit = document.getElementById('custom-unit').value;
-    if (!customName) { toast('⚠️ اكتب اسم المنتج'); return; }
-    if (!customDays || customDays < 1) { toast('⚠️ أدخل مدة صلاحية صحيحة'); return; }
-    const shouldSave = document.getElementById('custom-save').checked;
-    typeId = 'custom_' + Date.now();
-    const types = loadTypes();
-    types.push({ id: typeId, name: customName, icon: '📦', days: customDays, unit: customUnit, _temp: !shouldSave });
-    saveTypes(types);
-    displayName = extraName || '';
-  }
+  const shouldSave = document.getElementById('custom-save').checked;
+  const typeId = 'custom_' + Date.now();
+  const types = loadTypes();
+  types.push({ id: typeId, name: customName, icon: '📦', days: customDays, unit: customUnit, _temp: !shouldSave });
+  saveTypes(types);
 
   const items = loadItems();
-  items.push({ id: Date.now().toString(), typeId, name: displayName, openedAt: new Date(dateVal).toISOString(), notes });
+  items.push({ id: Date.now().toString(), typeId, name: customName, openedAt: new Date(dateVal).toISOString(), notes });
   saveItems(items);
   toast('✅ تم تسجيل الفتح!');
 
-  document.getElementById('open-type').value = '';
-  document.getElementById('open-name').value = '';
-  document.getElementById('open-notes').value = '';
   document.getElementById('custom-name').value = '';
   document.getElementById('custom-days').value = '';
+  document.getElementById('open-notes').value = '';
   document.getElementById('custom-save').checked = false;
   document.getElementById('open-preview').style.display = 'none';
   switchTab('dashboard');
