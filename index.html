@@ -2192,10 +2192,12 @@ function checkAndNotify() {
 const DEFAULT_ADMIN_HASH = 'f07f9f498438f14777b09c19398300f68ab92ba1060e61252512c66a45753b41';
 const DEFAULT_STAFF_LIST = [
   { id: '10734', name: 'شاهيناز' },
+  { id: '5076', name: 'محمد سعيد' },
 ];
 const PW_SALT = 'ck-salt-v1:';
 let currentRole = null; // 'admin' | 'staff' | null
 let currentUserName = '';
+let currentStaffId = '';
 let welcomeDismissed = false;
 
 async function sha256Hex(str) {
@@ -2218,9 +2220,12 @@ async function sha256Hex(str) {
 function loadAuthConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem('ck_auth_cfg') || '{}');
-    const staffList = Array.isArray(saved.staffList) && saved.staffList.length > 0
+    let staffList = Array.isArray(saved.staffList) && saved.staffList.length > 0
       ? saved.staffList.filter(s => s && s.id && s.name).map(s => ({ id: String(s.id).trim(), name: String(s.name).trim() }))
-      : DEFAULT_STAFF_LIST.map(s => ({ ...s }));
+      : [];
+    DEFAULT_STAFF_LIST.forEach(def => {
+      if (!staffList.some(s => s.id === def.id)) staffList.push({ ...def });
+    });
     return {
       adminHash: (saved.adminHash && typeof saved.adminHash === 'string') ? saved.adminHash : DEFAULT_ADMIN_HASH,
       staffList,
@@ -2306,6 +2311,7 @@ async function doLogin() {
   if (emp) {
     currentRole = 'staff';
     currentUserName = emp.name;
+    currentStaffId = emp.id;
     welcomeDismissed = false;
     saveAuthSession({ role: 'staff', name: emp.name, staffId: emp.id });
     if (errEl) errEl.textContent = '';
@@ -2337,14 +2343,25 @@ function renderWelcomeBanner() {
   const h = new Date().getHours();
   const isMorning = h >= 5 && h < 12;
   const isAfternoon = h >= 12 && h < 17;
-  const title = isMorning
-    ? `☀️ صباح الخير يا ${escHtml(name)}!`
-    : isAfternoon
-      ? `✨ نهارك سعيد يا ${escHtml(name)}!`
-      : `🌙 مساء الخير يا ${escHtml(name)}!`;
-  const msg = isMorning
-    ? 'بداية يوم جديدة كلها طاقة ونجاح 💪 كل تفصيلة في الفرع بتفرق مع العميل — يلا نرفع مبيعات الفرع النهاردة لأعلى رقم!'
-    : 'عاش على مجهودك وتركيزك 💪 شغلك المنظم وجودة المنتجات هما سر نجاح الفرع — كملي بنفس الحماس عشان نكسر أرقام المبيعات!';
+
+  let title, msg;
+  if (currentStaffId === '5076') {
+    title = isMorning
+      ? `☀️ صباح الفل يا ${escHtml(name)}!`
+      : `🌙 مساء الفل يا ${escHtml(name)}!`;
+    msg = isMorning
+      ? 'إدارة محمود المساعد بتاعك ماسكلك كل حاجة متقلقش 💪 يومك جميل ومليان رزق، وكلنا في ضهرك عشان الفرع يفضل دايماً في القمة!'
+      : 'إدارة محمود المساعد بتاعك ماسكلك كل حاجة متقلقش 💪 مطمنين والفرع في أيد أمينة، منور الدنيا وبالتوفيق دايماً ✨';
+  } else {
+    title = isMorning
+      ? `☀️ صباح الخير يا ${escHtml(name)}!`
+      : isAfternoon
+        ? `✨ نهارك سعيد يا ${escHtml(name)}!`
+        : `🌙 مساء الخير يا ${escHtml(name)}!`;
+    msg = isMorning
+      ? 'بداية يوم جديدة كلها طاقة ونجاح 💪 كل تفصيلة في الفرع بتفرق مع العميل — يلا نرفع مبيعات الفرع النهاردة لأعلى رقم!'
+      : 'عاش على مجهودك وتركيزك 💪 شغلك المنظم وجودة المنتجات هما سر نجاح الفرع — كملي بنفس الحماس عشان نكسر أرقام المبيعات!';
+  }
   el.innerHTML = `
     <div class="welcome-banner">
       <div>
@@ -3744,6 +3761,7 @@ const _savedSession = loadAuthSession();
 if (_savedSession) {
   currentRole = _savedSession.role;
   currentUserName = _savedSession.name || (_savedSession.role === 'admin' ? 'محمود' : 'موظف');
+  currentStaffId = _savedSession.staffId || '';
 }
 applyRoleUI();
 if (currentRole) renderDashboard();
