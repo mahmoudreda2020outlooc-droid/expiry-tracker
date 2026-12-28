@@ -1354,12 +1354,6 @@
       <label>ملاحظات (اختياري)</label>
       <textarea id="open-notes" placeholder="أي ملاحظة إضافية..."></textarea>
     </div>
-    <div style="margin-bottom:14px;">
-      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.84rem; color:var(--text2); font-weight:600;">
-        <input type="checkbox" id="custom-save" style="width:17px;height:17px;accent-color:var(--accent);" />
-        حفظ هذا النوع في تبويب الأنواع
-      </label>
-    </div>
     <div id="open-preview" class="preview-box"></div>
     <button class="btn" style="width:100%; padding:13px;" onclick="openProduct()">✅ تسجيل الفتح</button>
   </div>
@@ -1388,58 +1382,6 @@
   </div>
 
   <div id="order-list"></div>
-</div>
-
-<!-- ===================== PRODUCT TYPES ===================== -->
-<div id="tab-types" class="page">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;">
-    <div class="section-title" style="margin:0;">
-      <span class="s-left">📋 أنواع المنتجات</span>
-      <span class="section-count" id="cnt-types">0</span>
-    </div>
-    <button class="btn" style="padding:8px 14px; font-size:0.82rem;" onclick="toggleAddTypeForm()">➕ إضافة نوع</button>
-  </div>
-
-  <div id="add-type-form" class="form-card" style="display:none; margin-bottom:14px;">
-    <h2>➕ إضافة نوع منتج جديد</h2>
-    <div style="display:flex; gap:10px;">
-      <div class="form-row" style="flex:1;">
-        <label>اسم المنتج *</label>
-        <input id="type-name" type="text" placeholder="مثلاً: عسل" />
-      </div>
-      <div class="form-row" style="width:76px;">
-        <label>أيقونة</label>
-        <input id="type-icon" type="text" placeholder="🍯" maxlength="5" style="text-align:center;" />
-      </div>
-    </div>
-    <div style="display:flex; gap:10px; align-items:flex-end;">
-      <div class="form-row" style="flex:1; margin-bottom:0;">
-        <label>مدة الصلاحية بعد الفتح *</label>
-        <input id="type-days" type="number" min="1" max="3650" placeholder="30" />
-      </div>
-      <div class="form-row" style="width:115px; margin-bottom:0;">
-        <label>الوحدة</label>
-        <select id="type-unit">
-          <option value="days">يوم</option>
-          <option value="hours">ساعة</option>
-        </select>
-      </div>
-    </div>
-    <div style="display:flex; gap:10px; margin-top:16px;">
-      <button class="btn" style="flex:1;" onclick="addType()">✅ حفظ</button>
-      <button class="btn secondary" onclick="toggleAddTypeForm()">إلغاء</button>
-    </div>
-  </div>
-
-  <div class="search-bar" style="margin-bottom:10px;">
-    <div class="search-wrap">
-      <span class="s-icon">🔍</span>
-      <input id="types-search" class="search-input" type="text" placeholder="ابحث في الأنواع والصلاحيات..." oninput="onSearchInput('types-search', 'types-search-clear', renderTypes)" />
-      <button id="types-search-clear" class="search-clear" onclick="clearSearch('types-search', 'types-search-clear', renderTypes)" title="مسح">✕</button>
-    </div>
-  </div>
-
-  <div class="type-grid" id="type-grid"></div>
 </div>
 
 <!-- ===================== STATS ===================== -->
@@ -1511,10 +1453,6 @@
         <span class="nav-badge" id="badge-order"></span>
       </span>
       <span>الطلبية</span>
-    </div>
-    <div class="tab" id="tab-btn-types" onclick="switchTab('types')">
-      <span class="tab-icon-wrap"><span class="tab-icon">📋</span></span>
-      <span>الأنواع</span>
     </div>
     <div class="tab" id="tab-btn-stats" onclick="switchTab('stats')">
       <span class="tab-icon-wrap"><span class="tab-icon">📈</span></span>
@@ -1854,7 +1792,7 @@ function updateBadges(expiredCount, soonCount) {
 
 // ===================== TABS =====================
 function switchTab(name) {
-  ['dashboard', 'open', 'order', 'stats', 'types'].forEach(n => {
+  ['dashboard', 'open', 'order', 'stats'].forEach(n => {
     const btn = document.getElementById('tab-btn-' + n);
     if (btn) btn.classList.toggle('active', n === name);
   });
@@ -1866,7 +1804,6 @@ function switchTab(name) {
 
   if (name === 'dashboard') renderDashboard();
   if (name === 'open') renderOpenForm();
-  if (name === 'types') renderTypes();
   if (name === 'stats') renderStats();
   if (name === 'order') renderOrder();
 }
@@ -2115,10 +2052,9 @@ function openProduct() {
   if (!customDays || customDays < 1) { toast('⚠️ أدخل مدة صلاحية صحيحة'); return; }
   if (!dateVal) { toast('⚠️ حدد تاريخ الفتح'); return; }
 
-  const shouldSave = document.getElementById('custom-save').checked;
   const typeId = 'custom_' + Date.now();
   const types = loadTypes();
-  types.push({ id: typeId, name: customName, icon: '📦', days: customDays, unit: customUnit, _temp: !shouldSave });
+  types.push({ id: typeId, name: customName, icon: '📦', days: customDays, unit: customUnit, _temp: true });
   saveTypes(types);
 
   const items = loadItems();
@@ -2129,56 +2065,8 @@ function openProduct() {
   document.getElementById('custom-name').value = '';
   document.getElementById('custom-days').value = '';
   document.getElementById('open-notes').value = '';
-  document.getElementById('custom-save').checked = false;
   document.getElementById('open-preview').style.display = 'none';
   switchTab('dashboard');
-}
-
-// ===================== PRODUCT TYPES =====================
-function toggleAddTypeForm() {
-  const form = document.getElementById('add-type-form');
-  form.style.display = form.style.display === 'none' ? '' : 'none';
-}
-function renderTypes() {
-  const allTypes = loadTypes();
-  const q = (document.getElementById('types-search')?.value || '').trim().toLowerCase();
-  const types = q ? allTypes.filter(t => t.name.toLowerCase().includes(q)) : allTypes;
-  const cnt = document.getElementById('cnt-types');
-  if (cnt) cnt.textContent = types.length;
-
-  const grid = document.getElementById('type-grid');
-  if (!grid) return;
-  if (types.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><span class="em-icon">🔍</span>لا يوجد أنواع مطابقة</div>`;
-    return;
-  }
-  grid.innerHTML = types.map(t => `
-    <div class="type-card">
-      <div class="type-icon">${escHtml(t.icon)}</div>
-      <div class="type-info">
-        <div class="type-name" title="${escHtml(t.name)}">${escHtml(t.name)}</div>
-        <div class="type-dur">${t.days} ${t.unit === 'hours' ? 'ساعة' : 'يوم'}</div>
-      </div>
-      <button class="del-btn" title="حذف النوع" onclick="confirmDeleteType('${escAttr(t.id)}', '${escAttr(t.name)}')">🗑️</button>
-    </div>
-  `).join('');
-}
-function addType() {
-  const name = document.getElementById('type-name').value.trim();
-  const icon = document.getElementById('type-icon').value.trim() || '📦';
-  const days = parseInt(document.getElementById('type-days').value, 10);
-  const unit = document.getElementById('type-unit').value;
-  if (!name) { toast('⚠️ أدخل اسم المنتج'); return; }
-  if (!days || days < 1) { toast('⚠️ أدخل مدة صالحة'); return; }
-  const types = loadTypes();
-  types.push({ id: Date.now().toString(), name, icon, days, unit });
-  saveTypes(types);
-  document.getElementById('type-name').value = '';
-  document.getElementById('type-icon').value = '';
-  document.getElementById('type-days').value = '';
-  document.getElementById('add-type-form').style.display = 'none';
-  toast('✅ تم إضافة النوع!');
-  renderTypes();
 }
 
 // ===================== ORDER TAB =====================
@@ -2431,7 +2319,7 @@ function renderStats() {
         <div class="stat-card green"><span class="stat-emoji">📦</span><div class="num">${items.length}</div><div class="lbl">منتج مسجل الآن</div></div>
         <div class="stat-card yellow"><span class="stat-emoji">🗓️</span><div class="num">${thisWeek}</div><div class="lbl">فُتح هذا الأسبوع</div></div>
         <div class="stat-card red"><span class="stat-emoji">🗑️</span><div class="num">${history.length}</div><div class="lbl">محذوف من قبل</div></div>
-        <div class="stat-card"><span class="stat-emoji">📋</span><div class="num">${types.length}</div><div class="lbl">نوع محفوظ</div></div>
+        <div class="stat-card"><span class="stat-emoji">❌</span><div class="num">${expired.length}</div><div class="lbl">منتهي حالياً</div></div>
       </div>
 
       ${total > 0 ? `
@@ -2479,49 +2367,24 @@ function renderStats() {
 // ===================== DELETE =====================
 let pendingDelete = null;
 function confirmDelete(id, name) {
-  pendingDelete = { type: 'item', id };
+  pendingDelete = id;
   document.getElementById('del-msg').textContent = `هل تريد حذف "${name}" من القائمة؟`;
-  document.getElementById('del-confirm-btn').onclick = doDelete;
-  document.getElementById('del-modal').classList.add('open');
-}
-function confirmDeleteType(id, name) {
-  pendingDelete = { type: 'type', id };
-  document.getElementById('del-msg').textContent = `هل تريد حذف نوع "${name}"؟ سيتم حذف كل المنتجات المفتوحة من هذا النوع.`;
   document.getElementById('del-confirm-btn').onclick = doDelete;
   document.getElementById('del-modal').classList.add('open');
 }
 function doDelete() {
   if (!pendingDelete) return;
-  if (pendingDelete.type === 'item') {
-    const items = loadItems();
-    const types = loadTypes();
-    const typeMap = {}; types.forEach(t => typeMap[t.id] = t);
-    const item = items.find(i => i.id === pendingDelete.id);
-    if (item) {
-      const type = typeMap[item.typeId];
-      saveToHistory(item, type?.name || 'غير معروف', type?.icon || '📦');
-    }
-    saveItems(items.filter(i => i.id !== pendingDelete.id));
-    renderDashboard();
-    toast('🗑️ تم الحذف');
-  } else {
-    const delId = pendingDelete.id;
-    if (DEFAULT_TYPES.some(d => d.id === delId)) {
-      const hidden = getHiddenDefaults();
-      if (!hidden.includes(delId)) {
-        hidden.push(delId);
-        saveHiddenDefaults(hidden);
-      }
-    }
-    saveTypes(loadTypes().filter(t => t.id !== delId));
-    const items = loadItems();
-    items.filter(i => i.typeId === delId).forEach(item => {
-      saveToHistory(item, 'نوع محذوف', '📦');
-    });
-    saveItems(items.filter(i => i.typeId !== delId));
-    renderTypes();
-    toast('🗑️ تم حذف النوع');
+  const items = loadItems();
+  const types = loadTypes();
+  const typeMap = {}; types.forEach(t => typeMap[t.id] = t);
+  const item = items.find(i => i.id === pendingDelete);
+  if (item) {
+    const type = typeMap[item.typeId];
+    saveToHistory(item, type?.name || 'غير معروف', type?.icon || '📦');
   }
+  saveItems(items.filter(i => i.id !== pendingDelete));
+  renderDashboard();
+  toast('🗑️ تم الحذف');
   closeModal();
 }
 function closeModal() {
