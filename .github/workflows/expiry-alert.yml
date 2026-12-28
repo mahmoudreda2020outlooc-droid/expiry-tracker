@@ -1,9 +1,8 @@
-
 name: Expiry Telegram Alerts
 
 on:
   schedule:
-    - cron: '0 6,14,22 * * *' # 8 صباحاً، 4 عصراً، 12 منتصف الليل بتوقيت مصر (الشتوي UTC+2)
+    - cron: '57 5,13,21 * * *'
   workflow_dispatch:
 
 jobs:
