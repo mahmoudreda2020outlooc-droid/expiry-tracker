@@ -2299,7 +2299,7 @@ function shareOrderWhatsApp() {
 
   if (lines.length === 0) { toast('⚠️ لا يوجد منتجات محددة للطلب'); return; }
 
-  let msg = `📦 *طلبية CK — ${next.name}*\n📅 ${today}\n`;
+  let msg = `برجاء ارسال الى فرع الفردوس مرغم الاتى\n\n📦 *طلبية CK — ${next.name}*\n📅 ${today}\n`;
   msg += lines.join('\n');
   msg += `\n\n_تم التوليد من تطبيق CK_`;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
