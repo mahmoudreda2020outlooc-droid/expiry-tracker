@@ -645,11 +645,13 @@
     }
     .product-card .name {
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      line-height: 1.35;
       color: var(--text);
-      white-space: nowrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
     .product-card .meta {
       font-size: 0.74rem;
@@ -722,10 +724,10 @@
     }
     .pc-exp-date strong { color: var(--text2); font-weight: 700; }
 
-    .card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .icon-action {
-      width: 32px;
-      height: 30px;
+      width: 38px;
+      height: 34px;
       background: var(--card2);
       border: 1px solid var(--border);
       color: var(--text2);
@@ -1488,12 +1490,16 @@
   <div class="modal">
     <h3>✏️ تعديل المنتج</h3>
     <div class="form-row">
-      <label>الاسم الإضافي / الوصف</label>
-      <input id="edit-name" type="text" placeholder="اسم اختياري..." />
+      <label>اسم المنتج</label>
+      <input id="edit-name" type="text" placeholder="اسم المنتج..." />
     </div>
     <div class="form-row">
       <label>تاريخ ووقت الفتح</label>
-      <input id="edit-datetime" type="datetime-local" />
+      <input id="edit-datetime" type="datetime-local" oninput="onEditOpenedChange()" />
+    </div>
+    <div class="form-row">
+      <label>تاريخ ووقت الانتهاء</label>
+      <input id="edit-expiry" type="datetime-local" oninput="onEditExpiryChange()" />
     </div>
     <div class="form-row">
       <label>ملاحظات</label>
@@ -1701,7 +1707,11 @@ function toLocalInputValue(dateObj) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 function now() { return new Date(); }
-function expiryDate(openedAt, type) {
+function expiryDate(openedAt, type, item) {
+  if (item && item.customExpiry) {
+    const cd = new Date(item.customExpiry);
+    if (!isNaN(cd.getTime())) return cd;
+  }
   const d = new Date(openedAt);
   const dur = parseInt(type?.days, 10) || 1;
   if (type?.unit === 'hours') d.setHours(d.getHours() + dur);
@@ -1819,7 +1829,7 @@ function checkAndNotify() {
 
   items.forEach(item => {
     const type = typeMap[item.typeId] || { name: item.name || 'منتج', icon: '📦', days: 3, unit: 'days' };
-    const exp = expiryDate(item.openedAt, type);
+    const exp = expiryDate(item.openedAt, type, item);
     const ms = msLeft(exp);
     const label = item.name || type.name;
 
@@ -1900,7 +1910,7 @@ function buildEntries() {
   const expired = [], soon = [], ok = [];
   items.forEach(item => {
     const type = typeMap[item.typeId] || { name: item.name || 'منتج', icon: '📦', days: 3, unit: 'days' };
-    const exp = expiryDate(item.openedAt, type);
+    const exp = expiryDate(item.openedAt, type, item);
     const ms = msLeft(exp);
     const s = getStatus(ms);
     const entry = { item, type, exp, ms, status: s };
@@ -2026,8 +2036,6 @@ function renderList(id, entries, emptyMsg, emptyIcon = '📦') {
           <div class="pc-exp-date">${e.status === 'expired' ? 'انتهى:' : 'ينتهي:'} <strong>${formatShortDate(e.exp)}</strong></div>
           <div class="card-actions">
             <button class="icon-action" title="تعديل" onclick="editItem('${safeId}')">✏️</button>
-            <button class="icon-action" title="إعادة تعيين لليوم" onclick="resetItem('${safeId}')">🔄</button>
-            <button class="icon-action" title="فتح نسخة جديدة" onclick="reopenItem('${safeId}')">🔁</button>
             <button class="icon-action danger" title="حذف" onclick="confirmDelete('${safeId}', '${safeName}')">🗑️</button>
           </div>
         </div>
@@ -2035,57 +2043,55 @@ function renderList(id, entries, emptyMsg, emptyIcon = '📦') {
   }).join('');
 }
 
-// ===================== ITEM ACTIONS =====================
-function resetItem(id) {
-  const items = loadItems();
-  const item = items.find(i => i.id === id);
-  if (!item) return;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  item.openedAt = today.toISOString();
-  saveItems(items);
-  toast('🔄 تم إعادة التعيين من اليوم 12 AM');
-  renderDashboard();
-}
-
-function reopenItem(id) {
-  const items = loadItems();
-  const item = items.find(i => i.id === id);
-  if (!item) return;
-  switchTab('open');
-  setTimeout(() => {
-    setMode('existing');
-    const sel = document.getElementById('open-type');
-    if (sel) {
-      sel.value = item.typeId;
-      onTypeChange();
-    }
-    document.getElementById('open-datetime').value = toLocalInputValue(new Date());
-    toast('📋 اضغط تسجيل الفتح لفتح نسخة جديدة');
-  }, 120);
-}
-
 // ===================== EDIT ITEM =====================
 let editingId = null;
+let editingType = null;
+let editExpiryManual = false;
 function editItem(id) {
   const items = loadItems();
   const item = items.find(i => i.id === id);
   if (!item) return;
+  const types = loadTypes();
+  editingType = types.find(t => t.id === item.typeId) || { name: item.name || 'منتج', icon: '📦', days: 3, unit: 'days' };
   editingId = id;
-  document.getElementById('edit-name').value = item.name || '';
+  editExpiryManual = !!item.customExpiry;
+  document.getElementById('edit-name').value = item.name || editingType.name || '';
   document.getElementById('edit-notes').value = item.notes || '';
   document.getElementById('edit-datetime').value = toLocalInputValue(item.openedAt);
+  document.getElementById('edit-expiry').value = toLocalInputValue(expiryDate(item.openedAt, editingType, item));
   document.getElementById('edit-modal').classList.add('open');
+}
+function onEditOpenedChange() {
+  if (editExpiryManual || !editingType) return;
+  const dateVal = document.getElementById('edit-datetime').value;
+  if (!dateVal) return;
+  document.getElementById('edit-expiry').value = toLocalInputValue(expiryDate(dateVal, editingType));
+}
+function onEditExpiryChange() {
+  editExpiryManual = true;
 }
 function saveEdit() {
   if (!editingId) return;
   const items = loadItems();
   const item = items.find(i => i.id === editingId);
   if (!item) return;
-  item.name = document.getElementById('edit-name').value.trim();
+  const newName = document.getElementById('edit-name').value.trim();
+  if (!newName) { toast('⚠️ أدخل اسم المنتج'); return; }
+  item.name = newName;
   item.notes = document.getElementById('edit-notes').value.trim();
   const dateVal = document.getElementById('edit-datetime').value;
   if (dateVal) item.openedAt = new Date(dateVal).toISOString();
+  const expVal = document.getElementById('edit-expiry').value;
+  if (editExpiryManual && expVal) {
+    item.customExpiry = new Date(expVal).toISOString();
+  } else {
+    delete item.customExpiry;
+  }
+  try {
+    const notified = JSON.parse(localStorage.getItem('notified_ids') || '[]')
+      .filter(k => k !== 'exp_' + item.id && k !== 'soon_' + item.id);
+    localStorage.setItem('notified_ids', JSON.stringify(notified));
+  } catch (e) {}
   saveItems(items);
   closeEditModal();
   renderDashboard();
@@ -2094,6 +2100,8 @@ function saveEdit() {
 function closeEditModal() {
   document.getElementById('edit-modal').classList.remove('open');
   editingId = null;
+  editingType = null;
+  editExpiryManual = false;
 }
 document.getElementById('edit-modal').addEventListener('click', e => {
   if (e.target === document.getElementById('edit-modal')) closeEditModal();
