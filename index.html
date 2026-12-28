@@ -1529,6 +1529,31 @@
       border-color: var(--red-border);
       color: var(--red);
     }
+    .welcome-banner {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), var(--card) 75%);
+      border: 1px solid var(--red-border);
+      border-right: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      animation: popIn 0.25s ease;
+    }
+    .welcome-title { font-size: 0.94rem; font-weight: 900; color: var(--text); margin-bottom: 3px; }
+    .welcome-msg { font-size: 0.8rem; font-weight: 600; color: var(--text2); line-height: 1.55; }
+    .welcome-close {
+      background: none; border: none; color: var(--text3); cursor: pointer;
+      font-size: 1rem; padding: 2px 5px; line-height: 1; flex-shrink: 0;
+    }
+    .staff-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: var(--input-bg);
+      border: 1px solid var(--border); margin-bottom: 6px; font-size: 0.82rem; font-weight: 700;
+    }
     .app-locked #app { display: none; }
   </style>
 </head>
@@ -1579,6 +1604,7 @@
 
 <!-- ===================== DASHBOARD ===================== -->
 <div id="tab-dashboard" class="page active">
+  <div id="welcome-banner"></div>
   <div class="stats-row" id="stats-row"></div>
   <div id="pending-section"></div>
   <div id="alert-section"></div>
@@ -1796,22 +1822,24 @@
     <div id="account-desc" style="font-size:0.82rem; color:var(--text2); line-height:1.6; margin-bottom:14px;"></div>
 
     <div id="admin-pw-section" style="display:none; border-top:1px solid var(--border); padding-top:14px; margin-bottom:14px;">
-      <div style="font-size:0.88rem; font-weight:800; color:var(--text); margin-bottom:10px;">🔑 تغيير كلمات المرور</div>
+      <div style="font-size:0.88rem; font-weight:800; color:var(--text); margin-bottom:10px;">🔑 باسورد المدير (محمود)</div>
       <div class="form-row">
-        <label>باسورد المدير الجديد (محمود) — اتركه فارغاً للإبقاء</label>
         <div class="pw-row">
-          <input id="new-admin-pw" type="password" placeholder="4 أحرف/أرقام على الأقل" autocomplete="new-password" />
+          <input id="new-admin-pw" type="password" placeholder="باسورد جديد (4 أحرف/أرقام على الأقل)" autocomplete="new-password" />
           <button type="button" class="pw-toggle" onclick="togglePwVis('new-admin-pw')" title="إظهار / إخفاء">👁️</button>
         </div>
       </div>
-      <div class="form-row">
-        <label>باسورد الموظفين الجديد — اتركه فارغاً للإبقاء</label>
-        <div class="pw-row">
-          <input id="new-staff-pw" type="password" placeholder="4 أحرف/أرقام على الأقل" autocomplete="new-password" />
-          <button type="button" class="pw-toggle" onclick="togglePwVis('new-staff-pw')" title="إظهار / إخفاء">👁️</button>
+      <button class="btn" style="width:100%; padding:10px; margin-bottom:16px;" onclick="saveNewPasswords()">💾 حفظ باسورد المدير</button>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <div style="font-size:0.88rem; font-weight:800; color:var(--text); margin-bottom:8px;">👥 الموظفين (الدخول بالـ ID)</div>
+        <div id="staff-list" style="margin-bottom:10px;"></div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input id="new-staff-id" type="text" style="flex:1; direction:ltr; text-align:left; background:var(--input-bg); border:1px solid var(--border-strong); border-radius:10px; padding:9px 10px; color:var(--text); font-size:0.85rem;" placeholder="ID (مثلاً: 10734)" />
+          <input id="new-staff-name" type="text" style="flex:1.2; background:var(--input-bg); border:1px solid var(--border-strong); border-radius:10px; padding:9px 10px; color:var(--text); font-size:0.85rem;" placeholder="الاسم (مثلاً: شاهيناز)" />
         </div>
+        <button class="btn secondary" style="width:100%; padding:9px;" onclick="addStaffMember()">➕ إضافة موظف</button>
       </div>
-      <button class="btn" style="width:100%; padding:10px;" onclick="saveNewPasswords()">💾 حفظ كلمات المرور الجديدة</button>
     </div>
 
     <div class="modal-actions" style="margin-top:8px;">
@@ -2162,10 +2190,13 @@ function checkAndNotify() {
 
 // ===================== AUTH & ROLES =====================
 const DEFAULT_ADMIN_HASH = 'f07f9f498438f14777b09c19398300f68ab92ba1060e61252512c66a45753b41';
-const DEFAULT_STAFF_HASH = 'f0314912fdfbb6a404d39868ad6a483c0cbba4f38450c94e0ada9815b33e294e';
+const DEFAULT_STAFF_LIST = [
+  { id: '10734', name: 'شاهيناز' },
+];
 const PW_SALT = 'ck-salt-v1:';
 let currentRole = null; // 'admin' | 'staff' | null
 let currentUserName = '';
+let welcomeDismissed = false;
 
 async function sha256Hex(str) {
   const data = new TextEncoder().encode(PW_SALT + str);
@@ -2187,12 +2218,15 @@ async function sha256Hex(str) {
 function loadAuthConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem('ck_auth_cfg') || '{}');
+    const staffList = Array.isArray(saved.staffList) && saved.staffList.length > 0
+      ? saved.staffList.filter(s => s && s.id && s.name).map(s => ({ id: String(s.id).trim(), name: String(s.name).trim() }))
+      : DEFAULT_STAFF_LIST.map(s => ({ ...s }));
     return {
       adminHash: (saved.adminHash && typeof saved.adminHash === 'string') ? saved.adminHash : DEFAULT_ADMIN_HASH,
-      staffHash: (saved.staffHash && typeof saved.staffHash === 'string') ? saved.staffHash : DEFAULT_STAFF_HASH,
+      staffList,
     };
   } catch (e) {
-    return { adminHash: DEFAULT_ADMIN_HASH, staffHash: DEFAULT_STAFF_HASH };
+    return { adminHash: DEFAULT_ADMIN_HASH, staffList: DEFAULT_STAFF_LIST.map(s => ({ ...s })) };
   }
 }
 function saveAuthConfig(cfg) {
@@ -2250,7 +2284,7 @@ async function doLogin() {
   const pwInput = document.getElementById('login-password');
   const pw = (pwInput?.value || '').trim();
   if (!pw) {
-    if (errEl) errEl.textContent = '⚠️ أدخل كلمة المرور أولاً';
+    if (errEl) errEl.textContent = '⚠️ أدخل كلمة المرور أو الـ ID أولاً';
     return;
   }
   const hash = await sha256Hex(pw);
@@ -2258,6 +2292,7 @@ async function doLogin() {
   if (hash === cfg.adminHash) {
     currentRole = 'admin';
     currentUserName = 'محمود';
+    welcomeDismissed = false;
     saveAuthSession({ role: 'admin', name: 'محمود', hash });
     if (errEl) errEl.textContent = '';
     if (pwInput) pwInput.value = '';
@@ -2265,19 +2300,59 @@ async function doLogin() {
     if (fbDb) startRealtimeListeners();
     renderDashboard();
     toast('👑 أهلاً يا محمود — تم فتح كل الصلاحيات');
-  } else if (hash === cfg.staffHash) {
+    return;
+  }
+  const emp = cfg.staffList.find(s => s.id === pw);
+  if (emp) {
     currentRole = 'staff';
-    currentUserName = 'موظف';
-    saveAuthSession({ role: 'staff', name: 'موظف', hash });
+    currentUserName = emp.name;
+    welcomeDismissed = false;
+    saveAuthSession({ role: 'staff', name: emp.name, staffId: emp.id });
     if (errEl) errEl.textContent = '';
     if (pwInput) pwInput.value = '';
     applyRoleUI();
     if (fbDb) startRealtimeListeners();
     switchTab('dashboard');
-    toast('✅ تم الدخول بنجاح');
+    toast(getTimeGreetingTitle(emp.name));
   } else {
-    if (errEl) errEl.textContent = '❌ كلمة المرور غير صحيحة';
+    if (errEl) errEl.textContent = '❌ كلمة المرور أو الـ ID غير صحيح';
   }
+}
+
+function getTimeGreetingTitle(name) {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return `☀️ صباح الخير يا ${name}!`;
+  if (h >= 12 && h < 17) return `✨ نهارك سعيد يا ${name}!`;
+  return `🌙 مساء الخير يا ${name}!`;
+}
+
+function renderWelcomeBanner() {
+  const el = document.getElementById('welcome-banner');
+  if (!el) return;
+  if (welcomeDismissed || !currentRole || isAdmin()) {
+    el.innerHTML = '';
+    return;
+  }
+  const name = currentUserName || 'بطل';
+  const h = new Date().getHours();
+  const isMorning = h >= 5 && h < 12;
+  const isAfternoon = h >= 12 && h < 17;
+  const title = isMorning
+    ? `☀️ صباح الخير يا ${escHtml(name)}!`
+    : isAfternoon
+      ? `✨ نهارك سعيد يا ${escHtml(name)}!`
+      : `🌙 مساء الخير يا ${escHtml(name)}!`;
+  const msg = isMorning
+    ? 'بداية يوم جديدة كلها طاقة ونجاح 💪 كل تفصيلة في الفرع بتفرق مع العميل — يلا نرفع مبيعات الفرع النهاردة لأعلى رقم!'
+    : 'عاش على مجهودك وتركيزك 💪 شغلك المنظم وجودة المنتجات هما سر نجاح الفرع — كملي بنفس الحماس عشان نكسر أرقام المبيعات!';
+  el.innerHTML = `
+    <div class="welcome-banner">
+      <div>
+        <div class="welcome-title">${title}</div>
+        <div class="welcome-msg">${msg}</div>
+      </div>
+      <button class="welcome-close" onclick="welcomeDismissed = true; renderWelcomeBanner();" title="إغلاق">✕</button>
+    </div>`;
 }
 
 function doLogout() {
@@ -2294,13 +2369,19 @@ function verifyActiveSessionAgainstAuth() {
   const s = loadAuthSession();
   if (!s) return;
   const cfg = loadAuthConfig();
-  const validHash = s.role === 'admin' ? cfg.adminHash : cfg.staffHash;
-  if (s.hash && s.hash !== validHash) {
-    currentRole = null;
-    currentUserName = '';
-    saveAuthSession(null);
-    applyRoleUI();
-    toast('🔒 تم تحديث كلمة المرور — سجل دخول من جديد');
+  if (s.role === 'admin') {
+    if (s.hash && s.hash !== cfg.adminHash) {
+      currentRole = null; currentUserName = ''; saveAuthSession(null); applyRoleUI();
+      toast('🔒 تم تحديث كلمة المرور — سجل دخول من جديد');
+    }
+  } else if (s.role === 'staff') {
+    const emp = cfg.staffList.find(e => e.id === s.staffId);
+    if (!emp) {
+      currentRole = null; currentUserName = ''; saveAuthSession(null); applyRoleUI();
+      toast('🔒 تم تحديث قائمة الموظفين — سجل دخول من جديد');
+    } else {
+      currentUserName = emp.name;
+    }
   }
 }
 
@@ -2320,10 +2401,45 @@ function openAccountModal() {
   }
   if (adminSec) adminSec.style.display = admin ? '' : 'none';
   const aPw = document.getElementById('new-admin-pw');
-  const sPw = document.getElementById('new-staff-pw');
   if (aPw) aPw.value = '';
-  if (sPw) sPw.value = '';
+  if (admin) renderStaffList();
   document.getElementById('account-modal').classList.add('open');
+}
+function renderStaffList() {
+  const el = document.getElementById('staff-list');
+  if (!el) return;
+  const cfg = loadAuthConfig();
+  if (cfg.staffList.length === 0) {
+    el.innerHTML = '<div style="font-size:0.78rem; color:var(--text3);">لا يوجد موظفين مسجلين</div>';
+    return;
+  }
+  el.innerHTML = cfg.staffList.map(s => `
+    <div class="staff-row">
+      <span>👤 ${escHtml(s.name)} <span style="color:var(--text3); font-family:monospace;">(${escHtml(s.id)})</span></span>
+      <button class="del-btn" title="حذف" onclick="removeStaffMember('${escAttr(s.id)}')">🗑️</button>
+    </div>`).join('');
+}
+function addStaffMember() {
+  if (!isAdmin()) return;
+  const id = (document.getElementById('new-staff-id')?.value || '').trim();
+  const name = (document.getElementById('new-staff-name')?.value || '').trim();
+  if (!id || !name) { toast('⚠️ اكتب الـ ID والاسم'); return; }
+  const cfg = loadAuthConfig();
+  if (cfg.staffList.some(s => s.id === id)) { toast('⚠️ الـ ID ده مسجل بالفعل'); return; }
+  cfg.staffList.push({ id, name });
+  saveAuthConfig(cfg);
+  document.getElementById('new-staff-id').value = '';
+  document.getElementById('new-staff-name').value = '';
+  renderStaffList();
+  toast(`✅ تم إضافة ${name} (${id})`);
+}
+function removeStaffMember(id) {
+  if (!isAdmin()) return;
+  const cfg = loadAuthConfig();
+  cfg.staffList = cfg.staffList.filter(s => s.id !== id);
+  saveAuthConfig(cfg);
+  renderStaffList();
+  toast('🗑️ تم حذف الموظف');
 }
 function closeAccountModal() {
   document.getElementById('account-modal').classList.remove('open');
@@ -2335,20 +2451,15 @@ document.getElementById('account-modal').addEventListener('click', e => {
 async function saveNewPasswords() {
   if (!isAdmin()) return;
   const newAdmin = (document.getElementById('new-admin-pw')?.value || '').trim();
-  const newStaff = (document.getElementById('new-staff-pw')?.value || '').trim();
-  if (!newAdmin && !newStaff) { toast('⚠️ اكتب باسورد جديد واحد على الأقل'); return; }
-  if (newAdmin && newAdmin.length < 4) { toast('⚠️ باسورد المدير لازم 4 حروف/أرقام على الأقل'); return; }
-  if (newStaff && newStaff.length < 4) { toast('⚠️ باسورد الموظفين لازم 4 حروف/أرقام على الأقل'); return; }
+  if (!newAdmin || newAdmin.length < 4) { toast('⚠️ باسورد المدير لازم 4 حروف/أرقام على الأقل'); return; }
 
   const cfg = loadAuthConfig();
-  if (newAdmin) cfg.adminHash = await sha256Hex(newAdmin);
-  if (newStaff) cfg.staffHash = await sha256Hex(newStaff);
+  cfg.adminHash = await sha256Hex(newAdmin);
   saveAuthConfig(cfg);
-  if (newAdmin) saveAuthSession({ role: 'admin', name: 'محمود', hash: cfg.adminHash });
+  saveAuthSession({ role: 'admin', name: 'محمود', hash: cfg.adminHash });
 
   document.getElementById('new-admin-pw').value = '';
-  document.getElementById('new-staff-pw').value = '';
-  toast('✅ تم تحديث كلمات المرور ومزامنتها');
+  toast('✅ تم تحديث باسورد المدير ومزامنته');
 }
 
 // ===================== PENDING REQUESTS =====================
@@ -2586,6 +2697,7 @@ function renderDashboard() {
   try {
     const { expired, soon, ok } = buildEntries();
     updateBadges(expired.length, soon.length);
+    renderWelcomeBanner();
     renderPendingSection();
 
     const statsRow = document.getElementById('stats-row');
@@ -3446,7 +3558,7 @@ function buildSectionPayload(section, tsVal) {
   if (section === 'pending') return { pending_requests: loadPending(), updatedAt };
   if (section === 'auth') {
     const cfg = loadAuthConfig();
-    return { adminHash: cfg.adminHash, staffHash: cfg.staffHash, updatedAt };
+    return { adminHash: cfg.adminHash, staffList: cfg.staffList, updatedAt };
   }
   return { updatedAt };
 }
@@ -3467,8 +3579,12 @@ function applyRemoteSection(section, data) {
     } else if (section === 'pending') {
       if (Array.isArray(data.pending_requests)) localStorage.setItem('pending_requests', JSON.stringify(data.pending_requests));
     } else if (section === 'auth') {
-      if (data.adminHash && data.staffHash) {
-        localStorage.setItem('ck_auth_cfg', JSON.stringify({ adminHash: data.adminHash, staffHash: data.staffHash }));
+      if (data.adminHash || Array.isArray(data.staffList)) {
+        const cur = loadAuthConfig();
+        localStorage.setItem('ck_auth_cfg', JSON.stringify({
+          adminHash: data.adminHash || cur.adminHash,
+          staffList: Array.isArray(data.staffList) ? data.staffList : cur.staffList,
+        }));
       }
       verifyActiveSessionAgainstAuth();
     }
