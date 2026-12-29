@@ -1385,6 +1385,23 @@
       font-weight: 600;
     }
     .login-card .form-row { text-align: right; }
+    .login-credit {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text3);
+      letter-spacing: 0.04em;
+    }
+    .login-credit a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-credit a:hover { text-decoration: underline; }
+    html.light .login-credit a { color: var(--accent); }
     .pw-row {
       display: flex;
       gap: 6px;
@@ -1525,10 +1542,6 @@
     <div class="login-sub">أدخل كلمة المرور للدخول للتطبيق</div>
 
     <div class="form-row">
-      <label>اسمك (اختياري — للموظفين)</label>
-      <input id="login-name" type="text" placeholder="مثلاً: محمد، علي..." autocomplete="off" />
-    </div>
-    <div class="form-row">
       <label>كلمة المرور *</label>
       <div class="pw-row">
         <input id="login-password" type="password" placeholder="أدخل الباسورد..." autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()" />
@@ -1537,9 +1550,7 @@
     </div>
     <div id="login-error" class="login-err"></div>
     <button class="btn" style="width:100%; padding:12px;" onclick="doLogin()">🔓 دخول</button>
-    <div style="font-size:0.72rem; color:var(--text3); margin-top:14px; line-height:1.5;">
-      صلاحيات المدير (الطلبية · الملاحظات · الموافقة على التعديلات والحذف) تتطلب باسورد المدير.
-    </div>
+    <div class="login-credit">Developed by <a href="https://wa.me/201004897420" target="_blank" rel="noopener" title="تواصل واتساب">Mahmoud Reda</a></div>
   </div>
 </div>
 
@@ -2237,7 +2248,6 @@ function applyRoleUI() {
 async function doLogin() {
   const errEl = document.getElementById('login-error');
   const pwInput = document.getElementById('login-password');
-  const nameInput = document.getElementById('login-name');
   const pw = (pwInput?.value || '').trim();
   if (!pw) {
     if (errEl) errEl.textContent = '⚠️ أدخل كلمة المرور أولاً';
@@ -2256,16 +2266,15 @@ async function doLogin() {
     renderDashboard();
     toast('👑 أهلاً يا محمود — تم فتح كل الصلاحيات');
   } else if (hash === cfg.staffHash) {
-    const staffName = (nameInput?.value || '').trim().slice(0, 30) || 'موظف';
     currentRole = 'staff';
-    currentUserName = staffName;
-    saveAuthSession({ role: 'staff', name: staffName, hash });
+    currentUserName = 'موظف';
+    saveAuthSession({ role: 'staff', name: 'موظف', hash });
     if (errEl) errEl.textContent = '';
     if (pwInput) pwInput.value = '';
     applyRoleUI();
     if (fbDb) startRealtimeListeners();
     switchTab('dashboard');
-    toast(`✅ تم الدخول باسم ${staffName}`);
+    toast('✅ تم الدخول بنجاح');
   } else {
     if (errEl) errEl.textContent = '❌ كلمة المرور غير صحيحة';
   }
