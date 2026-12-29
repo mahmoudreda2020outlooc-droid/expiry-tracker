@@ -2956,9 +2956,7 @@ function startRealtimeListeners() {
         return;
       }
       const data = doc.data() || {};
-      const remoteTs = Number(data.updatedAt) || 0;
-      const localTs = getSyncTs()[section] || 0;
-      if (!pendingSections.has(section) && remoteTs >= localTs) {
+      if (!pendingSections.has(section)) {
         applyRemoteSection(section, data);
       }
       localStorage.setItem('ck_sync_last', new Date().toISOString());
@@ -3010,10 +3008,7 @@ async function syncNow(mode = 'sync') {
           }
         } else {
           const data = doc.data() || {};
-          const rts = Number(data.updatedAt) || 0;
-          const lts = Number(ts[sec]) || 0;
-          if (rts >= lts) applyRemoteSection(sec, data);
-          else await fbDb.collection(SYNC_COLLECTION).doc(sec).set(buildSectionPayload(sec, lts));
+          applyRemoteSection(sec, data);
         }
       }
       saveSyncTs(ts);
@@ -3052,6 +3047,10 @@ async function copyAppLink() {
 }
 
 // ===================== INIT =====================
+try {
+  localStorage.removeItem('ck_sync_cfg');
+  localStorage.removeItem('ck_sync_dirty');
+} catch (e) {}
 loadTypes();
 loadTheme();
 renderDashboard();
