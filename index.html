@@ -2086,30 +2086,30 @@ function openProduct() {
 const ORDER_DAYS = [2, 4, 6]; // الثلاثاء=2، الخميس=4، السبت=6
 const ORDER_DAYS_AR = { 0:'الأحد', 1:'الاثنين', 2:'الثلاثاء', 3:'الأربعاء', 4:'الخميس', 5:'الجمعة', 6:'السبت' };
 
-const ORDER_UNITS = ['بدون', 'طبق', 'كيس', 'كرتونة', 'علبة', 'كيلو', 'زجاجة', 'جركن', 'بكرة', 'عدد'];
+const ORDER_UNITS = ['بدون', 'طبق', 'كيس', 'برطمان', 'كرتونة', 'علبة', 'كيلو', 'زجاجة', 'جركن', 'بكرة', 'عدد'];
 
 const ORDER_CHECKLIST = [
   { cat: '❄️ تلاجة الانتر كاونتر 1', items: [
-    { id: 'burger_sauce',       name: 'صوص البرجر',               unit: 'كيس' },
-    { id: 'hotdog_sauce',       name: 'صوص الهوت دوج',            unit: 'كيس' },
-    { id: 'olives',             name: 'الزيتون',                  unit: 'كيس' },
-    { id: 'jalapeno',           name: 'الهالبينو',                unit: 'كيس' },
-    { id: 'pickles',            name: 'المخلل المشكل',            unit: 'كيس' },
-    { id: 'lettuce',            name: 'الخس',                     unit: 'كيس' },
+    { id: 'burger_sauce',       name: 'صوص البرجر',               unit: 'بدون' },
+    { id: 'hotdog_sauce',       name: 'صوص الهوت دوج',            unit: 'بدون' },
+    { id: 'olives',             name: 'الزيتون',                  unit: 'بدون' },
+    { id: 'jalapeno',           name: 'الهالبينو',                unit: 'بدون' },
+    { id: 'pickles',            name: 'المخلل المشكل',            unit: 'بدون' },
+    { id: 'lettuce',            name: 'الخس',                     unit: 'بدون' },
     { id: 'burger_bun',         name: 'عيش البرجر',               unit: 'كيس' },
     { id: 'ciabatta',           name: 'عيش الشباتة',              unit: 'كيس' },
   ]},
   { cat: '❄️ تلاجة الانتر كاونتر 2', items: [
-    { id: 'ketchup_order',      name: 'الكاتشب',                  unit: 'كيس' },
-    { id: 'ranch',              name: 'الرانش',                   unit: 'كيس' },
-    { id: 'bbq',                name: 'الباربكيو',                unit: 'كيس' },
-    { id: 'mustard',            name: 'المستردة',                 unit: 'كيس' },
-    { id: 'mayo_order',         name: 'المايونيز',                unit: 'كيس' },
+    { id: 'ketchup_order',      name: 'الكاتشب',                  unit: 'بدون' },
+    { id: 'ranch',              name: 'الرانش',                   unit: 'بدون' },
+    { id: 'bbq',                name: 'الباربكيو',                unit: 'بدون' },
+    { id: 'mustard',            name: 'المستردة',                 unit: 'بدون' },
+    { id: 'mayo_order',         name: 'المايونيز',                unit: 'بدون' },
     { id: 'eggs',               name: 'البيض',                    unit: 'طبق' },
   ]},
   { cat: '🗄️ دولاب الفود', items: [
     { id: 'salt',               name: 'الملح',                    unit: 'كيس' },
-    { id: 'fries_spice',        name: 'بهرات الفرايز',            unit: 'كيس' },
+    { id: 'fries_spice',        name: 'بهرات الفرايز',            unit: 'بدون' },
     { id: 'vinegar',            name: 'الخل',                     unit: 'زجاجة' },
     { id: 'olive_oil',          name: 'زيت الزيتون',              unit: 'زجاجة' },
     { id: 'flour',              name: 'الدقيق',                   unit: 'كيس' },
@@ -2120,7 +2120,7 @@ const ORDER_CHECKLIST = [
   { cat: '🧊 الفريزر', items: [
     { id: 'hotdog_bun',         name: 'عيش الهوت دوج',            unit: 'كيس' },
     { id: 'fries',              name: 'فرايز',                    unit: 'كيس' },
-    { id: 'pizza_dough',        name: 'عجينة البيتزا بمشتملاتها', unit: 'كيس' },
+    { id: 'pizza_dough',        name: 'عجينة البيتزا بمشتملاتها', unit: 'بدون' },
     { id: 'strips',             name: 'استربس',                   unit: 'كيس' },
     { id: 'burger',             name: 'برجر',                     unit: 'طبق' },
     { id: 'hotdog',             name: 'هوت دوج',                  unit: 'طبق' },
@@ -2129,14 +2129,14 @@ const ORDER_CHECKLIST = [
     { id: 'chicken_breast',     name: 'صدور فراخ',                unit: 'طبق' },
   ]},
   { cat: '🥐 فريزر البكري', items: [
-    { id: 'cinnamon_roll',      name: 'سنبل رول',                 unit: 'طبق' },
-    { id: 'croissant_almond',   name: 'كرواسون لوز',              unit: 'طبق' },
-    { id: 'croissant_pastrami', name: 'كرواسون بسطرمة',           unit: 'طبق' },
-    { id: 'croissant_zaatar',   name: 'كرواسون زعتر',             unit: 'طبق' },
-    { id: 'croissant_p',        name: 'كرواسون سادة',             unit: 'طبق' },
-    { id: 'croissant_t',        name: 'كرواسون رومي',             unit: 'طبق' },
-    { id: 'patty_white',        name: 'باتية جبنة بيضاء',         unit: 'طبق' },
-    { id: 'patty_cheddar',      name: 'باتية جبنة شيدر',          unit: 'طبق' },
+    { id: 'cinnamon_roll',      name: 'سنبل رول',                 unit: 'بدون' },
+    { id: 'croissant_almond',   name: 'كرواسون لوز',              unit: 'بدون' },
+    { id: 'croissant_pastrami', name: 'كرواسون بسطرمة',           unit: 'بدون' },
+    { id: 'croissant_zaatar',   name: 'كرواسون زعتر',             unit: 'بدون' },
+    { id: 'croissant_p',        name: 'كرواسون سادة',             unit: 'بدون' },
+    { id: 'croissant_t',        name: 'كرواسون رومي',             unit: 'بدون' },
+    { id: 'patty_white',        name: 'باتية جبنة بيضاء',         unit: 'بدون' },
+    { id: 'patty_cheddar',      name: 'باتية جبنة شيدر',          unit: 'بدون' },
   ]},
   { cat: '☕ أنواع بن التشغيل', items: [
     { id: 'coffee_light_plain',  name: 'فاتح سادة',               unit: 'كيلو' },
@@ -2148,7 +2148,7 @@ const ORDER_CHECKLIST = [
   ]},
   { cat: '📦 أصناف أخرى', items: [
     { id: 'cooking_oil',        name: 'زيت تشغيل',                unit: 'جركن' },
-    { id: 'mini_muffin',        name: 'ميني مافن',                unit: 'طبق' },
+    { id: 'mini_muffin',        name: 'ميني مافن',                unit: 'بدون' },
   ]},
 ];
 
