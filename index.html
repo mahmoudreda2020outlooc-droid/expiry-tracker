@@ -1120,6 +1120,74 @@
     .order-qty::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .order-qty:focus { outline: none; }
 
+    /* ========== WAREHOUSE NOTES ========== */
+    .note-hero {
+      background: linear-gradient(135deg, #2b181d 0%, #170d10 100%);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--accent);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    html.light .note-hero {
+      background: linear-gradient(135deg, #fff1f3 0%, #ffffff 100%);
+    }
+    .note-hero h2 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .note-hero p { font-size: 0.78rem; color: var(--text2); font-weight: 600; }
+
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .note-body { flex: 1; min-width: 0; }
+    .note-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .note-meta {
+      font-size: 0.7rem;
+      color: var(--text3);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    .attach-notes-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--red-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .attach-notes-box.show { display: flex; }
+    .attach-notes-box input { width: 16px; height: 16px; accent-color: var(--accent); }
+
     /* ========== STATS ========== */
     .big-stat {
       display: grid;
@@ -1381,6 +1449,11 @@
     <button class="btn secondary" style="font-size:0.82rem; padding:10px 14px;" onclick="clearOrder()" title="مسح التحديد">🔄 مسح</button>
   </div>
 
+  <label class="attach-notes-box" id="attach-notes-wrap">
+    <input type="checkbox" id="attach-wh-notes" />
+    <span id="attach-notes-label">📎 إرفاق ملاحظات المخزن مع الطلبية</span>
+  </label>
+
   <div class="search-bar" style="margin-bottom:10px;">
     <div class="search-wrap">
       <span class="s-icon">🔍</span>
@@ -1395,6 +1468,32 @@
   </div>
 
   <div id="order-list"></div>
+</div>
+
+<!-- ===================== WAREHOUSE NOTES ===================== -->
+<div id="tab-notes" class="page">
+  <div class="note-hero">
+    <h2>📝 ملحوظات طلبية المخزن</h2>
+    <p>اكتب هنا أي نواقص أو ملاحظات عشان تراجعها وتبعتها مع الطلبية</p>
+  </div>
+
+  <div class="form-card" style="padding:14px;">
+    <div class="form-row" style="margin-bottom:10px;">
+      <textarea id="wh-note-input" placeholder="اكتب الملحوظة هنا... مثلاً: البسطرمة ناقص وزن، محتاجين عيش فريش الصبح" style="min-height:76px;"></textarea>
+    </div>
+    <button class="btn" style="width:100%; padding:11px;" onclick="addWarehouseNote()">➕ إضافة ملحوظة</button>
+  </div>
+
+  <div class="action-strip">
+    <button class="btn-wa" onclick="shareWarehouseNotesWhatsApp()">📲 إرسال الملاحظات واتساب</button>
+    <button class="btn secondary" style="font-size:0.82rem; padding:10px 14px;" onclick="clearWarehouseNotes()" title="مسح الكل">🔄 مسح</button>
+  </div>
+
+  <div class="section-title">
+    <span class="s-left">📌 الملاحظات المحفوظة</span>
+    <span class="section-count" id="cnt-notes">0</span>
+  </div>
+  <div id="wh-notes-list"></div>
 </div>
 
 <!-- ===================== STATS ===================== -->
@@ -1446,6 +1545,21 @@
   </div>
 </div>
 
+<!-- Edit Note Modal -->
+<div class="modal-overlay" id="edit-note-modal">
+  <div class="modal">
+    <h3>✏️ تعديل الملحوظة</h3>
+    <div class="form-row">
+      <label>نص الملحوظة</label>
+      <textarea id="edit-note-text" style="min-height:90px;" placeholder="اكتب الملحوظة..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeEditNoteModal()">إلغاء</button>
+      <button class="btn" onclick="saveWarehouseNoteEdit()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
 <!-- Bottom Dock Navigation -->
 <div class="bottom-dock">
   <div class="tabs">
@@ -1466,6 +1580,13 @@
         <span class="nav-badge" id="badge-order"></span>
       </span>
       <span>الطلبية</span>
+    </div>
+    <div class="tab" id="tab-btn-notes" onclick="switchTab('notes')">
+      <span class="tab-icon-wrap">
+        <span class="tab-icon">📝</span>
+        <span class="nav-badge" id="badge-notes"></span>
+      </span>
+      <span>ملاحظات</span>
     </div>
     <div class="tab" id="tab-btn-stats" onclick="switchTab('stats')">
       <span class="tab-icon-wrap"><span class="tab-icon">📈</span></span>
@@ -1792,6 +1913,13 @@ function updateBadges(expiredCount, soonCount) {
     ordBadge.classList.toggle('show', selectedCount > 0);
   }
 
+  const notesCount = loadWarehouseNotes().length;
+  const notesBadge = document.getElementById('badge-notes');
+  if (notesBadge) {
+    notesBadge.textContent = notesCount > 99 ? '99+' : String(notesCount);
+    notesBadge.classList.toggle('show', notesCount > 0);
+  }
+
   const dot = document.getElementById('header-status-dot');
   const sub = document.getElementById('header-subtitle');
   if (dot && sub) {
@@ -1805,7 +1933,7 @@ function updateBadges(expiredCount, soonCount) {
 
 // ===================== TABS =====================
 function switchTab(name) {
-  ['dashboard', 'open', 'order', 'stats'].forEach(n => {
+  ['dashboard', 'open', 'order', 'notes', 'stats'].forEach(n => {
     const btn = document.getElementById('tab-btn-' + n);
     if (btn) btn.classList.toggle('active', n === name);
   });
@@ -1817,6 +1945,7 @@ function switchTab(name) {
 
   if (name === 'dashboard') renderDashboard();
   if (name === 'open') renderOpenForm();
+  if (name === 'notes') renderNotes();
   if (name === 'stats') renderStats();
   if (name === 'order') renderOrder();
 }
@@ -2190,6 +2319,14 @@ function renderOrder() {
   const { expired, soon } = buildEntries();
   updateBadges(expired.length, soon.length);
 
+  const whNotes = loadWarehouseNotes();
+  const attachWrap = document.getElementById('attach-notes-wrap');
+  const attachLbl = document.getElementById('attach-notes-label');
+  if (attachWrap && attachLbl) {
+    attachWrap.classList.toggle('show', whNotes.length > 0);
+    attachLbl.textContent = `📎 إرفاق ملاحظات المخزن (${whNotes.length}) مع رسالة الطلبية`;
+  }
+
   const banner = document.getElementById('order-next-day-banner');
   if (banner) {
     banner.innerHTML = `
@@ -2330,6 +2467,118 @@ function shareOrderWhatsApp() {
 
   let msg = `📦 *طلبية CK — ${next.name}*\n📅 ${today}\n\nبرجاء ارسال الى فرع الفردوس مرغم الاتى\n\n`;
   msg += lines.join('\n');
+  const attachCb = document.getElementById('attach-wh-notes');
+  const whNotes = loadWarehouseNotes();
+  if (attachCb && attachCb.checked && whNotes.length > 0) {
+    msg += `\n\n📝 *ملاحظات المخزن:*\n` + whNotes.map(n => `• ${n.text}`).join('\n');
+  }
+  msg += `\n\n_تم التوليد من تطبيق CK_`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ===================== WAREHOUSE NOTES =====================
+function loadWarehouseNotes() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('warehouse_notes') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveWarehouseNotes(notes) {
+  try { localStorage.setItem('warehouse_notes', JSON.stringify(notes)); } catch (e) {}
+}
+
+function renderNotes() {
+  const notes = loadWarehouseNotes();
+  const { expired, soon } = buildEntries();
+  updateBadges(expired.length, soon.length);
+
+  const cnt = document.getElementById('cnt-notes');
+  if (cnt) cnt.textContent = notes.length;
+
+  const listEl = document.getElementById('wh-notes-list');
+  if (!listEl) return;
+
+  if (notes.length === 0) {
+    listEl.innerHTML = `<div class="empty-state"><span class="em-icon">📝</span>لا يوجد ملاحظات مسجلة حالياً<br>اكتب أي ملاحظة أو نقص بالأعلى لإضافته</div>`;
+    return;
+  }
+
+  listEl.innerHTML = notes.map(n => {
+    const safeId = escAttr(n.id);
+    return `
+      <div class="note-card">
+        <div class="note-body">
+          <div class="note-text">${escHtml(n.text)}</div>
+          <div class="note-meta">🕒 ${formatShortDate(n.createdAt)}</div>
+        </div>
+        <div class="card-actions">
+          <button class="icon-action" title="تعديل" onclick="editWarehouseNote('${safeId}')">✏️</button>
+          <button class="icon-action danger" title="حذف" onclick="deleteWarehouseNote('${safeId}')">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function addWarehouseNote() {
+  const input = document.getElementById('wh-note-input');
+  const text = (input?.value || '').trim();
+  if (!text) { toast('⚠️ اكتب الملحوظة الأول'); return; }
+  const notes = loadWarehouseNotes();
+  notes.unshift({ id: Date.now().toString(), text, createdAt: new Date().toISOString() });
+  saveWarehouseNotes(notes);
+  input.value = '';
+  toast('✅ تم إضافة الملحوظة');
+  renderNotes();
+}
+
+let editingNoteId = null;
+function editWarehouseNote(id) {
+  const note = loadWarehouseNotes().find(n => n.id === id);
+  if (!note) return;
+  editingNoteId = id;
+  document.getElementById('edit-note-text').value = note.text;
+  document.getElementById('edit-note-modal').classList.add('open');
+}
+function saveWarehouseNoteEdit() {
+  if (!editingNoteId) return;
+  const text = document.getElementById('edit-note-text').value.trim();
+  if (!text) { toast('⚠️ النص فارغ'); return; }
+  const notes = loadWarehouseNotes();
+  const note = notes.find(n => n.id === editingNoteId);
+  if (!note) return;
+  note.text = text;
+  saveWarehouseNotes(notes);
+  closeEditNoteModal();
+  renderNotes();
+  toast('✅ تم حفظ التعديل');
+}
+function closeEditNoteModal() {
+  document.getElementById('edit-note-modal').classList.remove('open');
+  editingNoteId = null;
+}
+document.getElementById('edit-note-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('edit-note-modal')) closeEditNoteModal();
+});
+
+function deleteWarehouseNote(id) {
+  saveWarehouseNotes(loadWarehouseNotes().filter(n => n.id !== id));
+  renderNotes();
+  toast('🗑️ تم حذف الملحوظة');
+}
+
+function clearWarehouseNotes() {
+  if (loadWarehouseNotes().length === 0) { toast('⚠️ لا يوجد ملاحظات لمسحها'); return; }
+  saveWarehouseNotes([]);
+  renderNotes();
+  toast('🔄 تم مسح كل الملاحظات');
+}
+
+function shareWarehouseNotesWhatsApp() {
+  const notes = loadWarehouseNotes();
+  if (notes.length === 0) { toast('⚠️ لا يوجد ملاحظات لإرسالها'); return; }
+  const today = new Date().toLocaleDateString('ar-EG');
+  let msg = `📝 *ملحوظات طلبية المخزن*\n📅 ${today}\n\nفرع الفردوس مرغم\n\n`;
+  msg += notes.map(n => `• ${n.text}`).join('\n');
   msg += `\n\n_تم التوليد من تطبيق CK_`;
   window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
