@@ -218,71 +218,6 @@
     }
     .header-icon-btn:hover { background: rgba(255, 255, 255, 0.20); }
     .header-icon-btn:active { transform: scale(0.92); }
-    .sync-btn { position: relative; }
-    .sync-dot {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #9ca3af;
-      border: 1.5px solid #161012;
-    }
-    .sync-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
-    .sync-dot.busy { background: var(--yellow); animation: pulse 1s infinite; }
-    .sync-dot.err { background: #ff4d6d; }
-    .sync-dot.setup { background: #fbbf24; }
-    .sync-status-card {
-      padding: 11px 13px;
-      border-radius: 13px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text2);
-      margin-bottom: 14px;
-      line-height: 1.55;
-    }
-    .sync-status-card.ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
-    .sync-status-card.err { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
-    .sync-helper-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--card2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      margin-bottom: 12px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .sync-helper-link:hover { background: var(--accent-soft); border-color: var(--accent); }
-    .sync-btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .token-row { display: flex; gap: 6px; align-items: center; }
-    .token-row input { flex: 1; direction: ltr; text-align: left; }
-    .token-toggle {
-      width: 42px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--card2);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
     #install-btn {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1409,7 +1344,6 @@
     </div>
   </div>
   <div class="header-actions">
-    <button id="sync-btn" class="header-icon-btn sync-btn" onclick="openSyncModal()" title="المزامنة الأونلاين">☁️<span class="sync-dot setup" id="sync-dot"></span></button>
     <button id="notif-btn" class="header-icon-btn" onclick="requestNotifications()" title="تفعيل الإشعارات">🔔</button>
     <button id="theme-btn" class="header-icon-btn" onclick="toggleTheme()" title="تغيير الثيم">☀️</button>
     <button id="install-btn" onclick="installApp()" style="display:none;">📲 تثبيت</button>
@@ -1624,31 +1558,6 @@
     <div class="modal-actions">
       <button class="btn secondary" onclick="closeEditNoteModal()">إلغاء</button>
       <button class="btn" onclick="saveWarehouseNoteEdit()">💾 حفظ</button>
-    </div>
-  </div>
-</div>
-
-<!-- Cloud Sync Modal -->
-<div class="modal-overlay" id="sync-modal">
-  <div class="modal">
-    <h3>☁️ المزامنة الأونلاين المباشرة</h3>
-    <div id="sync-status-box" class="sync-status-card">🔄 جاري الاتصال بـ Firebase...</div>
-
-    <div style="font-size:0.82rem; color:var(--text2); line-height:1.65; margin-bottom:12px;">
-      التطبيق متوصل أوتوماتيك بقاعدة بيانات أونلاين — أي حد يفتح <strong>لينك الموقع العادي</strong> هيشوف كل البيانات ويعدّل عليها لايف فوراً من غير أي إعدادات أو أكواد.
-    </div>
-
-    <button class="btn" style="width:100%; padding:11px;" onclick="syncNow('sync')">🔄 مزامنة الآن</button>
-
-    <div class="sync-btn-grid">
-      <button class="btn secondary" style="padding:9px 8px; font-size:0.8rem;" onclick="syncNow('pull')">⬇️ سحب من السحابة</button>
-      <button class="btn secondary" style="padding:9px 8px; font-size:0.8rem;" onclick="syncNow('push')">⬆️ رفع بيانات جهازي</button>
-    </div>
-
-    <button class="btn secondary" style="width:100%; margin-top:8px; padding:9px 8px; font-size:0.82rem;" onclick="copyAppLink()">🔗 نسخ رابط التطبيق للمشاركة</button>
-
-    <div class="modal-actions" style="margin-top:14px;">
-      <button class="btn secondary" onclick="closeSyncModal()">إغلاق</button>
     </div>
   </div>
 </div>
@@ -3027,25 +2936,6 @@ async function syncNow(mode = 'sync') {
     syncBusy = false;
   }
 }
-function openSyncModal() {
-  document.getElementById('sync-modal').classList.add('open');
-}
-function closeSyncModal() {
-  document.getElementById('sync-modal').classList.remove('open');
-}
-document.getElementById('sync-modal').addEventListener('click', e => {
-  if (e.target === document.getElementById('sync-modal')) closeSyncModal();
-});
-async function copyAppLink() {
-  const link = 'https://mahmoudreda2020outlooc-droid.github.io/expiry-tracker/';
-  try {
-    await navigator.clipboard.writeText(link);
-    toast('🔗 تم نسخ رابط التطبيق — ابعته لأي حد!');
-  } catch (e) {
-    prompt('انسخ رابط التطبيق:', link);
-  }
-}
-
 // ===================== INIT =====================
 try {
   localStorage.removeItem('ck_sync_cfg');
