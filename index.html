@@ -216,6 +216,71 @@
     }
     .header-icon-btn:hover { background: rgba(255, 255, 255, 0.20); }
     .header-icon-btn:active { transform: scale(0.92); }
+    .sync-btn { position: relative; }
+    .sync-dot {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+      border: 1.5px solid #161012;
+    }
+    .sync-dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .sync-dot.busy { background: var(--yellow); animation: pulse 1s infinite; }
+    .sync-dot.err { background: #ff4d6d; }
+    .sync-dot.setup { background: #fbbf24; }
+    .sync-status-card {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .sync-status-card.ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .sync-status-card.err { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .sync-helper-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .sync-helper-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .sync-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .token-row { display: flex; gap: 6px; align-items: center; }
+    .token-row input { flex: 1; direction: ltr; text-align: left; }
+    .token-toggle {
+      width: 42px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--card2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
     #install-btn {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -1342,6 +1407,7 @@
     </div>
   </div>
   <div class="header-actions">
+    <button id="sync-btn" class="header-icon-btn sync-btn" onclick="openSyncModal()" title="المزامنة الأونلاين">☁️<span class="sync-dot setup" id="sync-dot"></span></button>
     <button id="notif-btn" class="header-icon-btn" onclick="requestNotifications()" title="تفعيل الإشعارات">🔔</button>
     <button id="theme-btn" class="header-icon-btn" onclick="toggleTheme()" title="تغيير الثيم">☀️</button>
     <button id="install-btn" onclick="installApp()" style="display:none;">📲 تثبيت</button>
@@ -1560,6 +1626,48 @@
   </div>
 </div>
 
+<!-- Cloud Sync Modal -->
+<div class="modal-overlay" id="sync-modal">
+  <div class="modal">
+    <h3>☁️ المزامنة الأونلاين (GitHub Gist)</h3>
+    <div id="sync-status-box" class="sync-status-card">غير مفعّلة بعد — أضف كود GitHub (صلاحية gist فقط) لربط الموبايل واللابتوب.</div>
+
+    <a class="sync-helper-link" href="https://github.com/settings/tokens/new?scopes=gist&description=CK-Expiry-Tracker" target="_blank" rel="noopener">
+      🔑 إنشاء Token جديد من GitHub (صلاحية gist فقط)
+    </a>
+
+    <div class="form-row">
+      <label>GitHub Token (يُحفظ على جهازك فقط)</label>
+      <div class="token-row">
+        <input id="sync-token-input" type="password" placeholder="ghp_..." autocomplete="off" />
+        <button type="button" class="token-toggle" onclick="toggleTokenVis()" title="إظهار / إخفاء">👁️</button>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Gist ID (جاهز ومُعد مسبقاً)</label>
+      <input id="sync-gist-input" type="text" style="direction:ltr; text-align:left;" placeholder="7c8af71dbb..." />
+    </div>
+
+    <button class="btn" style="width:100%; padding:11px;" onclick="saveSyncConfigAndSync()">💾 حفظ ومزامنة الآن</button>
+
+    <div class="sync-btn-grid">
+      <button class="btn secondary" style="padding:9px 8px; font-size:0.8rem;" onclick="syncNow('pull')">⬇️ سحب من السحابة</button>
+      <button class="btn secondary" style="padding:9px 8px; font-size:0.8rem;" onclick="syncNow('push')">⬆️ رفع للسحابة</button>
+      <button class="btn secondary" style="padding:9px 8px; font-size:0.8rem;" onclick="copySyncLink()">🔗 رابط للجهاز التاني</button>
+      <button class="btn danger" style="padding:9px 8px; font-size:0.8rem;" onclick="disconnectSync()">🔌 فصل المزامنة</button>
+    </div>
+
+    <div style="font-size:0.72rem; color:var(--text3); margin-top:12px; line-height:1.6;">
+      🔒 بيانات الربط بتتحفظ محلياً في جهازك فقط ومش بتترفع على GitHub. تقدر تنسخ «رابط للجهاز التاني» وتفتحه على اللابتوب أو الموبايل عشان يتربط فوراً.
+    </div>
+
+    <div class="modal-actions" style="margin-top:14px;">
+      <button class="btn secondary" onclick="closeSyncModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
 <!-- Bottom Dock Navigation -->
 <div class="bottom-dock">
   <div class="tabs">
@@ -1676,6 +1784,7 @@ function getHiddenDefaults() {
 }
 function saveHiddenDefaults(arr) {
   try { localStorage.setItem('hidden_default_types', JSON.stringify(arr)); } catch (e) {}
+  markSyncDirty('items');
 }
 
 function loadTypes() {
@@ -1708,6 +1817,7 @@ function loadTypes() {
 }
 function saveTypes(types) {
   try { localStorage.setItem('product_types', JSON.stringify(types)); } catch (e) {}
+  markSyncDirty('items');
 }
 
 function loadItems() {
@@ -1722,6 +1832,7 @@ function loadItems() {
 }
 function saveItems(items) {
   try { localStorage.setItem('opened_items', JSON.stringify(items)); } catch (e) {}
+  markSyncDirty('items');
 }
 
 function loadHistory() {
@@ -1737,6 +1848,7 @@ function saveToHistory(item, typeName, typeIcon) {
     if (h.length > 100) h.splice(100);
     localStorage.setItem('deleted_history', JSON.stringify(h));
   } catch (e) {}
+  markSyncDirty('history');
 }
 
 // ===================== HELPERS =====================
@@ -2298,6 +2410,7 @@ function loadOrderData() {
 }
 function saveOrderData(data) {
   try { localStorage.setItem('order_data', JSON.stringify(data)); } catch (e) {}
+  markSyncDirty('order');
 }
 
 let orderFilter = 'all';
@@ -2485,6 +2598,7 @@ function loadWarehouseNotes() {
 }
 function saveWarehouseNotes(notes) {
   try { localStorage.setItem('warehouse_notes', JSON.stringify(notes)); } catch (e) {}
+  markSyncDirty('notes');
 }
 
 function renderNotes() {
@@ -2691,10 +2805,319 @@ document.getElementById('del-modal').addEventListener('click', e => {
   if (e.target === document.getElementById('del-modal')) closeModal();
 });
 
+// ===================== CLOUD SYNC (GITHUB GIST) =====================
+const DEFAULT_GIST_ID = '7c8af71dbb281d9f92dbf23e5e8b0fe1';
+const SYNC_FILENAME = 'ck-sync.json';
+let isApplyingRemote = false;
+let syncPushTimer = null;
+let syncBusy = false;
+
+function getSyncCfg() {
+  try {
+    const cfg = JSON.parse(localStorage.getItem('ck_sync_cfg') || '{}');
+    return {
+      gistId: (cfg.gistId || DEFAULT_GIST_ID).trim(),
+      token: (cfg.token || '').trim(),
+    };
+  } catch (e) {
+    return { gistId: DEFAULT_GIST_ID, token: '' };
+  }
+}
+function saveSyncCfg(cfg) {
+  try {
+    localStorage.setItem('ck_sync_cfg', JSON.stringify({
+      gistId: (cfg.gistId || DEFAULT_GIST_ID).trim(),
+      token: (cfg.token || '').trim(),
+    }));
+  } catch (e) {}
+}
+function getSyncTs() {
+  try {
+    const ts = JSON.parse(localStorage.getItem('ck_sync_ts') || '{}');
+    return {
+      items: Number(ts.items) || 0,
+      order: Number(ts.order) || 0,
+      notes: Number(ts.notes) || 0,
+      history: Number(ts.history) || 0,
+    };
+  } catch (e) {
+    return { items: 0, order: 0, notes: 0, history: 0 };
+  }
+}
+function saveSyncTs(ts) {
+  try { localStorage.setItem('ck_sync_ts', JSON.stringify(ts)); } catch (e) {}
+}
+function isSyncConfigured() {
+  const cfg = getSyncCfg();
+  return !!(cfg.gistId && cfg.token);
+}
+function setSyncUI(state, text) {
+  const dot = document.getElementById('sync-dot');
+  if (dot) dot.className = 'sync-dot ' + state;
+  const box = document.getElementById('sync-status-box');
+  if (box && text) {
+    box.textContent = text;
+    box.className = 'sync-status-card' + (state === 'ok' ? ' ok' : state === 'err' ? ' err' : '');
+  }
+}
+function refreshSyncStatusBox() {
+  if (!isSyncConfigured()) {
+    setSyncUI('setup', 'غير مفعّلة بعد — أضف GitHub Token (صلاحية gist فقط) ثم اضغط حفظ ومزامنة.');
+    return;
+  }
+  const last = localStorage.getItem('ck_sync_last');
+  const dirty = localStorage.getItem('ck_sync_dirty') === '1';
+  if (dirty) {
+    setSyncUI('busy', '⏳ يوجد تغييرات محلية بانتظار الرفع للسحابة...');
+  } else if (last) {
+    setSyncUI('ok', `✅ متزامن أونلاين · آخر مزامنة: ${formatShortDate(last)}`);
+  } else {
+    setSyncUI('ok', '✅ تم حفظ الإعداد — اضغط مزامنة الآن');
+  }
+}
+function markSyncDirty(section) {
+  if (isApplyingRemote) return;
+  const ts = getSyncTs();
+  ts[section] = Date.now();
+  saveSyncTs(ts);
+  try { localStorage.setItem('ck_sync_dirty', '1'); } catch (e) {}
+  if (!isSyncConfigured()) return;
+  setSyncUI('busy');
+  if (syncPushTimer) clearTimeout(syncPushTimer);
+  syncPushTimer = setTimeout(() => { syncNow('sync', true); }, 1500);
+}
+function buildLocalPayload(tsOverride) {
+  const ts = tsOverride || getSyncTs();
+  return {
+    version: 1,
+    updatedAt: ts,
+    opened_items: loadItems(),
+    product_types: loadTypes(),
+    hidden_default_types: getHiddenDefaults(),
+    deleted_history: loadHistory(),
+    order_data: loadOrderData(),
+    warehouse_notes: loadWarehouseNotes(),
+  };
+}
+function applyRemoteSections(remote, sections) {
+  isApplyingRemote = true;
+  try {
+    const ts = getSyncTs();
+    const rts = remote.updatedAt || {};
+    if (sections.includes('items')) {
+      if (Array.isArray(remote.hidden_default_types)) localStorage.setItem('hidden_default_types', JSON.stringify(remote.hidden_default_types));
+      if (Array.isArray(remote.product_types)) localStorage.setItem('product_types', JSON.stringify(remote.product_types));
+      if (Array.isArray(remote.opened_items)) localStorage.setItem('opened_items', JSON.stringify(remote.opened_items));
+      ts.items = Number(rts.items) || Date.now();
+    }
+    if (sections.includes('order')) {
+      if (remote.order_data && typeof remote.order_data === 'object') localStorage.setItem('order_data', JSON.stringify(remote.order_data));
+      ts.order = Number(rts.order) || Date.now();
+    }
+    if (sections.includes('notes')) {
+      if (Array.isArray(remote.warehouse_notes)) localStorage.setItem('warehouse_notes', JSON.stringify(remote.warehouse_notes));
+      ts.notes = Number(rts.notes) || Date.now();
+    }
+    if (sections.includes('history')) {
+      if (Array.isArray(remote.deleted_history)) localStorage.setItem('deleted_history', JSON.stringify(remote.deleted_history));
+      ts.history = Number(rts.history) || Date.now();
+    }
+    saveSyncTs(ts);
+  } finally {
+    isApplyingRemote = false;
+  }
+  rerenderActiveTab();
+}
+function rerenderActiveTab() {
+  if (document.getElementById('tab-dashboard')?.classList.contains('active')) renderDashboard();
+  else if (document.getElementById('tab-order')?.classList.contains('active')) renderOrder();
+  else if (document.getElementById('tab-notes')?.classList.contains('active')) renderNotes();
+  else if (document.getElementById('tab-stats')?.classList.contains('active')) renderStats();
+  else {
+    const { expired, soon } = buildEntries();
+    updateBadges(expired.length, soon.length);
+  }
+}
+async function fetchRemoteGist(cfg) {
+  const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}?t=${Date.now()}`, {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      ...(cfg.token ? { 'Authorization': `Bearer ${cfg.token}` } : {}),
+    },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const file = data.files && (data.files[SYNC_FILENAME] || Object.values(data.files)[0]);
+  if (!file || !file.content) return null;
+  return JSON.parse(file.content);
+}
+async function patchRemoteGist(cfg, payload) {
+  const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+    method: 'PATCH',
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': `Bearer ${cfg.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      files: {
+        [SYNC_FILENAME]: { content: JSON.stringify(payload, null, 2) },
+      },
+    }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+}
+async function syncNow(mode = 'sync', silent = false) {
+  const cfg = getSyncCfg();
+  if (!cfg.gistId || !cfg.token) {
+    setSyncUI('setup', '⚠️ أضف GitHub Token أولاً لتفعيل المزامنة.');
+    if (!silent) toast('⚠️ أضف GitHub Token أولاً');
+    return;
+  }
+  if (syncBusy) return;
+  syncBusy = true;
+  setSyncUI('busy', '🔄 جاري المزامنة مع السحابة...');
+  try {
+    if (mode === 'push') {
+      const ts = getSyncTs();
+      const nowMs = Date.now();
+      ['items', 'order', 'notes', 'history'].forEach(k => { ts[k] = Math.max(ts[k], nowMs); });
+      saveSyncTs(ts);
+      await patchRemoteGist(cfg, buildLocalPayload(ts));
+      localStorage.setItem('ck_sync_dirty', '0');
+      localStorage.setItem('ck_sync_last', new Date().toISOString());
+      setSyncUI('ok', `✅ تم رفع البيانات بنجاح · ${formatShortDate(new Date())}`);
+      if (!silent) toast('⬆️ تم رفع البيانات للسحابة');
+    } else if (mode === 'pull') {
+      const remote = await fetchRemoteGist(cfg);
+      if (remote) applyRemoteSections(remote, ['items', 'order', 'notes', 'history']);
+      localStorage.setItem('ck_sync_dirty', '0');
+      localStorage.setItem('ck_sync_last', new Date().toISOString());
+      setSyncUI('ok', `✅ تم سحب البيانات بنجاح · ${formatShortDate(new Date())}`);
+      if (!silent) toast('⬇️ تم تحديث البيانات من السحابة');
+    } else {
+      const remote = await fetchRemoteGist(cfg);
+      const localTs = getSyncTs();
+      const remoteTs = (remote && remote.updatedAt) ? remote.updatedAt : { items: 0, order: 0, notes: 0, history: 0 };
+      const toPull = [];
+      let needPush = false;
+
+      const localHas = {
+        items: loadItems().length > 0,
+        order: Object.keys(loadOrderData()).length > 0,
+        notes: loadWarehouseNotes().length > 0,
+        history: loadHistory().length > 0,
+      };
+      const remoteHas = {
+        items: !!(remote && Array.isArray(remote.opened_items) && remote.opened_items.length > 0),
+        order: !!(remote && remote.order_data && Object.keys(remote.order_data).length > 0),
+        notes: !!(remote && Array.isArray(remote.warehouse_notes) && remote.warehouse_notes.length > 0),
+        history: !!(remote && Array.isArray(remote.deleted_history) && remote.deleted_history.length > 0),
+      };
+
+      ['items', 'order', 'notes', 'history'].forEach(k => {
+        const lt = Number(localTs[k]) || 0;
+        const rt = Number(remoteTs[k]) || 0;
+        if (rt > lt) {
+          toPull.push(k);
+        } else if (lt > rt) {
+          needPush = true;
+        } else if (rt === 0 && lt === 0) {
+          if (localHas[k] && !remoteHas[k]) {
+            localTs[k] = Date.now();
+            needPush = true;
+          } else if (remoteHas[k] && !localHas[k]) {
+            toPull.push(k);
+          }
+        }
+      });
+
+      if (needPush) saveSyncTs(localTs);
+      if (toPull.length > 0 && remote) applyRemoteSections(remote, toPull);
+      if (needPush || !remote) await patchRemoteGist(cfg, buildLocalPayload());
+
+      localStorage.setItem('ck_sync_dirty', '0');
+      localStorage.setItem('ck_sync_last', new Date().toISOString());
+      setSyncUI('ok', `✅ متزامن أونلاين · آخر مزامنة: ${formatShortDate(new Date())}`);
+      if (!silent) toast('☁️ تمت المزامنة بنجاح!');
+    }
+  } catch (err) {
+    console.error('Sync error:', err);
+    setSyncUI('err', `❌ فشل الاتصال بالمزامنة (${err.message || 'تحقق من الإنترنت أو الـ Token'})`);
+    if (!silent) toast('❌ تعذر الاتصال — تأكد من الـ Token والإنترنت');
+  } finally {
+    syncBusy = false;
+  }
+}
+function openSyncModal() {
+  const cfg = getSyncCfg();
+  document.getElementById('sync-token-input').value = cfg.token;
+  document.getElementById('sync-gist-input').value = cfg.gistId;
+  refreshSyncStatusBox();
+  document.getElementById('sync-modal').classList.add('open');
+}
+function closeSyncModal() {
+  document.getElementById('sync-modal').classList.remove('open');
+}
+document.getElementById('sync-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('sync-modal')) closeSyncModal();
+});
+function toggleTokenVis() {
+  const inp = document.getElementById('sync-token-input');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function saveSyncConfigAndSync() {
+  const token = document.getElementById('sync-token-input').value.trim();
+  const gistId = document.getElementById('sync-gist-input').value.trim() || DEFAULT_GIST_ID;
+  if (!token) { toast('⚠️ الصق GitHub Token الأول'); return; }
+  saveSyncCfg({ gistId, token });
+  syncNow('sync');
+}
+function disconnectSync() {
+  try {
+    localStorage.removeItem('ck_sync_cfg');
+    localStorage.removeItem('ck_sync_last');
+    localStorage.removeItem('ck_sync_dirty');
+  } catch (e) {}
+  document.getElementById('sync-token-input').value = '';
+  setSyncUI('setup', 'تم فصل المزامنة — بياناتك ما زالت محفوظة على جهازك.');
+  toast('🔌 تم فصل المزامنة');
+}
+async function copySyncLink() {
+  const cfg = getSyncCfg();
+  if (!cfg.token) { toast('⚠️ احفظ الـ Token الأول'); return; }
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify({ g: cfg.gistId, t: cfg.token }))));
+  const link = `${location.origin}${location.pathname}#ck_sync=${encoded}`;
+  try {
+    await navigator.clipboard.writeText(link);
+    toast('🔗 تم نسخ رابط الربط — افتحه على الجهاز التاني!');
+  } catch (e) {
+    prompt('انسخ الرابط ده وافتحه على الجهاز التاني:', link);
+  }
+}
+function applySyncFromHash() {
+  try {
+    const h = location.hash || '';
+    if (!h.includes('ck_sync=')) return;
+    const raw = h.split('ck_sync=')[1].split('&')[0];
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (parsed && parsed.t) {
+      saveSyncCfg({ gistId: parsed.g || DEFAULT_GIST_ID, token: parsed.t });
+      history.replaceState(null, '', location.pathname + location.search);
+      toast('☁️ تم ربط المزامنة تلقائياً!');
+    }
+  } catch (e) {}
+}
+
 // ===================== INIT =====================
+applySyncFromHash();
 loadTypes();
 loadTheme();
 renderDashboard();
+refreshSyncStatusBox();
+if (isSyncConfigured()) syncNow('sync', true);
 
 // ===================== PWA =====================
 let deferredPrompt = null;
@@ -2731,8 +3154,17 @@ if ('serviceWorker' in navigator) {
 setInterval(() => {
   if (document.getElementById('tab-dashboard').classList.contains('active')) renderDashboard();
 }, 60000);
+setInterval(() => {
+  if (!document.hidden && isSyncConfigured()) syncNow('sync', true);
+}, 45000);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && document.getElementById('tab-dashboard').classList.contains('active')) renderDashboard();
+  if (!document.hidden) {
+    if (document.getElementById('tab-dashboard').classList.contains('active')) renderDashboard();
+    if (isSyncConfigured()) syncNow('sync', true);
+  }
+});
+window.addEventListener('online', () => {
+  if (isSyncConfigured()) syncNow('sync', true);
 });
 
 // ===================== EXPORT =====================
