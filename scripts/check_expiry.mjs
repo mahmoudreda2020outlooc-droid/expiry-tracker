@@ -142,14 +142,18 @@ async function main() {
     return;
   }
 
-  const lines = newlyExpired.map(e => `• <b>${escapeHtml(e.name)}</b> — انتهى ${escapeHtml(formatDateAr(e.exp))}`);
+  newlyExpired.sort((a, b) => a.exp - b.exp);
+  const lines = newlyExpired.map((e, i) =>
+    `${i + 1}. <b>${escapeHtml(e.name)}</b>\n    ⏰ انتهى: ${escapeHtml(formatDateAr(e.exp))}`
+  );
   const message = [
-    '⚠️ <b>تنبيه صلاحية - CK</b>',
+    'عامل اى يمحمود، لو موجود فى الفرع متنساش تغير الاكسباير دة الى انتهى 👇',
     '',
-    `المنتجات دي انتهت صلاحيتها (${newlyExpired.length}):`,
-    ...lines,
+    `📋 <b>عدد المنتجات المنتهية: ${newlyExpired.length}</b>`,
     '',
-    '🔗 https://mahmoudreda2020outlooc-droid.github.io/expiry-tracker/',
+    lines.join('\n\n'),
+    '',
+    '🔗 <a href="https://mahmoudreda2020outlooc-droid.github.io/expiry-tracker/">افتح تطبيق CK</a>',
   ].join('\n');
 
   if (DRY_RUN) {
