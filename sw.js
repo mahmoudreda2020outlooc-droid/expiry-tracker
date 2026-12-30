@@ -1,4 +1,4 @@
-const CACHE = 'ck-v23';
+const CACHE = 'ck-v24';
 const FILES = ['./', './index.html'];
 
 self.addEventListener('install', e => {
