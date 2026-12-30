@@ -1,8 +1,8 @@
-// Checks Firebase Firestore for newly expired CK products and sends a WhatsApp alert via CallMeBot.
+// Checks Firebase Firestore for newly expired CK products and sends a Telegram alert.
 const PROJECT_ID = 'ck-expiry-tracker';
 const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyDpHOJxVqQLD7l-DQtUwOmwAPiEbcfyQhc';
-const WA_PHONE = process.env.CALLMEBOT_PHONE || '201004897420';
-const WA_APIKEY = (process.env.CALLMEBOT_APIKEY || '').trim();
+const TG_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+const TG_CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const DRY_RUN = process.env.DRY_RUN === '1';
 
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/ck_data`;
@@ -65,6 +65,13 @@ function formatDateAr(d) {
   });
 }
 
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 async function fetchDoc(docId) {
   const res = await fetch(`${BASE}/${docId}?key=${encodeURIComponent(API_KEY)}`);
   if (res.status === 404) return null;
@@ -104,7 +111,7 @@ async function main() {
     if (t && t.id) typeMap[t.id] = t;
   }
 
-  const alertDoc = (await fetchDoc('wa_alerts')) || {};
+  const alertDoc = (await fetchDoc('tg_alerts')) || {};
   const notifiedKeys = new Set(Array.isArray(alertDoc.notified) ? alertDoc.notified : []);
 
   const nowMs = Date.now();
@@ -135,14 +142,14 @@ async function main() {
     return;
   }
 
-  const lines = newlyExpired.map(e => `• ${e.name} — انتهى ${formatDateAr(e.exp)}`);
+  const lines = newlyExpired.map(e => `• <b>${escapeHtml(e.name)}</b> — انتهى ${escapeHtml(formatDateAr(e.exp))}`);
   const message = [
-    '⚠️ *تنبيه صلاحية - CK*',
+    '⚠️ <b>تنبيه صلاحية - CK</b>',
     '',
     `المنتجات دي انتهت صلاحيتها (${newlyExpired.length}):`,
     ...lines,
     '',
-    'https://mahmoudreda2020outlooc-droid.github.io/expiry-tracker/',
+    '🔗 https://mahmoudreda2020outlooc-droid.github.io/expiry-tracker/',
   ].join('\n');
 
   if (DRY_RUN) {
@@ -150,24 +157,30 @@ async function main() {
     return;
   }
 
-  if (!WA_APIKEY) {
-    console.error('Missing CALLMEBOT_APIKEY secret. Set it in GitHub repository secrets to send WhatsApp alerts.');
+  if (!TG_TOKEN || !TG_CHAT_ID) {
+    console.error('Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID secret.');
     process.exitCode = 1;
     return;
   }
 
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(WA_PHONE)}&apikey=${encodeURIComponent(WA_APIKEY)}&text=${encodeURIComponent(message)}`;
-  const waRes = await fetch(url);
-  const waBody = await waRes.text();
-  if (!waRes.ok) {
-    throw new Error(`CallMeBot failed: HTTP ${waRes.status} — ${waBody}`);
+  const tgRes = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: TG_CHAT_ID,
+      text: message,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+    }),
+  });
+  const tgBody = await tgRes.text();
+  if (!tgRes.ok) {
+    throw new Error(`Telegram sendMessage failed: HTTP ${tgRes.status} — ${tgBody}`);
   }
-  console.log('WhatsApp alert sent via CallMeBot:', waBody.slice(0, 200));
+  console.log('Telegram alert sent successfully.');
 
-  // Keep only currently active expired keys + newly notified keys so edited/deleted items reset cleanly
-  const updatedNotified = Array.from(activeExpiredKeys);
-  await saveDoc('wa_alerts', {
-    notified: updatedNotified,
+  await saveDoc('tg_alerts', {
+    notified: Array.from(activeExpiredKeys),
     lastSentAt: new Date().toISOString(),
   });
 }
