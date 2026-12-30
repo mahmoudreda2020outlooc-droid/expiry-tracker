@@ -352,8 +352,14 @@
       padding: 4px 0 0;
       letter-spacing: 0.04em;
     }
-    #footer-credit span { color: var(--accent2); }
-    html.light #footer-credit span { color: var(--accent); }
+    #footer-credit a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #footer-credit a:hover { text-decoration: underline; }
+    html.light #footer-credit a { color: var(--accent); }
 
     /* ========== DASHBOARD KPI CARDS ========== */
     .stats-row {
@@ -1595,7 +1601,7 @@
       <span>إحصائيات</span>
     </div>
   </div>
-  <div id="footer-credit">Developed by <span>Mahmoud Reda</span></div>
+  <div id="footer-credit">Developed by <a href="https://wa.me/201004897420" target="_blank" rel="noopener" title="تواصل واتساب">Mahmoud Reda</a></div>
 </div>
 
 </div><!-- end #app -->
